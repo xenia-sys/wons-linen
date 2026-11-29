@@ -44,7 +44,8 @@ export function Header({ ordersOpen, menuOutletRef }: {
         </button>
         <Link href="/" className="logo" aria-label="WONS home">
           <span className="logo-crop">
-            <Image src="/wons-logo.png" alt="WONS Fashion" width={200} height={200} priority />
+            {/* A pre-sized 400px static logo: served as is, without Vercel image transformations. */}
+            <Image src="/wons-logo-header.png" alt="WONS Fashion" width={200} height={200} priority unoptimized />
           </span>
         </Link>
         <div className="header-actions">
