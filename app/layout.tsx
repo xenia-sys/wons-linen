@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 import { getCatalog } from "../lib/catalog";
 import { getDiscountPricing } from "../lib/discount-pricing";
 import { StorefrontShell } from "../components/storefront-shell";
-import { checkoutGatewaySecret } from "../lib/checkout-config";
+import { checkoutGatewaySecret, ordersPaused } from "../lib/checkout-config";
 import "./globals.css";
 const sans = localFont({
   src: [
@@ -50,7 +50,7 @@ export default async function RootLayout({
   return (
     <html lang="en" className={`${sans.variable} ${serif.variable}`}>
       <body>
-        <StorefrontShell products={products} nextPriceChange={pricing.next_change_at} ordersOpen={Boolean(checkoutGatewaySecret()) && products.some(p => p.status === "published" && !p.is_demo)}>{children}</StorefrontShell>
+        <StorefrontShell products={products} nextPriceChange={pricing.next_change_at} ordersOpen={Boolean(checkoutGatewaySecret()) && products.some(p => p.status === "published" && !p.is_demo)} ordersPaused={ordersPaused()}>{children}</StorefrontShell>
       </body>
     </html>
   );

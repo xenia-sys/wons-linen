@@ -42,4 +42,6 @@ The bag stores only variant IDs and quantities under wons.bag.v1 in browser loca
 
 The order gateway requires `VERCEL_ENV=production`, a production-only sensitive `WONS_ORDER_GATEWAY_SECRET`, and its matching digest in the private database gateway table. Do not put this secret or its digest in source or preview. The old `CHECKOUT_ENABLED` value is not used. Before publishing real products, verify product photography, actual prices and stock, client-care contacts, policy wording, and the team's manual confirmation and payment process. See [ORDERS.md](ORDERS.md) for the workflow and acceptance checks.
 
+To stop taking orders for a while, set `WONS_ORDERS_PAUSED=true` in Vercel Production and redeploy: product pages, the bag, checkout and the order API close, and the header and footer say orders are paused. Delete the variable (or set it to `false`) and redeploy to reopen. The gateway secret stays in place.
+
 Migration history is tracked in supabase/migrations. The file version matches the migration applied to the hosted WONS project. Apply only to the dedicated project; never to Studio Hub or the paused source project.

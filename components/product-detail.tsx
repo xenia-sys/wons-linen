@@ -9,7 +9,7 @@ import { ProductGallery } from "./product-gallery";
 import { preferredColour } from "../lib/product-gallery";
 import { Arrow } from "./icons";
 import { FREE_SIZE, isFreeSizeProduct, selectedSizeForColour } from "../lib/product-sizes";
-export function ProductDetail({ product, canOrder }: { product: Product; canOrder: boolean }) {
+export function ProductDetail({ product, canOrder, paused = false }: { product: Product; canOrder: boolean; paused?: boolean }) {
   const colors = [
     ...new Map(product.variants.map((v) => [v.color, v.color_hex])).entries(),
   ];
@@ -72,7 +72,7 @@ export function ProductDetail({ product, canOrder }: { product: Product; canOrde
           </p>
           <p className="product-description">{product.description}</p>
           <span className="preview-pill">
-            {canOrder ? "Free shipping within Vietnam" : "Orders are not open"}
+            {canOrder ? "Free shipping within Vietnam" : paused ? "Orders are paused for now" : "Orders are not open"}
           </span>
           <fieldset>
             <legend>
@@ -157,7 +157,7 @@ export function ProductDetail({ product, canOrder }: { product: Product; canOrde
               </div>
               <button type="submit" className="button dark add-button" disabled={!canAdd}>
                 {!ready ? "Loading your bag…" : !variant ? "Select a size" : atLimit ? "Quantity limit reached"
-                  : !maxQuantity ? "Unavailable" : canOrder ? "Add to bag" : "Orders are not open"}
+                  : !maxQuantity ? "Unavailable" : canOrder ? "Add to bag" : paused ? "Orders paused" : "Orders are not open"}
                 <Arrow />
               </button>
             </div>
@@ -181,7 +181,7 @@ export function ProductDetail({ product, canOrder }: { product: Product; canOrde
             )}
           </div>
           <p className="detail-disclaimer">
-            {canOrder ? "Items are reserved when you place an order. WONS will contact you to confirm." : "Try the bag experience. This item is not available to order."}
+            {canOrder ? "Items are reserved when you place an order. WONS will contact you to confirm." : paused ? "We are not taking orders for a short while. Please check back soon." : "Try the bag experience. This item is not available to order."}
           </p>
           <div className="product-accordions">
             <details>

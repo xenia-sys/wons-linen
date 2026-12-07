@@ -10,11 +10,13 @@ import { MobileMenuOutlet } from "./mobile-menu-outlet";
 export function StorefrontShell({
   products,
   ordersOpen,
+  ordersPaused,
   nextPriceChange,
   children,
 }: {
   products: Product[];
   ordersOpen: boolean;
+  ordersPaused: boolean;
   nextPriceChange: string | null;
   children: React.ReactNode;
 }) {
@@ -55,11 +57,11 @@ export function StorefrontShell({
     <DisplayCurrencyProvider>
       <CartProvider products={products}>
         <div className="storefront">
-          <Header ordersOpen={ordersOpen} menuOutletRef={setMenuOutlet} />
+          <Header ordersOpen={ordersOpen} ordersPaused={ordersPaused} menuOutletRef={setMenuOutlet} />
           <MobileMenuOutlet.Provider value={menuOutlet}>
             <main id="main" tabIndex={-1}>{children}</main>
           </MobileMenuOutlet.Provider>
-          <Footer ordersOpen={ordersOpen} />
+          <Footer ordersOpen={ordersOpen} ordersPaused={ordersPaused} />
         </div>
       </CartProvider>
     </DisplayCurrencyProvider>

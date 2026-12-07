@@ -4,7 +4,7 @@ import { Arrow } from "./icons";
 import { policyLinks } from "../lib/policy-links";
 import { storefrontCollections } from "../lib/storefront-navigation";
 import { useDisplayCurrency } from "./display-currency-provider";
-export function Footer({ ordersOpen }: { ordersOpen: boolean }) {
+export function Footer({ ordersOpen, ordersPaused }: { ordersOpen: boolean; ordersPaused: boolean }) {
   const { currency } = useDisplayCurrency();
   return (
     <footer className="site-footer">
@@ -36,7 +36,7 @@ export function Footer({ ordersOpen }: { ordersOpen: boolean }) {
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} WONS LINEN</span>
         <span>
-          {ordersOpen ? "Free shipping within Vietnam" : "Collection preview · Illustrative styles & prices"}
+          {ordersOpen ? "Free shipping within Vietnam" : ordersPaused ? "Orders are paused for now" : "Collection preview · Illustrative styles & prices"}
         </span>
         <span>{currency === "USD" ? "EN / USD · Estimated prices" : "EN / VND"}</span>
       </div>

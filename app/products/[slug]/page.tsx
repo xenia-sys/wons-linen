@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getCatalog } from "../../../lib/catalog";
 import { ProductDetail } from "../../../components/product-detail";
 import { ProductCard } from "../../../components/product-card";
-import { checkoutGatewaySecret } from "../../../lib/checkout-config";
+import { checkoutGatewaySecret, ordersPaused } from "../../../lib/checkout-config";
 import { shareImage } from "../../../lib/product-gallery";
 type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -32,7 +32,7 @@ export default async function ProductPage({ params }: Props) {
   );
   return (
     <>
-      <ProductDetail key={product.id} product={product} canOrder={Boolean(checkoutGatewaySecret()) && product.status === "published" && !product.is_demo} />
+      <ProductDetail key={product.id} product={product} canOrder={Boolean(checkoutGatewaySecret()) && product.status === "published" && !product.is_demo} paused={ordersPaused()} />
       <section className="related section-space">
         <div className="section-heading">
           <h2>A little more to love.</h2>

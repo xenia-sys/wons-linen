@@ -8,8 +8,9 @@ import { AccountIcon, BagIcon, SearchIcon } from "./icons";
 import { CurrencySelector } from "./currency-selector";
 import { storefrontCollections } from "../lib/storefront-navigation";
 
-export function Header({ ordersOpen, menuOutletRef }: {
+export function Header({ ordersOpen, ordersPaused, menuOutletRef }: {
   ordersOpen: boolean;
+  ordersPaused: boolean;
   menuOutletRef: (element: HTMLDivElement | null) => void;
 }) {
   const pathname = usePathname();
@@ -34,7 +35,7 @@ export function Header({ ordersOpen, menuOutletRef }: {
     <>
       <a className="skip-link" href="#main">Skip to content</a>
       <div className="announcement">
-        THE FIRST EDIT <span>—</span> {ordersOpen ? "FREE SHIPPING WITHIN VIETNAM" : "A WONS LINEN PREVIEW"}
+        THE FIRST EDIT <span>—</span> {ordersOpen ? "FREE SHIPPING WITHIN VIETNAM" : ordersPaused ? "ORDERS ARE PAUSED FOR NOW" : "A WONS LINEN PREVIEW"}
       </div>
       <header className="site-header">
         <nav aria-label="Collections" className="main-nav">{collectionLinks()}</nav>
