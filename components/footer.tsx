@@ -1,9 +1,14 @@
 "use client";
 import Link from "next/link";
-import { Arrow } from "./icons";
+import { Arrow, FacebookIcon, InstagramIcon, ThreadsIcon } from "./icons";
 import { policyLinks } from "../lib/policy-links";
 import { storefrontCollections } from "../lib/storefront-navigation";
 import { useDisplayCurrency } from "./display-currency-provider";
+const socialLinks = [
+  { label: "WONS LINEN on Instagram", href: "https://www.instagram.com/wons_linen/", Icon: InstagramIcon },
+  { label: "WONS Fashion on Facebook", href: "https://www.facebook.com/WonSfashion/", Icon: FacebookIcon },
+  { label: "WONS LINEN on Threads", href: "https://www.threads.com/@wons_linen", Icon: ThreadsIcon },
+];
 export function Footer({ ordersOpen, ordersPaused }: { ordersOpen: boolean; ordersPaused: boolean }) {
   const { currency } = useDisplayCurrency();
   return (
@@ -16,6 +21,13 @@ export function Footer({ ordersOpen, ordersPaused }: { ordersOpen: boolean; orde
             <br />
             <em>your own pace.</em>
           </p>
+          <ul className="footer-social" aria-label="Follow WONS">
+            {socialLinks.map(({ label, href, Icon }) => (
+              <li key={href}>
+                <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}><Icon /></a>
+              </li>
+            ))}
+          </ul>
         </div>
         <div className="footer-column">
           <p className="eyebrow">THE COLLECTION</p>

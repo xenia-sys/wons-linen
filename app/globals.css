@@ -783,6 +783,26 @@
     gap: 11px;
     font-size: 14px;
   }
+  .footer-social {
+    display: flex;
+    gap: 6px;
+    margin: 22px 0 0 -10px;
+    padding: 0;
+    list-style: none;
+  }
+  .footer-social a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: var(--ink, currentColor);
+    transition: background-color .2s ease;
+  }
+  .footer-social a:hover,
+  .footer-social a:focus-visible {
+    background: rgba(46, 42, 35, .08);
+  }
   .footer-column .eyebrow {
     margin-bottom: 10px;
   }
