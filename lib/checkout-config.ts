@@ -1,6 +1,12 @@
-/** Set WONS_ORDERS_PAUSED=true in Vercel (and redeploy) to stop taking orders for a while. */
+/**
+ * Orders are paused in code for now. To reopen, set ORDERS_PAUSED_BY_DEFAULT to false and deploy.
+ * WONS_ORDERS_PAUSED in Vercel ("true" or "false") overrides this default after a redeploy.
+ */
+const ORDERS_PAUSED_BY_DEFAULT = true;
+
 export function ordersPaused() {
-  return process.env.WONS_ORDERS_PAUSED === "true";
+  const setting = process.env.WONS_ORDERS_PAUSED;
+  return setting === "true" || setting === "false" ? setting === "true" : ORDERS_PAUSED_BY_DEFAULT;
 }
 
 export function checkoutGatewaySecret() {

@@ -30,7 +30,7 @@ test("checkout rejects duplicate items, fractional quantities and excessive tota
 });
 
 test("guest endpoint blocks preview, checks origin and returns only the database receipt", async () => {
-  const keys = ["VERCEL_ENV", "WONS_ORDER_GATEWAY_SECRET", "NEXT_PUBLIC_SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY"];
+  const keys = ["VERCEL_ENV", "WONS_ORDER_GATEWAY_SECRET", "NEXT_PUBLIC_SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "WONS_ORDERS_PAUSED"];
   const originals = keys.map(key => process.env[key]);
   const actualFetch = globalThis.fetch;
   const site = "https://wons.test";
@@ -40,6 +40,7 @@ test("guest endpoint blocks preview, checks origin and returns only the database
   });
   try {
     process.env.WONS_ORDER_GATEWAY_SECRET = "a".repeat(64);
+    process.env.WONS_ORDERS_PAUSED = "false";
     process.env.VERCEL_ENV = "preview";
     assert.equal((await POST(request())).status, 503);
     process.env.VERCEL_ENV = "production";

@@ -11,6 +11,7 @@ import {
 } from "../lib/commerce.ts";
 import type { Product } from "../lib/types.ts";
 import { POST } from "../app/api/checkout/route.ts";
+import { checkoutGatewaySecret, ordersPaused } from "../lib/checkout-config.ts";
 const products: Product[] = [
   {
     id: "women",
@@ -212,6 +213,23 @@ test("pausing orders closes checkout even with a valid gateway credential in pro
     const response = await POST(new Request("https://wons.test/api/checkout", { method: "POST" }));
     assert.equal(response.status, 503);
     assert.equal((await response.json()).code, "CHECKOUT_NOT_OPEN");
+  } finally {
+    restore("WONS_ORDERS_PAUSED", saved.paused);
+    restore("WONS_ORDER_GATEWAY_SECRET", saved.gateway);
+    restore("VERCEL_ENV", saved.env);
+  }
+});
+test("orders stay paused by default until reopened", async () => {
+  const saved = { paused: process.env.WONS_ORDERS_PAUSED, gateway: process.env.WONS_ORDER_GATEWAY_SECRET, env: process.env.VERCEL_ENV };
+  const restore = (name: string, value: string | undefined) => { if (value === undefined) delete process.env[name]; else process.env[name] = value; };
+  try {
+    process.env.VERCEL_ENV = "production";
+    process.env.WONS_ORDER_GATEWAY_SECRET = "a".repeat(64);
+    delete process.env.WONS_ORDERS_PAUSED;
+    assert.equal(ordersPaused(), true);
+    assert.equal(checkoutGatewaySecret(), undefined);
+    process.env.WONS_ORDERS_PAUSED = "false";
+    assert.equal(checkoutGatewaySecret(), "a".repeat(64));
   } finally {
     restore("WONS_ORDERS_PAUSED", saved.paused);
     restore("WONS_ORDER_GATEWAY_SECRET", saved.gateway);
