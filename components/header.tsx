@@ -52,11 +52,14 @@ export function Header({ ordersOpen, ordersPaused, menuOutletRef }: {
         <div className="header-actions">
           <Link href="/shop#search" className="search-link" aria-label="Search the collection"><SearchIcon /></Link>
           <CurrencySelector />
-          <Link href="/bag" className="bag-link" aria-label={`Shopping bag, ${count} ${count === 1 ? "item" : "items"}`}>
-            <BagIcon />
-            <span className="bag-label">Bag</span>
-            <span className="bag-count" aria-hidden="true">{count}</span>
-          </Link>
+          {/* The bag is hidden while orders are paused. */}
+          {!ordersPaused && (
+            <Link href="/bag" className="bag-link" aria-label={`Shopping bag, ${count} ${count === 1 ? "item" : "items"}`}>
+              <BagIcon />
+              <span className="bag-label">Bag</span>
+              <span className="bag-count" aria-hidden="true">{count}</span>
+            </Link>
+          )}
           <Link href="/account" className="account-link" aria-label="My account"
             aria-current={pathname === "/account" ? "page" : undefined}>
             <AccountIcon /><span className="account-label">Account</span>
