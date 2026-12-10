@@ -34,6 +34,13 @@ export const storeStructuredData = {
         addressLocality: "Ho Chi Minh City",
         addressCountry: "VN",
       },
+      // Shop opening hours, as on the Google Business Profile. Customer care hours differ; see the policies.
+      openingHoursSpecification: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        opens: "10:00",
+        closes: "22:00",
+      },
       sameAs: Object.values(socialProfiles),
     },
   ],
