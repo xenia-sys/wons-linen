@@ -6,6 +6,7 @@ import { selectNewArrivals } from "../../lib/new-arrivals";
 export const metadata: Metadata = {
   title: "New Arrivals",
   description: "Discover the latest Women’s and Men’s linen styles from WONS.",
+  alternates: { canonical: "/new-arrivals" },
 };
 
 export default async function NewArrivalsPage() {

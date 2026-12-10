@@ -25,8 +25,16 @@ function policyUrl(href: string, lang: Language) {
 
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const [{ slug }, { lang }] = await Promise.all([params, searchParams]);
-  if (isPolicy(slug)) return { title: policies[slug][lang === "vi" ? "vi" : "en"].title };
-  return { title: isInformationPage(slug) ? (await getInformationCopy(slug)).title : "Information" };
+  const url = `/information/${slug}`;
+  if (isPolicy(slug)) {
+    const language = lang === "vi" ? "vi" : "en";
+    return {
+      title: policies[slug][language].title,
+      alternates: { canonical: policyUrl(url, language), languages: { en: url, vi: policyUrl(url, "vi") } },
+    };
+  }
+  if (!isInformationPage(slug)) return { title: "Information" };
+  return { title: (await getInformationCopy(slug)).title, alternates: { canonical: url } };
 }
 
 const contacts: Record<string, string> = {

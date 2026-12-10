@@ -2,8 +2,7 @@ import type { MetadataRoute } from "next";
 import { getCatalog } from "../lib/catalog";
 import policies from "../content/store-policies.json";
 import { informationPages } from "../lib/information-pages";
-
-const site = "https://www.wonslinen.vn";
+import { siteUrl as site } from "../lib/store-identity";
 
 // Rebuilt at most hourly so newly published products appear without a deploy.
 export const revalidate = 3600;

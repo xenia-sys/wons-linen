@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { getCatalog } from "../lib/catalog";
@@ -6,6 +7,12 @@ import { storefrontImageUrl } from "../lib/storefront-images";
 import { GarmentArt } from "../components/garment-art";
 import { ProductCard } from "../components/product-card";
 import { Arrow } from "../components/icons";
+import { storeStructuredData } from "../lib/store-identity";
+export const metadata: Metadata = {
+  title: { absolute: "WONS LINEN | Pure Linen Clothing in Ho Chi Minh City" },
+  description: "The official WONS LINEN website. 100% linen clothing for Women and Men: dresses, shirts, trousers and sets. Visit our store at 115 Trần Huy Liệu, Phú Nhuận, Ho Chi Minh City.",
+  alternates: { canonical: "/" },
+};
 export default async function Home() {
   const [products, covers] = await Promise.all([getCatalog(), getStorefrontImages()]);
   const heroCover = covers["home-hero"];
@@ -13,6 +20,7 @@ export default async function Home() {
   const menCover = covers["home-men"];
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(storeStructuredData) }} />
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-copy">
           <p className="eyebrow">THE WONS LINEN EDIT / 01</p>

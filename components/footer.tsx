@@ -2,12 +2,13 @@
 import Link from "next/link";
 import { Arrow, FacebookIcon, InstagramIcon, ThreadsIcon } from "./icons";
 import { policyLinks } from "../lib/policy-links";
+import { socialProfiles } from "../lib/store-identity";
 import { storefrontCollections } from "../lib/storefront-navigation";
 import { useDisplayCurrency } from "./display-currency-provider";
 const socialLinks = [
-  { label: "WONS LINEN on Instagram", href: "https://www.instagram.com/wons_linen/", Icon: InstagramIcon },
-  { label: "WONS Fashion on Facebook", href: "https://www.facebook.com/WonSfashion/", Icon: FacebookIcon },
-  { label: "WONS LINEN on Threads", href: "https://www.threads.com/@wons_linen", Icon: ThreadsIcon },
+  { label: "WONS LINEN on Instagram", href: socialProfiles.instagram, Icon: InstagramIcon },
+  { label: "WONS Fashion on Facebook", href: socialProfiles.facebook, Icon: FacebookIcon },
+  { label: "WONS LINEN on Threads", href: socialProfiles.threads, Icon: ThreadsIcon },
 ];
 export function Footer({ ordersOpen, ordersPaused }: { ordersOpen: boolean; ordersPaused: boolean }) {
   const { currency } = useDisplayCurrency();

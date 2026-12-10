@@ -4,6 +4,7 @@ import { getCatalog } from "../lib/catalog";
 import { getDiscountPricing } from "../lib/discount-pricing";
 import { StorefrontShell } from "../components/storefront-shell";
 import { checkoutGatewaySecret, ordersPaused } from "../lib/checkout-config";
+import { siteUrl } from "../lib/store-identity";
 import "./globals.css";
 const sans = localFont({
   src: [
@@ -26,7 +27,7 @@ const serif = localFont({
 });
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.wonslinen.vn"),
+  metadataBase: new URL(siteUrl),
   title: { default: "WONS LINEN | Women & Men", template: "%s | WONS LINEN" },
   description:
     "The WONS LINEN collection. Easy silhouettes for Women and Men, at your own pace.",
