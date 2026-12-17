@@ -35,12 +35,21 @@ begin
 end $$;
 
 select set_config('request.jwt.claims',current_setting('wons.crm.editor'),true);
-do $$ begin
-  if exists(select 1 from public.wons_crm_customers) or exists(select 1 from public.wons_crm_birthdays) then raise exception 'Marketing read private CRM data'; end if;
-  update public.wons_crm_customers set profile_notes='Marketing edit' where id=current_setting('wons.crm.profile')::uuid;
-  if found then raise exception 'Marketing edited CRM'; end if;
+do $$
+declare target uuid := current_setting('wons.crm.profile')::uuid; v integer;
+begin
+  if not exists(select 1 from public.wons_crm_customers where id=target) or not exists(select 1 from public.wons_crm_birthdays where customer_id=target) then
+    raise exception 'Marketing cannot read existing CRM data'; end if;
+  update public.wons_crm_customers set profile_notes='Marketing edit' where id=target and version=2 returning version into v;
+  if v is distinct from 3 then raise exception 'Marketing could not edit an existing profile'; end if;
+  update public.wons_crm_birthdays set notes='Marketing reminder' where customer_id=target and version=2 returning version into v;
+  if v is distinct from 3 then raise exception 'Marketing could not edit an existing birthday'; end if;
+  begin insert into public.wons_crm_customers(full_name,segment) values ('Fixture unauthorized','domestic');
+    raise exception 'Marketing added a profile'; exception when insufficient_privilege then null; end;
   begin insert into public.wons_crm_birthdays(full_name,birthday,month) values ('Fixture unauthorized','17/12',12);
-    raise exception 'Marketing added birthday'; exception when insufficient_privilege then null; end;
+    raise exception 'Marketing added a birthday'; exception when insufficient_privilege then null; end;
+  begin delete from public.wons_crm_customers where id=target;
+    raise exception 'Marketing deleted a profile'; exception when insufficient_privilege then null; end;
 end $$;
 
 select set_config('request.jwt.claims',current_setting('wons.crm.customer'),true);
@@ -63,4 +72,4 @@ do $$ begin
   if exists(select 1 from public.wons_crm_customers) or exists(select 1 from public.wons_crm_birthdays) then raise exception 'Revoked session read CRM data'; end if;
 end $$;
 rollback;
-select 'PASS: CRM owner writes, linked birthdays, version checks, guest and marketing denial, and revoked-session denial' as result;
+select 'PASS: CRM Owner writes, Marketing read/edit only, birthday links, version checks, and denial for guests, customers and revoked sessions' as result;

@@ -8,7 +8,7 @@ export function isAdminPath(path: string) {
   return path === "/admin" || path.startsWith("/admin/");
 }
 export function ownerSection(path: string) {
-  return ["/admin/team", "/admin/activity", "/admin/orders", "/admin/customers", "/admin/storefront", "/admin/information"].some(section => path === section || path.startsWith(section + "/"));
+  return ["/admin/team", "/admin/activity", "/admin/orders", "/admin/storefront", "/admin/information"].some(section => path === section || path.startsWith(section + "/"));
 }
 function informationId(path: string) {
   const id = path.startsWith("/admin/information/") ? path.slice("/admin/information/".length) : null;
@@ -51,10 +51,10 @@ export function adminNavigation(role: StaffRole) {
     { href: "/admin", label: "Overview", group: "Store operations" },
     { href: "/admin/products", label: "Products", group: "Store operations" },
     { href: "/admin/discount-events", label: "Discount events", group: "Store operations" },
+    { href: "/admin/customers", label: "Customers", group: "Store operations" },
   ];
   return role === "owner" ? [...items,
     { href: "/admin/orders", label: "Orders", group: "Store operations" },
-    { href: "/admin/customers", label: "Customers", group: "Store operations" },
     { href: "/admin/storefront", label: "Storefront images", group: "Owner tools" },
     ...Object.entries(informationPages).map(([id, { label }]) => ({ href: `/admin/information/${id}`, label, group: "Owner tools" })),
     { href: "/admin/team", label: "Team & access", group: "Owner tools" },

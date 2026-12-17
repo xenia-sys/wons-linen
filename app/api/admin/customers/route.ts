@@ -9,7 +9,7 @@ const records = {
 
 export async function GET(request: Request) {
   try {
-    const { db } = await authorizedStaff(request, true);
+    const { db } = await authorizedStaff(request);
     async function read(kind: keyof typeof records) {
       const { table, columns } = records[kind];
       const all: unknown[] = [];
@@ -31,7 +31,7 @@ export async function GET(request: Request) {
 
 async function write(request: Request, editing: boolean) {
   try {
-    const { db } = await authorizedStaff(request, true);
+    const { db } = await authorizedStaff(request, !editing);
     const { kind, data, revision } = parseCrmWrite(await adminJson(request), editing);
     const { table, columns } = records[kind];
     const base = db.from(table);

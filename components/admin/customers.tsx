@@ -7,6 +7,7 @@ import {
   type BirthdayDraft, type BirthdayRecord, type CustomerDraft, type CustomerRecord,
 } from "../../lib/admin-customers";
 import { useAdminLanguage } from "./admin-language";
+import { useStaff } from "./admin-shell";
 
 type Data = { customers: CustomerRecord[]; birthdays: BirthdayRecord[] };
 type Editor = { kind: "customer"; record?: CustomerRecord } | { kind: "birthday"; record?: BirthdayRecord };
@@ -122,6 +123,7 @@ function RecordEditor({ editor, customers, onClose, onSave }: {
 
 export function Customers() {
   const { t, errorText } = useAdminLanguage();
+  const canCreate = useStaff().role === "owner";
   const months = useMonths();
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState("");
@@ -147,7 +149,10 @@ export function Customers() {
   const customers = data?.customers.filter(c => (!segment || c.segment === segment) && matches(`${c.full_name} ${c.phone}`)).sort((a, b) =>
     a.segment.localeCompare(b.segment) || (a.source_row ?? 0) - (b.source_row ?? 0)) ?? [];
   const birthdays = data?.birthdays.filter(b => (!month || month === b.month) && matches(b.full_name)).sort((a, b) => a.month - b.month || (a.source_row ?? 9999) - (b.source_row ?? 9999)) ?? [];
-  const open = (next: Editor) => { setNotice(""); setEditor(next); };
+  const open = (next: Editor) => {
+    if (!next.record && !canCreate) return;
+    setNotice(""); setEditor(next);
+  };
   function saved(kind: Editor["kind"], result: CustomerRecord | BirthdayRecord) {
     setData(current => {
       if (!current) return current;
@@ -161,13 +166,13 @@ export function Customers() {
     <header className="admin-page-heading">
       <div><p className="eyebrow">{t("STORE OPERATIONS")}</p><h1 id="customers-title">{t("Customers")}</h1>
         <p>{t("Manage customer profiles, past purchases and birthdays.")}</p></div>
-      {data && !editor && <button type="button" className="button dark" onClick={() => open({ kind: view })}>{t(view === "customer" ? "Add customer" : "Add birthday")}</button>}
+      {canCreate && data && !editor && <button type="button" className="button dark" onClick={() => open({ kind: view })}>{t(view === "customer" ? "Add customer" : "Add birthday")}</button>}
     </header>
     {error && <div className="admin-panel"><p role="alert" className="admin-error">{errorText(error)}</p>
       <button className="button" onClick={() => setRefresh(v => v + 1)}>{t("Try again")}</button></div>}
     {!data && !error && <p className="admin-panel" role="status">{t("Loading customers…")}</p>}
     {notice && <p className="admin-success" role="status">{t(notice)}</p>}
-    {data && (editor ? <RecordEditor editor={editor} customers={data.customers} onClose={() => setEditor(null)} onSave={saved} /> : <>
+    {data && (editor && (editor.record || canCreate) ? <RecordEditor editor={editor} customers={data.customers} onClose={() => setEditor(null)} onSave={saved} /> : <>
       <div className="crm-tabs" aria-label={t("Customers")}>
         {(["customer", "birthday"] as const).map(kind => <button key={kind} type="button" className="button" aria-pressed={kind === view}
           onClick={() => { setView(kind); setSearch(""); setNotice(""); }}>

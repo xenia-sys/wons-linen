@@ -9,6 +9,8 @@ Production entry: https://www.wonslinen.vn/admin/login (the custom domain; `wons
 | Publish or hide products                                                    | Yes              | Yes   |
 | Edit base prices in VND and schedule discount events                       | Yes              | Yes   |
 | Manage variant sizes, colours, SKUs and availability                        | Yes              | Yes   |
+| View and edit existing customer and birthday records                        | Yes              | Yes   |
+| Add customer profiles and birthday reminders                                | No               | Yes   |
 | Publish changes to the Our story and Client care pages                     | No               | Yes   |
 | Grant, change or disable team access                                        | No               | Yes   |
 | Read change history                                                         | No               | Yes   |
@@ -39,7 +41,7 @@ Production Auth URLs are configured. The founder's confirmed account demonstrate
 
 ## Customers
 
-Only Owners can open **Customers** in **Store operations**. The customer list supports name and phone search, domestic and international groups, contact details, sizes, customer notes and manually recorded purchases. **Birthday calendar** can be filtered by month, and each reminder can optionally link to a customer profile. Unmatched calendar entries may be kept as standalone reminders. CRM records do not create storefront accounts, checkout orders or revenue entries.
+Owners and Marketing Editors can open **Customers** in **Store operations** and edit existing profiles and birthday reminders. Only Owners can add profiles or reminders. The customer list supports name and phone search, domestic and international groups, contact details, sizes, customer notes and manually recorded purchases. **Birthday calendar** can be filtered by month, and each reminder can optionally link to a customer profile. Unmatched calendar entries may be kept as standalone reminders. CRM records do not create storefront accounts, checkout orders or revenue entries.
 
 Treat customer workbooks as private inputs. Imports go directly to the protected CRM tables, never to repository content or seed files. Imported rows keep their workbook row number, and official checkout records remain separate from CRM purchase notes.
 
