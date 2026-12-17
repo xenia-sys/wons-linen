@@ -1,0 +1,25 @@
+.crm-page { min-width: 0; }
+.crm-tabs { display: flex; flex-wrap: wrap; gap: .65rem; margin-bottom: 1rem; }
+.crm-tabs .button { color: inherit; background: var(--paper); border-color: var(--line); }
+.crm-tabs .button[aria-pressed="true"] { background: var(--surface); border-color: var(--control-border); font-weight: 700; }
+.crm-tabs span { margin-inline-start: .45rem; font-variant-numeric: tabular-nums; }
+.crm-fields, .crm-purchase { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.crm-fields label, .crm-purchase label, .crm-fieldset > label { margin: 0; }
+.crm-filters { margin-bottom: 1rem; }
+.crm-muted { color: var(--muted); }
+.crm-table-scroll { overflow-x: auto; margin-top: .85rem; }
+.crm-table { width: 100%; border-collapse: collapse; text-align: start; min-width: 620px; }
+.crm-table th, .crm-table td { padding: .8rem .6rem; text-align: start; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.crm-table thead { background: var(--surface); }
+.crm-contact { display: block; font-size: .88em; font-weight: 400; color: var(--muted); }
+.crm-table td:nth-last-child(1) { white-space: nowrap; }
+.crm-editor, .crm-fieldset { display: grid; gap: 1rem; }
+.crm-fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.crm-purchases { display: grid; gap: .8rem; }
+.crm-purchase { border: 1px solid var(--line); padding: .85rem; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; }
+.crm-purchase .button { align-self: end; }
+.crm-purchases > .button { justify-self: start; }
+@media (max-width: 620px) {
+  .crm-fields, .crm-purchase { grid-template-columns: minmax(0, 1fr); }
+  .crm-purchase .button { justify-self: start; }
+}

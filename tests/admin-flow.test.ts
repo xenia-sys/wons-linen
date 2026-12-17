@@ -27,7 +27,7 @@ test("Marketing deep links cannot open Owner sections", () => {
   assert.equal(adminNextPath("/admin/activity", "marketing_editor"), "/admin/products");
   assert.equal(adminNextPath("/admin/team", "marketing_editor"), "/admin/products");
   assert.equal(adminNextPath("/admin/products/" + productId, "marketing_editor"), "/admin/products/" + productId);
-  for (const path of ["/admin/team", "/admin/team/member", "/admin/activity", "/admin/activity/", "/admin/orders", "/admin/storefront", "/admin/information/our-story", "/admin/information/client-care"]) {
+  for (const path of ["/admin/team", "/admin/team/member", "/admin/activity", "/admin/activity/", "/admin/orders", "/admin/customers", "/admin/storefront", "/admin/information/our-story", "/admin/information/client-care"]) {
     assert.equal(canOpenAdminSection("marketing_editor", path), false);
     assert.equal(canOpenAdminSection("owner", path), true);
   }
@@ -36,6 +36,9 @@ test("navigation exposes operations to Marketing and additional Owner tools to O
   assert.deepEqual(adminNavigation("marketing_editor").map(item => item.href), ["/admin", "/admin/products", "/admin/discount-events"]);
   assert.deepEqual(adminNavigation("owner").filter(item => item.group === "Owner tools").map(item => item.href), ["/admin/storefront", "/admin/information/our-story", "/admin/information/client-care", "/admin/team", "/admin/activity"]);
   assert.ok(adminNavigation("owner").some(item => item.href === "/admin/orders"));
+  assert.ok(adminNavigation("owner").some(item => item.href === "/admin/customers"));
+  assert.equal(adminNextPath("/admin/customers", "owner"), "/admin/customers");
+  assert.equal(adminNextPath("/admin/customers", "marketing_editor"), "/admin/products");
 });
 test("information publication requires valid copy and keeps paragraph breaks from pasted text", () => {
   const input = { version: 2, eyebrow: " WONS ", title: "Our story", body: "One line\r\ncontinued.\r\n \r\nNext paragraph. " };

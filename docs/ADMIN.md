@@ -37,6 +37,12 @@ Production Auth URLs are configured. The founder's confirmed account demonstrate
 - Session checks have a timeout and distinguish expired sign-in, denied membership and connection errors with retry actions. Background token verification preserves the current page for the same account rather than unmounting it on each refresh.
 - The interface is English and keeps the approved Champagne Gold palette.
 
+## Customers
+
+Only Owners can open **Customers** in **Store operations**. The customer list supports name and phone search, domestic and international groups, contact details, sizes, customer notes and manually recorded purchases. **Birthday calendar** can be filtered by month, and each reminder can optionally link to a customer profile. Unmatched calendar entries may be kept as standalone reminders. CRM records do not create storefront accounts, checkout orders or revenue entries.
+
+Treat customer workbooks as private inputs. Imports go directly to the protected CRM tables, never to repository content or seed files. Imported rows keep their workbook row number, and official checkout records remain separate from CRM purchase notes.
+
 ## Product workflow
 
 The store now serves published, non-demo products only. The demo-product checkbox, Preview visibility option and hosted COD test controls have been removed. Historical test order records stay in the database for audit, but are excluded from the order inbox, new-order badge and sales reports.
