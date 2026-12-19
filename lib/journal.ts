@@ -35,6 +35,7 @@ export function journalCoverType(value: unknown) {
   return /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}\.(jpg|png|webp|avif)$/.exec(value)?.[1] ?? null;
 }
 export function journalCoverSrc(cover: string | null) {
+  if (cover === "/editorial/linen-weave.webp") return "/editorial/linen-weave-detail.webp";
   if (journalCoverType(cover)) return `/journal/cover/${cover}`;
   return journalCoverChoices.some(([path]) => path === cover) ? cover : null;
 }
