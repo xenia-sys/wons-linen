@@ -34,7 +34,7 @@ test("Marketing deep links cannot open Owner sections", () => {
 });
 test("navigation exposes operations to Marketing and additional Owner tools to Owner", () => {
   assert.deepEqual(adminNavigation("marketing_editor").map(item => item.href), ["/admin", "/admin/products", "/admin/discount-events", "/admin/customers"]);
-  assert.deepEqual(adminNavigation("owner").filter(item => item.group === "Owner tools").map(item => item.href), ["/admin/storefront", "/admin/information/our-story", "/admin/information/client-care", "/admin/team", "/admin/activity"]);
+  assert.deepEqual(adminNavigation("owner").filter(item => item.group === "Owner tools").map(item => item.href), ["/admin/storefront", "/admin/journal", "/admin/information/our-story", "/admin/information/client-care", "/admin/team", "/admin/activity"]);
   assert.ok(adminNavigation("owner").some(item => item.href === "/admin/orders"));
   assert.ok(adminNavigation("owner").some(item => item.href === "/admin/customers"));
   assert.equal(adminNextPath("/admin/customers", "owner"), "/admin/customers");

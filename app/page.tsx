@@ -6,6 +6,7 @@ import { ProductCard } from "../components/product-card";
 import { FabricPalette } from "../components/fabric-palette";
 import { CraftsmanshipBanner } from "../components/craftsmanship-banner";
 import { JournalRail } from "../components/journal-rail";
+import { getJournalSummaries } from "../lib/journal-content";
 import { getCatalog } from "../lib/catalog";
 import { getStorefrontImages } from "../lib/storefront-content";
 import { storefrontImageUrl } from "../lib/storefront-images";
@@ -27,7 +28,9 @@ const { streetAddress, addressLocality } = storeAddress;
 const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`WONS Fashion, ${streetAddress}, ${addressLocality}`)}`;
 
 export default async function Home() {
-  const [products, covers] = await Promise.all([getCatalog(), getStorefrontImages()]);
+  const [products, covers, stories] = await Promise.all([
+    getCatalog(), getStorefrontImages(), getJournalSummaries(8).catch(() => []),
+  ]);
   const hero = covers["home-hero"];
 
   return (
@@ -105,7 +108,7 @@ export default async function Home() {
 
       <FabricPalette />
       <CraftsmanshipBanner />
-      <JournalRail />
+      {stories.length > 0 && <JournalRail stories={stories} />}
 
       <section className={`${styles.section} ${styles.visit}`} aria-labelledby="visit-title">
         <div>

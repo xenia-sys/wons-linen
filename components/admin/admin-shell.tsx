@@ -175,7 +175,7 @@ function AdminWorkspace({ enabled, children }: { enabled: boolean; children: Rea
             const items = navigation.filter(item => item.group === group);
             return items.length ? <div className="admin-nav-group" key={group}>
               <p className="admin-nav-heading">{t(group)}</p>
-              {items.map(item => <Link key={item.href} href={item.href} aria-current={(path === item.href || (item.href === "/admin/products" && path.startsWith("/admin/products/"))) ? "page" : undefined}>{t(item.label)}{item.href === "/admin/orders" && <OrderInboxBadge />}</Link>)}
+              {items.map(item => <Link key={item.href} href={item.href} aria-current={(path === item.href || (["/admin/products", "/admin/journal"].includes(item.href) && path.startsWith(item.href + "/"))) ? "page" : undefined}>{t(item.label)}{item.href === "/admin/orders" && <OrderInboxBadge />}</Link>)}
             </div> : null;
           })}
         </nav>

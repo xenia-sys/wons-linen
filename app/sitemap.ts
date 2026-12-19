@@ -3,13 +3,13 @@ import { getCatalog } from "../lib/catalog";
 import policies from "../content/store-policies.json";
 import { informationPages } from "../lib/information-pages";
 import { siteUrl as site } from "../lib/store-identity";
-import { journalStories } from "../lib/editorial";
+import { getJournalSummaries } from "../lib/journal-content";
 
 // Rebuilt at most hourly so newly published products appear without a deploy.
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const products = await getCatalog();
+  const [products, stories] = await Promise.all([getCatalog(), getJournalSummaries().catch(() => [])]);
   const pages = ["", "/women", "/men", "/shop", "/new-arrivals"].map((path) => ({
     url: `${site}${path || "/"}`,
     changeFrequency: "weekly" as const,
@@ -26,7 +26,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "weekly" as const,
     priority: 0.7,
   }));
-  const journal = ["/journal", ...journalStories.map(({ slug }) => `/journal/${slug}`)].map((path) => ({
+  const journal = ["/journal", ...stories.map(({ slug }) => `/journal/${slug}`)].map((path) => ({
     url: `${site}${path}`,
     changeFrequency: "monthly" as const,
     priority: 0.5,

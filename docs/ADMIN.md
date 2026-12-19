@@ -12,6 +12,7 @@ Production entry: https://www.wonslinen.vn/admin/login (the custom domain; `wons
 | View and edit existing customer and birthday records                        | Yes              | Yes   |
 | Add customer profiles and birthday reminders                                | No               | Yes   |
 | Publish changes to the Our story and Client care pages                     | No               | Yes   |
+| Create, edit, publish and unpublish WONS Journal articles                   | No               | Yes   |
 | Grant, change or disable team access                                        | No               | Yes   |
 | Read change history                                                         | No               | Yes   |
 
@@ -60,6 +61,8 @@ To feature a published product, choose **Department → New Arrivals** and confi
 To replace a homepage cover, sign in as Owner and go to **Storefront images**. Choose an image for **Homepage main cover**, **Women cover** or **Men cover**, add a short image description and select **Publish image**. Each slot can be restored to the original WONS artwork independently. The upload uses a dedicated public Storage bucket in the existing WONS project; restoring the artwork removes the cover from the homepage and leaves the previously published file in Storage. Cover publication and restoration appear in **Activity history**.
 
 Under **Owner tools**, open **Our story** or **Client care** to edit the label above the title, the title and the English body copy. Leave a blank line between paragraphs. **Publish changes** updates the corresponding public page immediately and records the before/after copy in **Activity history → Website pages**. The three policy pages are managed separately.
+
+Under **Owner tools → WONS Journal**, open an existing article or select **New article**. Enter the English copy and choose a WONS photo or upload one. Use **Draft** to save privately and **Published** to display the article on the storefront. Returning a post to Draft hides the article and its uploaded cover unless another published article uses that cover. The first save fixes the URL. Publication history appears under **Activity history → WONS Journal**.
 
 Set each variant’s base price in **Price (VND)**. **Price (USD)** shows an estimate from the same reference rate as the storefront; the COD total remains in VND. The **Discount events** page lets Owner and Marketing Editor choose products, set a whole percentage from 1 to 99, and schedule the start and end in Vietnam time. **Save event** activates its schedule; clear **Enable this event** and save to pause it. Each selected product’s variants receive the same percentage off their own base prices. The highest active percentage applies when events overlap. Hidden products remain hidden.
 

@@ -25,6 +25,7 @@ export const activityTypes = [
   { value: "product_images", label: "Product images" },
   { value: "storefront_images", label: "Storefront images" },
   { value: "information_pages", label: "Website pages" },
+  { value: "journal_posts", label: "WONS Journal" },
   { value: "discount_events", label: "Discount events" },
   { value: "staff_members", label: "Team & permissions" },
 ];
@@ -66,6 +67,7 @@ export function activityTitle(entry: ActivityEntry, t: AdminTranslator = english
   if (entry.entity_type === "discount_events") return field(entry, "name") || t("Discount event");
   if (entry.entity_type === "storefront_images") return t(storefrontImageSlots.find(slot => slot.id === entry.entity_id)?.label ?? "Homepage cover");
   if (entry.entity_type === "information_pages") return t(isInformationPage(entry.entity_id) ? informationPages[entry.entity_id].label : "Website pages");
+  if (entry.entity_type === "journal_posts") return field(entry, "title") || t("WONS Journal");
   if (entry.entity_type === "staff_members") return field(entry, "display_name") || field(entry, "email") || t("Team member");
   if (entry.entity_type === "products") return field(entry, "name") || entry.product?.name || t("Product");
   if (entry.entity_type === "variants") return [entry.product?.name, field(entry, "sku")].filter(Boolean).join(" · ") || t("Product variant");
@@ -74,6 +76,7 @@ export function activityTitle(entry: ActivityEntry, t: AdminTranslator = english
 export function activityAction(entry: ActivityEntry) {
   if (entry.entity_type === "storefront_images") return entry.action === "DELETE" ? "Default cover restored" : "Cover published";
   if (entry.entity_type === "information_pages") return "Website page updated";
+  if (entry.entity_type === "journal_posts") return entry.action === "INSERT" ? "Journal article created" : "Journal article updated";
   const changed = activityChanges(entry);
   if (entry.entity_type === "discount_events") {
     if (entry.action === "INSERT") return "Discount event created";
@@ -130,7 +133,7 @@ export function activityValue(key: string, value: unknown, t: AdminTranslator = 
   return String(value);
 }
 export function activityProductId(entry: ActivityEntry): string | null {
-  if (["staff_members", "storefront_images", "discount_events", "information_pages"].includes(entry.entity_type)) return null;
+  if (["staff_members", "storefront_images", "discount_events", "information_pages", "journal_posts"].includes(entry.entity_type)) return null;
   const value = entry.entity_type === "products" ? entry.entity_id : entry.after_data?.product_id ?? entry.before_data?.product_id;
   return typeof value === "string" ? value : null;
 }

@@ -2,12 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { journalStories } from "../lib/editorial";
+import type { JournalSummary } from "../lib/journal";
 import { Arrow } from "./icons";
 import { JournalCard } from "./journal-card";
 import styles from "./editorial.module.css";
 
-export function JournalRail() {
+export function JournalRail({ stories }: { stories: JournalSummary[] }) {
   const rail = useRef<HTMLUListElement>(null);
   const [edges, setEdges] = useState({ start: true, end: false });
 
@@ -23,7 +23,7 @@ export function JournalRail() {
       observer.disconnect();
       list.removeEventListener("scroll", measure);
     };
-  }, []);
+  }, [stories.length]);
 
   function move(direction: number) {
     const list = rail.current;
@@ -53,7 +53,7 @@ export function JournalRail() {
           <button type="button" aria-controls="journal-stories" aria-label="Next journal stories" disabled={edges.end} onClick={() => move(1)}>›</button>
         </div>
         <ul ref={rail} id="journal-stories" className={styles.rail}>
-          {journalStories.map(story => <li key={story.slug}><JournalCard story={story} /></li>)}
+          {stories.map(story => <li key={story.slug}><JournalCard story={story} /></li>)}
         </ul>
       </div>
     </section>

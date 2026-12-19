@@ -1,33 +1,38 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { Arrow } from "../../../components/icons";
-import { journalStories } from "../../../lib/editorial";
+import { getJournalPost } from "../../../lib/journal-content";
+import { journalBody, journalCoverSrc, journalCoverType, journalSource, legacyJournalSlug, slubsJournalSlug } from "../../../lib/journal";
 import styles from "../../../components/editorial.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
 
 async function loadStory({ params }: Props) {
   const { slug } = await params;
-  return journalStories.find(story => story.slug === slug);
+  const story = await getJournalPost(slug === legacyJournalSlug ? slubsJournalSlug : slug);
+  if (!story) notFound();
+  if (slug === legacyJournalSlug) permanentRedirect(`/journal/${story.slug}`);
+  return story;
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const story = await loadStory(props);
-  if (!story) notFound();
+  const cover = journalCoverSrc(story.cover);
   return {
     title: story.title,
     description: story.excerpt,
     alternates: { canonical: `/journal/${story.slug}` },
     openGraph: { type: "article", title: story.title, description: story.excerpt,
-      images: [{ url: story.photo.src, alt: story.photo.alt }] },
+      ...(cover ? { images: [{ url: cover, alt: story.cover_alt }] } : {}) },
   };
 }
 
 export default async function JournalArticle(props: Props) {
   const story = await loadStory(props);
-  if (!story) notFound();
+  const cover = journalCoverSrc(story.cover);
+  const source = journalSource(story.source_url);
   return (
     <article className={styles.article} aria-labelledby="journal-article-title">
       <header className={styles.pageHeading}>
@@ -35,17 +40,15 @@ export default async function JournalArticle(props: Props) {
         <h1 id="journal-article-title">{story.title}</h1>
         <p>{story.excerpt}</p>
       </header>
-      <div className={styles.articlePhoto}>
-        <Image src={story.photo.src} alt={story.photo.alt} fill preload sizes="(max-width: 1024px) 90vw, 980px"
-          style={{ objectPosition: story.photo.position }} />
-      </div>
+      {cover && <div className={styles.articlePhoto}>
+        <Image src={cover} alt={story.cover_alt} fill preload sizes="(max-width: 1024px) 90vw, 980px"
+          unoptimized={Boolean(journalCoverType(story.cover))} style={{ objectPosition: `50% ${story.cover_y}%` }} />
+      </div>}
       <div className={styles.articleBody}>
-        {story.sections.map(({ heading, paragraphs }) => (
-          <section key={heading}>
-            <h2>{heading}</h2>
-            {paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-          </section>
-        ))}
+        {journalBody(story.body).map(({ kind, text }, index) =>
+          kind === "heading" ? <h2 key={index}>{text}</h2> : <p key={index}>{text}</p>
+        )}
+        {source && <p><a href={source} className="underlined-link" rel="noreferrer">Further reading <Arrow diagonal /></a></p>}
         <Link href="/journal" className="underlined-link">Read more stories <Arrow /></Link>
       </div>
     </article>
