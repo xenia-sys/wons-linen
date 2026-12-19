@@ -7,6 +7,7 @@ export const journalCoverChoices = [
   ["/editorial/women-collection.webp", "Linen in the WONS studio"],
   ["/editorial/men-collection.webp", "Rack of linen shirts"],
   ["/editorial/linen-weave.webp", "Close-up of woven linen"],
+  ["/editorial/linen-slubs-detail.webp", "Linen weave macro"],
   ["/editorial/pink-styling.webp", "Pink linen and white shorts"],
   ["/editorial/wons-studio.webp", "WONS studio sign"],
 ] as const;
