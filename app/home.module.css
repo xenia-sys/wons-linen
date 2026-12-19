@@ -52,21 +52,18 @@
 }
 
 .heroPhoto,
-.collectionPhoto,
-.storyPhoto {
+.collectionPhoto {
   position: relative;
   overflow: hidden;
   background: var(--surface);
 }
 
 .heroPhoto img,
-.collectionPhoto img,
-.storyPhoto img {
+.collectionPhoto img {
   object-fit: cover;
 }
 
-.section,
-.story {
+.section {
   width: min(89%, 88rem);
   margin-inline: auto;
 }
@@ -152,53 +149,6 @@
   color: var(--muted);
 }
 
-.story {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  background: var(--surface-soft);
-  margin-bottom: clamp(2.25rem, 5.5vw, 5.5rem);
-}
-
-.storyPhoto {
-  min-height: clamp(28rem, 42vw, 43rem);
-}
-
-.storyPhoto img {
-  object-position: 50% 62%;
-}
-
-.storyCopy {
-  align-self: center;
-  padding: clamp(1.5rem, 5vw, 5rem);
-}
-
-.story h2 {
-  font-size: clamp(2.25rem, 4.75vw, 5rem);
-  line-height: 1.1;
-  margin-block: .32em;
-}
-
-.storyCopy a {
-  margin-top: .8rem;
-}
-
-.swatch {
-  display: flex;
-  align-items: end;
-  gap: .75rem;
-  margin: clamp(1.25rem, 3vw, 2.5rem) 0 0;
-  color: var(--muted);
-  font-size: .6875rem;
-  letter-spacing: .12em;
-  line-height: 1.5;
-}
-
-.swatch img {
-  width: clamp(4rem, 7.5vw, 7rem);
-  height: auto;
-  border: 1px solid var(--line);
-}
-
 .visit {
   display: flex;
   align-items: center;
@@ -248,19 +198,6 @@
 
   .collectionNumber {
     display: none;
-  }
-
-  .story {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .storyPhoto {
-    min-height: 0;
-    aspect-ratio: 4 / 5;
-  }
-
-  .storyPhoto img {
-    object-position: 50% 60%;
   }
 
   .visit {

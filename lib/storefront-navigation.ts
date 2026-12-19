@@ -4,3 +4,8 @@ export const storefrontCollections = [
   { label: "Women", href: "/women" },
   { label: "Men", href: "/men" },
 ] as const;
+
+export const storefrontEditorial = [
+  { label: "Linen Palette", href: "/#fabric-palette" },
+  { label: "WONS Journal", href: "/journal" },
+] as const;

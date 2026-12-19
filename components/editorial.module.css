@@ -1,0 +1,371 @@
+.fabric {
+  background: #f9f7f3;
+}
+
+.fabricInner,
+.journalInner,
+.journalPage {
+  width: min(90%, 88rem);
+  margin-inline: auto;
+  padding-block: clamp(2.75rem, 6vw, 6rem);
+}
+
+.fabricInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  align-items: center;
+  gap: clamp(2rem, 7vw, 7rem);
+}
+
+.fabricMedia {
+  position: relative;
+}
+
+.fabricPhoto {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.fabricPhoto img,
+.craftPoster,
+.cardPhoto img,
+.articlePhoto img {
+  object-fit: cover;
+}
+
+.swatch {
+  position: absolute;
+  right: clamp(-1.5rem, -2vw, -.75rem);
+  bottom: 5%;
+  width: clamp(4.5rem, 11vw, 9rem);
+  aspect-ratio: 1;
+  box-shadow: 0 .5rem 1.5rem rgb(26 26 24 / .24);
+  isolation: isolate;
+}
+
+.swatch img {
+  object-fit: cover;
+  mix-blend-mode: luminosity;
+  opacity: .2;
+}
+
+.fabricCopy h2,
+.journalHeader h2 {
+  margin-block: .25em;
+  font-size: clamp(1.875rem, 3.6vw, 3.5rem);
+}
+
+.shadeDetails {
+  margin-top: 1.25rem;
+  max-width: 31rem;
+}
+
+.shadeDetails h3 {
+  color: var(--ink);
+  font-size: clamp(1.25rem, 2.15vw, 1.75rem);
+  font-weight: 500;
+}
+
+.shadeDetails p,
+.fabricNote,
+.journalHeader > div > p:not(:first-child),
+.card p,
+.pageHeading > p:not(.eyebrow),
+.articleBody p {
+  color: var(--muted);
+}
+
+.shadeDetails .gsm {
+  margin-block: .2rem .7rem;
+  font-size: .75rem;
+  letter-spacing: .12em;
+}
+
+.shades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 .1rem;
+  margin: 1rem 0 .3rem;
+}
+
+.shades button,
+.palettePager button,
+.railControls button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  color: var(--ink);
+}
+
+.shades button {
+  border: 0;
+  border-radius: 50%;
+}
+
+.shades button span {
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgb(26 26 24 / .24);
+  border-radius: 50%;
+}
+
+.shades button[aria-pressed="true"] span {
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.palettePager {
+  display: flex;
+  align-items: center;
+  gap: .2rem;
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.palettePager button {
+  border: 0;
+  font-size: 1.25rem;
+}
+
+.fabricNote {
+  max-width: 30rem;
+  margin-top: .55rem;
+  font-size: .8125rem;
+}
+
+.craftMedia {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 16 / 9;
+  min-height: 27rem;
+  max-height: 45rem;
+  background: #52443a;
+}
+
+.craftMedia video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #1a1a18;
+}
+
+.craftOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: start;
+  padding: clamp(1.25rem, 4.5vw, 4.25rem);
+  background: linear-gradient(0deg, rgb(24 20 17 / .94), rgb(24 20 17 / .45) 45%, transparent 82%);
+  color: #fff;
+}
+
+.craftOverlay h2,
+.craftBelow h2 {
+  font-size: clamp(1.875rem, 3.5vw, 3.25rem);
+  text-wrap: balance;
+}
+
+.craftOverlay p,
+.craftBelow p {
+  margin-top: .7rem;
+  max-width: 26rem;
+}
+
+.craftLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem 1.5rem;
+  margin-top: .5rem;
+}
+
+.craftOverlay .craftLinks a {
+  border-color: currentColor;
+}
+
+.craftOverlay a:focus-visible {
+  outline-color: #fff;
+}
+
+.craftBelow {
+  background: var(--surface-soft);
+  padding: 2rem 5%;
+}
+
+.journal {
+  background: #f7f5f0;
+}
+
+.journalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.railControls {
+  display: flex;
+  justify-content: end;
+  gap: .5rem;
+  margin-bottom: .5rem;
+}
+
+.railControls button {
+  border-color: var(--control-border);
+  border-radius: 50%;
+  font-size: 1.5rem;
+}
+
+.rail,
+.journalGrid {
+  --cards-gap: clamp(.875rem, 2vw, 1.75rem);
+  display: grid;
+  gap: var(--cards-gap);
+}
+
+.rail {
+  margin: 0;
+  padding: .35rem 0 .55rem;
+  list-style: none;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - var(--cards-gap) * 2) / 3);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--control-border) transparent;
+  scrollbar-width: thin;
+}
+
+.rail li {
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.cardLink {
+  display: block;
+  min-width: 0;
+}
+
+.cardLink:focus-visible {
+  outline-offset: -2px;
+}
+
+.cardPhoto,
+.articlePhoto {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.card h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-block: .8rem .4rem;
+}
+
+.card p {
+  font-size: .9375rem;
+  line-height: 1.62;
+}
+
+.cardLink > span {
+  margin-top: .25rem;
+  min-height: 44px;
+}
+
+.cardLink:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: .17em;
+}
+
+.pageHeading {
+  max-width: 52rem;
+  margin: 0 auto clamp(1.5rem, 4vw, 3rem);
+  text-align: center;
+}
+
+.pageHeading h1 {
+  margin-block: .45em .35em;
+  font-size: clamp(2.25rem, 5.4vw, 4.6rem);
+  text-wrap: balance;
+}
+
+.journalGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 67rem;
+  margin-inline: auto;
+  row-gap: 2.5rem;
+}
+
+.article {
+  width: min(90%, 61rem);
+  margin-inline: auto;
+  padding-block: clamp(2rem, 6vw, 5.5rem);
+}
+
+.articlePhoto {
+  aspect-ratio: 16 / 9;
+}
+
+.articleBody {
+  max-width: 42rem;
+  margin: 2rem auto 0;
+}
+
+.articleBody section + section {
+  margin-top: 2rem;
+}
+
+.articleBody h2 {
+  font-size: clamp(1.375rem, 3vw, 2.125rem);
+  margin-bottom: .7rem;
+}
+
+.articleBody p + p {
+  margin-top: .85rem;
+}
+
+.articleBody a {
+  margin-top: 1.25rem;
+}
+
+@media (max-width: 1000px) {
+  .rail {
+    grid-auto-columns: calc((100% - var(--cards-gap)) / 2);
+  }
+}
+
+@media (max-width: 700px) {
+  .fabricInner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .swatch {
+    right: -.25rem;
+  }
+
+  .craftMedia {
+    aspect-ratio: 5 / 6;
+    min-height: 0;
+  }
+
+  .rail {
+    grid-auto-columns: min(81%, 27rem);
+  }
+
+  .journalGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .articlePhoto {
+    aspect-ratio: 4 / 3;
+  }
+}

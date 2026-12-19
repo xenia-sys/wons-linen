@@ -2,11 +2,12 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useBag } from "./cart-provider";
 import { AccountIcon, BagIcon, SearchIcon } from "./icons";
 import { CurrencySelector } from "./currency-selector";
-import { storefrontCollections } from "../lib/storefront-navigation";
+import { storefrontCollections, storefrontEditorial } from "../lib/storefront-navigation";
+import "./storefront-header.css";
 
 export function Header({ ordersOpen, ordersPaused, menuOutletRef }: {
   ordersOpen: boolean;
@@ -16,8 +17,20 @@ export function Header({ ordersOpen, ordersPaused, menuOutletRef }: {
   const pathname = usePathname();
   const { count } = useBag();
   const menu = useRef<HTMLDialogElement>(null);
+  const [compact, setCompact] = useState(false);
 
   useEffect(() => { menu.current?.close(); }, [pathname]);
+  useEffect(() => {
+    const wide = window.matchMedia("(min-width: 1024px)");
+    const updateHeader = () => setCompact(wide.matches && window.scrollY >= 48);
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    wide.addEventListener("change", updateHeader);
+    return () => {
+      window.removeEventListener("scroll", updateHeader);
+      wide.removeEventListener("change", updateHeader);
+    };
+  }, []);
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 801px)");
     const closeOnDesktop = () => { if (desktop.matches) menu.current?.close(); };
@@ -25,8 +38,8 @@ export function Header({ ordersOpen, ordersPaused, menuOutletRef }: {
     return () => desktop.removeEventListener("change", closeOnDesktop);
   }, []);
 
-  function collectionLinks(onClick?: () => void) {
-    return storefrontCollections.map(({ label, href }) => (
+  function navigationLinks(onClick?: () => void) {
+    return [...storefrontCollections, ...storefrontEditorial].map(({ label, href }) => (
       <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} onClick={onClick}>{label}</Link>
     ));
   }
@@ -37,8 +50,7 @@ export function Header({ ordersOpen, ordersPaused, menuOutletRef }: {
       <div className="announcement">
         THE FIRST EDIT <span>—</span> {ordersOpen ? "FREE SHIPPING WITHIN VIETNAM" : ordersPaused ? "ORDERS ARE PAUSED FOR NOW" : "A WONS LINEN PREVIEW"}
       </div>
-      <header className="site-header">
-        <nav aria-label="Collections" className="main-nav">{collectionLinks()}</nav>
+      <header className="site-header" data-compact={compact}>
         <button className="mobile-menu-toggle" type="button" aria-label="Open navigation menu"
           aria-haspopup="dialog" aria-controls="mobile-navigation" onClick={() => menu.current?.showModal()}>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" strokeWidth="1.5" /></svg>
@@ -49,6 +61,7 @@ export function Header({ ordersOpen, ordersPaused, menuOutletRef }: {
             <Image src="/wons-logo-header.png" alt="WONS Fashion" width={200} height={200} priority unoptimized />
           </span>
         </Link>
+        <nav aria-label="Main navigation" className="main-nav">{navigationLinks()}</nav>
         <div className="header-actions">
           <Link href="/shop#search" className="search-link" aria-label="Search the collection"><SearchIcon /></Link>
           <CurrencySelector />
@@ -72,7 +85,7 @@ export function Header({ ordersOpen, ordersPaused, menuOutletRef }: {
               <h2 id="mobile-navigation-title">Menu</h2>
               <button type="button" className="mobile-panel-close" aria-label="Close navigation menu" onClick={() => menu.current?.close()}>×</button>
             </div>
-            <nav aria-label="Collections" className="mobile-nav-links">{collectionLinks(() => menu.current?.close())}</nav>
+            <nav aria-label="Main navigation" className="mobile-nav-links">{navigationLinks(() => menu.current?.close())}</nav>
             <div className="mobile-menu-outlet" ref={menuOutletRef} />
             <div className="mobile-menu-currency"><span>Currency</span><CurrencySelector statusId="mobile-currency-status" /></div>
           </div>

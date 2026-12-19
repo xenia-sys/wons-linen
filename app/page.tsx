@@ -3,6 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { Arrow } from "../components/icons";
 import { ProductCard } from "../components/product-card";
+import { FabricPalette } from "../components/fabric-palette";
+import { CraftsmanshipBanner } from "../components/craftsmanship-banner";
+import { JournalRail } from "../components/journal-rail";
 import { getCatalog } from "../lib/catalog";
 import { getStorefrontImages } from "../lib/storefront-content";
 import { storefrontImageUrl } from "../lib/storefront-images";
@@ -100,25 +103,9 @@ export default async function Home() {
         )}
       </section>
 
-      <section className={styles.story} aria-labelledby="story-title">
-        <div className={styles.storyPhoto}>
-          <Image src="/editorial/wons-story.webp" alt="A flowing white linen dress in warm afternoon light"
-            fill sizes="(max-width: 700px) 100vw, (max-width: 1536px) 48vw, 740px" />
-        </div>
-        <div className={styles.storyCopy}>
-          <p className="eyebrow">THE WONS WAY</p>
-          <h2 id="story-title">A closer look<br /> <em>at linen.</em></h2>
-          <p className={styles.lede}>
-            The grain of the weave. The folds that come with wear. A little room to move. These are the details we make space for.
-          </p>
-          <Link href="/information/our-story" className="underlined-link">Read our story <Arrow /></Link>
-          <figure className={styles.swatch}>
-            <Image src="/editorial/linen-weave.webp" alt="Close-up of the woven fibres in natural linen"
-              width={112} height={112} />
-            <figcaption>THE LINEN WEAVE</figcaption>
-          </figure>
-        </div>
-      </section>
+      <FabricPalette />
+      <CraftsmanshipBanner />
+      <JournalRail />
 
       <section className={`${styles.section} ${styles.visit}`} aria-labelledby="visit-title">
         <div>

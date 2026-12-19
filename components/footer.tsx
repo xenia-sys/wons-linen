@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Arrow, FacebookIcon, InstagramIcon, ThreadsIcon } from "./icons";
 import { policyLinks } from "../lib/policy-links";
 import { socialProfiles } from "../lib/store-identity";
-import { storefrontCollections } from "../lib/storefront-navigation";
+import { storefrontCollections, storefrontEditorial } from "../lib/storefront-navigation";
 import { useDisplayCurrency } from "./display-currency-provider";
 const socialLinks = [
   { label: "WONS LINEN on Instagram", href: socialProfiles.instagram, Icon: InstagramIcon },
@@ -40,6 +40,7 @@ export function Footer({ ordersOpen, ordersPaused }: { ordersOpen: boolean; orde
           <p className="eyebrow">A LITTLE MORE</p>
           <Link href="/information/our-story">Our story</Link>
           <Link href="/information/client-care">Client care</Link>
+          {storefrontEditorial.map(({ href, label }) => <Link href={href} key={href}>{label}</Link>)}
         </div>
         <nav className="footer-column footer-policies" aria-labelledby="footer-policies-title">
           <p className="eyebrow" id="footer-policies-title">POLICIES</p>

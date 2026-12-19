@@ -179,7 +179,24 @@
   }
 }
 @layer components {
-  .storefront { font-size: 16px; }
+  body:has(> .storefront) {
+    background: #fff;
+  }
+  .storefront {
+    /* The reference site pairs a white page with warm stone surfaces. */
+    --paper: #fff;
+    --surface-soft: #f8f6f2;
+    --surface: #f4f1eb;
+    --ink: #1a1a18;
+    --muted: #6e6b64;
+    --line: #eae7e0;
+    --accent: #d4cfc5;
+    --control-border: #8e877c;
+    --action: #61594d;
+    --action-hover: #3f382e;
+    background: var(--paper);
+    font-size: 16px;
+  }
   .skip-link {
     position: fixed;
     left: 16px;
@@ -404,19 +421,8 @@
     background: var(--surface-soft);
     overflow: hidden;
   }
-  .art-shirts {
-    background: linear-gradient(130deg, #eee2c6, #faf4e6);
-  }
-  .art-dresses,
-  .art-skirts {
-    background: linear-gradient(130deg, #f1e6cb, #fffcf4);
-  }
-  .art-sets {
-    background: linear-gradient(130deg, #eadbbb, #f6edda);
-  }
-  .art-trousers,
-  .art-shorts {
-    background: linear-gradient(130deg, #eadebf, #f7efdd);
+  .storefront .product-art {
+    background: linear-gradient(130deg, var(--surface), var(--surface-soft));
   }
   .product-art::before {
     content: "";
@@ -486,7 +492,7 @@
     transition: background 0.2s;
   }
   .product-card-link:hover .product-arrow {
-    background: #fffcf4a0;
+    background: color-mix(in srgb, var(--paper) 63%, transparent);
   }
   .product-title-row {
     margin: 17px 0 5px;
