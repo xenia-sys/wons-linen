@@ -219,13 +219,19 @@ test("pausing orders closes checkout even with a valid gateway credential in pro
     restore("VERCEL_ENV", saved.env);
   }
 });
-test("orders stay paused by default until reopened", async () => {
+test("production orders open with a configured gateway and respect the pause switch", async () => {
   const saved = { paused: process.env.WONS_ORDERS_PAUSED, gateway: process.env.WONS_ORDER_GATEWAY_SECRET, env: process.env.VERCEL_ENV };
   const restore = (name: string, value: string | undefined) => { if (value === undefined) delete process.env[name]; else process.env[name] = value; };
   try {
     process.env.VERCEL_ENV = "production";
     process.env.WONS_ORDER_GATEWAY_SECRET = "a".repeat(64);
     delete process.env.WONS_ORDERS_PAUSED;
+    assert.equal(ordersPaused(), false);
+    assert.equal(checkoutGatewaySecret(), "a".repeat(64));
+    delete process.env.WONS_ORDER_GATEWAY_SECRET;
+    assert.equal(checkoutGatewaySecret(), undefined);
+    process.env.WONS_ORDER_GATEWAY_SECRET = "a".repeat(64);
+    process.env.WONS_ORDERS_PAUSED = "true";
     assert.equal(ordersPaused(), true);
     assert.equal(checkoutGatewaySecret(), undefined);
     process.env.WONS_ORDERS_PAUSED = "false";
