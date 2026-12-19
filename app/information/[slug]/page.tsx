@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -5,7 +6,9 @@ import policies from "../../../content/store-policies.json";
 import { policyLinks } from "../../../lib/policy-links";
 import { getInformationCopy } from "../../../lib/information-content";
 import { informationParagraphs, isInformationPage } from "../../../lib/information-pages";
+import { Arrow } from "../../../components/icons";
 import "./policy.css";
+import styles from "./story.module.css";
 
 type PolicySlug = keyof typeof policies;
 type Language = "vi" | "en";
@@ -95,11 +98,28 @@ export default async function Information({ params, searchParams }: Props) {
   if (isPolicy(slug)) return <StorePolicy slug={slug} lang={lang === "vi" ? "vi" : "en"} />;
   if (!isInformationPage(slug)) notFound();
   const page = await getInformationCopy(slug);
+  const paragraphs = informationParagraphs(page.body);
+  if (slug === "our-story") {
+    return (
+      <article className={styles.story} aria-labelledby="story-title">
+        <div className={styles.cover}>
+          <Image src="/editorial/wons-story.webp" alt="A flowing white linen dress in warm afternoon light"
+            fill sizes="(max-width: 700px) 100vw, (max-width: 1450px) 42vw, 590px" preload />
+        </div>
+        <div className={styles.copy}>
+          <p className="eyebrow">{page.eyebrow}</p>
+          <h1 id="story-title">{page.title}</h1>
+          {paragraphs.map((p, index) => <p className={styles.paragraph} key={index}>{p}</p>)}
+          <Link href="/shop" className="underlined-link">Explore the collection <Arrow /></Link>
+        </div>
+      </article>
+    );
+  }
   return (
     <article className="information-page">
       <p className="eyebrow">{page.eyebrow}</p>
       <h1>{page.title}</h1>
-      {informationParagraphs(page.body).map((p, index) => (
+      {paragraphs.map((p, index) => (
         <p key={index}>{p}</p>
       ))}
       <Link href="/shop" className="underlined-link">

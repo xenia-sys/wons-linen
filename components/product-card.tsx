@@ -8,7 +8,10 @@ import { Arrow } from "./icons";
 import { imageFramingStyle } from "../lib/image-framing";
 import { isFreeSizeProduct } from "../lib/product-sizes";
 import { cardHoverImage } from "../lib/product-gallery";
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({
+  product,
+  imageSizes = "(max-width: 700px) 50vw, 33vw",
+}: { product: Product; imageSizes?: string }) {
   const lowest = [...product.variants].sort(
     (a, b) => unitPrice(a) - unitPrice(b),
   )[0];
@@ -27,7 +30,7 @@ export function ProductCard({ product }: { product: Product }) {
                 src={cover.src}
                 alt=""
                 fill
-                sizes="(max-width: 700px) 50vw, 33vw"
+                sizes={imageSizes}
                 className="product-photo"
                 style={imageFramingStyle(cover.framing)}
               />
@@ -36,7 +39,7 @@ export function ProductCard({ product }: { product: Product }) {
                   src={hover.src}
                   alt=""
                   fill
-                  sizes="(max-width: 700px) 50vw, 33vw"
+                  sizes={imageSizes}
                   className="product-photo product-photo-hover"
                   loading="lazy"
                   style={imageFramingStyle(hover.framing)}

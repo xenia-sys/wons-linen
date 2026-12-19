@@ -1,4 +1,9 @@
 export const siteUrl = "https://www.wonslinen.vn";
+export const storeAddress = {
+  streetAddress: "115 Trần Huy Liệu, Phú Nhuận Ward",
+  addressLocality: "Ho Chi Minh City",
+  addressCountry: "VN",
+};
 
 export const socialProfiles = {
   instagram: "https://www.instagram.com/wons_linen/",
@@ -30,9 +35,7 @@ export const storeStructuredData = {
       telephone: "+84912562991",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "115 Trần Huy Liệu, Phú Nhuận Ward",
-        addressLocality: "Ho Chi Minh City",
-        addressCountry: "VN",
+        ...storeAddress,
       },
       // Shop opening hours, as on the Google Business Profile. Customer care hours differ; see the policies.
       openingHoursSpecification: {

@@ -363,176 +363,6 @@
   .button.light:hover {
     background: white;
   }
-  .hero {
-    background: var(--surface);
-    position: relative;
-    min-height: 620px;
-    isolation: isolate;
-    overflow: hidden;
-  }
-  .hero::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 2px,
-      #8a713d05 2px,
-      #8a713d05 3px
-    );
-    z-index: 3;
-  }
-  .hero-copy {
-    position: relative;
-    z-index: 2;
-    padding: 85px 7% 110px;
-    width: 59%;
-  }
-  .hero .eyebrow {
-    color: #4f4434;
-  }
-  .hero h1 {
-    font-size: clamp(52px, 5.9vw, 88px);
-    margin: 25px 0;
-  }
-  .hero h1 em {
-    letter-spacing: -0.06em;
-  }
-  .hero-description {
-    color: #4f4434;
-    font-size: 16px;
-    line-height: 1.85;
-  }
-  .hero-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 22px;
-    margin-top: 36px;
-  }
-  .hero-men {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    font-size: 14px;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--action);
-  }
-  .hero-scene {
-    position: absolute;
-    right: 0;
-    top: 0;
-    width: 58%;
-    height: 100%;
-    background: linear-gradient(
-      110deg,
-      transparent,
-      #efe1bf 15%,
-      #f4e9cd 55%,
-      #e5d1a4
-    );
-  }
-  .home-cover-image {
-    object-fit: cover;
-  }
-  .hero-scene-photo::after,
-  .story-photo::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-  .hero-scene-photo::after {
-    background: linear-gradient(90deg, var(--surface), transparent 44%),
-      linear-gradient(0deg, var(--surface), transparent 18%);
-  }
-  .scene-arch {
-    position: absolute;
-    right: 8%;
-    top: 55px;
-    height: 530px;
-    width: 67%;
-    border-radius: 52% 52% 0 0;
-    background: linear-gradient(120deg, #c9ad72, #dcc695 50%, #ebddbb);
-    box-shadow: inset 18px 7px 30px #8a713d26;
-  }
-  .scene-fabric {
-    position: absolute;
-    right: -10%;
-    width: 28%;
-    height: 125%;
-    top: -10%;
-    transform: rotate(-16deg);
-    background: repeating-linear-gradient(
-      92deg,
-      #f5e9cf,
-      #e9d8b0 25%,
-      #fff6e2 42%,
-      #d8c18c 59%,
-      #f5e8c8 75%
-    );
-    box-shadow: -15px 0 25px #8a713d18;
-    opacity: 0.9;
-  }
-  .hero-garment-front {
-    position: absolute;
-    width: 82%;
-    top: 48px;
-    right: 5%;
-    transform: rotate(-8deg);
-  }
-  .hero-garment-back {
-    position: absolute;
-    width: 72%;
-    right: -8%;
-    top: 105px;
-    transform: rotate(7deg);
-    opacity: 0.8;
-  }
-  .scene-caption {
-    position: absolute;
-    right: 35px;
-    bottom: 75px;
-    font-size: 9px;
-    letter-spacing: 0.2em;
-    color: #4f4434;
-    writing-mode: vertical-rl;
-  }
-  .hero-bottom {
-    position: absolute;
-    bottom: 23px;
-    left: 4.2%;
-    right: 4.2%;
-    display: flex;
-    justify-content: space-between;
-    font-size: 9px;
-    letter-spacing: 0.16em;
-    z-index: 2;
-    padding-top: 15px;
-    border-top: 1px solid #8a713d55;
-  }
-  .intro-strip {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    padding: 42px 7%;
-    border-bottom: 1px solid var(--line);
-  }
-  .intro-strip p {
-    font-family: var(--font-serif), Georgia, serif;
-    font-size: 27px;
-    line-height: 1.4;
-    letter-spacing: -0.035em;
-  }
-  .intro-mark {
-    font-family: var(--font-serif), Georgia, serif;
-    font-size: 57px;
-    color: var(--action);
-    font-style: italic;
-  }
   .section-space {
     padding: 75px 5.5%;
   }
@@ -696,71 +526,6 @@
     color: var(--muted);
     text-align: center;
     padding-top: 32px;
-  }
-  .department-stories {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2px;
-  }
-  .department-story {
-    position: relative;
-    overflow: hidden;
-    min-height: 490px;
-  }
-  .women-story {
-    background: #f1e4c4;
-  }
-  .men-story {
-    background: #e4d2aa;
-  }
-  .story-art {
-    position: absolute;
-    top: 0;
-    right: -17%;
-    width: 79%;
-    height: 100%;
-    transform: rotate(-7deg);
-    opacity: 0.86;
-  }
-  .story-art svg {
-    height: 100%;
-    width: 100%;
-  }
-  .story-photo {
-    position: absolute;
-    inset: 0;
-  }
-  .women-story .story-photo { --story-scrim: #f1e4c4; }
-  .men-story .story-photo { --story-scrim: #e4d2aa; }
-  .story-photo::after {
-    background: linear-gradient(90deg, var(--story-scrim),
-      color-mix(in srgb, var(--story-scrim) 83%, transparent) 35%, transparent 85%);
-  }
-  .story-copy {
-    position: relative;
-    padding: 55px 9%;
-    z-index: 1;
-  }
-  .story-copy h2 {
-    font-size: clamp(27px, 3.2vw, 46px);
-    margin: 20px 0 100px;
-  }
-  .brand-note {
-    text-align: center;
-    max-width: 670px;
-    margin: auto;
-  }
-  .brand-note h2 {
-    margin: 24px 0;
-    font-size: 55px;
-  }
-  .brand-note > p:not(.eyebrow) {
-    max-width: 435px;
-    margin: auto;
-    color: var(--muted);
-  }
-  .brand-note .underlined-link {
-    margin-top: 25px;
   }
   .site-footer {
     padding: 55px 5.5% 20px;
@@ -1563,12 +1328,6 @@
 }
 @layer responsive {
   @media (min-width: 1600px) {
-    .hero-copy {
-      padding-left: 10%;
-    }
-    .hero-scene {
-      width: 55%;
-    }
     .section-space,
     .catalog-section,
     .product-detail,
@@ -1584,33 +1343,6 @@
     }
     .header-actions {
       gap: 12px;
-    }
-    .hero {
-      min-height: 580px;
-    }
-    .hero-copy {
-      padding-top: 75px;
-      width: 62%;
-    }
-    .hero-buttons {
-      gap: 16px;
-    }
-    .hero-scene {
-      width: 57%;
-    }
-    .hero-garment-front {
-      top: 80px;
-      width: 100%;
-      right: -2%;
-    }
-    .hero-garment-back {
-      width: 83%;
-      right: -14%;
-      top: 150px;
-    }
-    .scene-arch {
-      width: 80%;
-      right: -5%;
     }
     .section-space {
       padding: 55px 4%;
@@ -1663,94 +1395,6 @@
       font-size: 9px;
       padding: 8px;
       letter-spacing: 0.1em;
-    }
-    .hero {
-      min-height: 750px;
-    }
-    .hero-copy {
-      width: 100%;
-      padding: 37px 25px 0;
-    }
-    .hero h1 {
-      font-size: clamp(47px, 11.8vw, 68px);
-      margin: 20px 0 17px;
-    }
-    .hero-description {
-      font-size: 14px;
-    }
-    .hero-buttons {
-      margin-top: 24px;
-      gap: 18px;
-    }
-    .hero .button {
-      padding: 13px 17px;
-      min-height: 48px;
-      gap: 17px;
-      font-size: 13px;
-    }
-    .hero-men {
-      gap: 12px;
-      font-size: 13px;
-    }
-    .hero-scene {
-      width: 100%;
-      height: 355px;
-      top: auto;
-      bottom: 38px;
-      background: linear-gradient(180deg, #f4e9cd00, #e7d6ab);
-    }
-    .hero-scene-photo::after {
-      background: linear-gradient(180deg, var(--surface), transparent 28%);
-    }
-    .scene-arch {
-      height: 290px;
-      top: 45px;
-      width: 54%;
-      right: 13%;
-    }
-    .scene-fabric {
-      width: 18%;
-      right: -2%;
-      top: 20px;
-      height: 100%;
-    }
-    .hero-garment-front {
-      width: 67%;
-      right: 19%;
-      top: -20px;
-    }
-    .hero-garment-back {
-      width: 57%;
-      right: -3%;
-      top: 7px;
-    }
-    .scene-caption {
-      font-size: 8px;
-      bottom: 36px;
-      right: 20px;
-    }
-    .hero-bottom {
-      left: 25px;
-      right: 25px;
-      bottom: 15px;
-      font-size: 8px;
-      gap: 10px;
-      letter-spacing: 0.08em;
-      padding-top: 13px;
-    }
-    .intro-strip {
-      padding: 27px 25px;
-      gap: 20px;
-    }
-    .intro-strip .eyebrow {
-      max-width: 90px;
-      font-size: 9px;
-    }
-    .intro-strip p {
-      font-size: 22px;
-    }
-    .intro-mark {
-      display: none;
     }
     .section-space {
       padding: 45px 20px;
@@ -1825,32 +1469,6 @@
       font-size: 11px;
       line-height: 1.8;
       padding-top: 26px;
-    }
-    .department-stories {
-      grid-template-columns: 1fr;
-    }
-    .department-story {
-      min-height: 370px;
-    }
-    .story-copy {
-      padding: 32px 25px;
-    }
-    .story-copy h2 {
-      font-size: 35px;
-      margin: 20px 0 90px;
-    }
-    .story-copy .eyebrow {
-      font-size: 11px;
-    }
-    .story-art {
-      right: -8%;
-      width: 66%;
-    }
-    .brand-note h2 {
-      font-size: 45px;
-    }
-    .brand-note > p:not(.eyebrow) {
-      font-size: 14px;
     }
     .site-footer {
       padding: 35px 25px 20px;
@@ -2078,38 +1696,6 @@
     }
   }
   @media (max-width: 359px) {
-    .hero {
-      min-height: 710px;
-    }
-    .hero-copy {
-      padding-left: 20px;
-      padding-right: 20px;
-    }
-    .hero-buttons {
-      gap: 14px;
-    }
-    .hero .button {
-      gap: 10px;
-      padding: 12px;
-    }
-    .hero-men {
-      font-size: 12px;
-    }
-    .hero-scene {
-      height: 320px;
-    }
-    .hero-bottom {
-      left: 20px;
-      right: 20px;
-      font-size: 7px;
-    }
-    .intro-strip {
-      padding-left: 20px;
-      padding-right: 20px;
-    }
-    .intro-strip p {
-      font-size: 20px;
-    }
     .section-heading {
       flex-wrap: wrap;
     }

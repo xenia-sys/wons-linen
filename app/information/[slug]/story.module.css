@@ -1,0 +1,55 @@
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  align-items: start;
+  gap: clamp(1.5rem, 6vw, 6.5rem);
+  width: min(89%, 83rem);
+  margin-inline: auto;
+  padding-block: clamp(2.25rem, 6vw, 5.5rem);
+}
+
+.cover {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: var(--surface);
+}
+
+.cover img {
+  object-fit: cover;
+  object-position: 50% 63%;
+}
+
+.copy {
+  align-self: center;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.copy h1 {
+  margin-block: .35em .55em;
+  font-size: clamp(2.125rem, 5vw, 4.75rem);
+  line-height: 1.12;
+}
+
+.paragraph {
+  max-width: 36rem;
+  margin-bottom: 1.15rem;
+  color: var(--muted);
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+.copy a {
+  margin-top: .5rem;
+}
+
+@media (max-width: 700px) {
+  .story {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 1.25rem 2.75rem;
+  }
+
+  .cover {
+    aspect-ratio: 5 / 4;
+  }
+}
