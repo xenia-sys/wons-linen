@@ -15,8 +15,11 @@ export function CraftsmanshipBanner() {
             {captions && <track src={captions} kind="captions" srcLang="en" label="English" default />}
           </video>
         ) : (
-          <Image src={poster.src} alt={poster.alt} fill sizes="100vw"
-            className={styles.craftPoster} style={{ objectPosition: "50% 57%" }} />
+          <picture>
+            <source media="(max-width: 700px)" srcSet="/editorial/craftsmanship-mobile.webp" />
+            <Image src="/editorial/craftsmanship-wide.webp" alt={poster.alt} fill unoptimized
+              className={styles.craftPoster} style={{ objectPosition: "50% 57%" }} />
+          </picture>
         )}
         {!src && (
           <div className={styles.craftOverlay}>
