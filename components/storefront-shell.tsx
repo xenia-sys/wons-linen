@@ -57,7 +57,7 @@ export function StorefrontShell({
     <DisplayCurrencyProvider>
       <CartProvider products={products}>
         <div className="storefront">
-          <Header ordersOpen={ordersOpen} ordersPaused={ordersPaused} menuOutletRef={setMenuOutlet} />
+          <Header ordersPaused={ordersPaused} menuOutletRef={setMenuOutlet} />
           <MobileMenuOutlet.Provider value={menuOutlet}>
             <main id="main" tabIndex={-1}>{children}</main>
           </MobileMenuOutlet.Provider>

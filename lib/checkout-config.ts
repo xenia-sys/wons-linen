@@ -1,8 +1,5 @@
-/**
- * Orders are paused in code for now. To reopen, set ORDERS_PAUSED_BY_DEFAULT to false and deploy.
- * WONS_ORDERS_PAUSED in Vercel ("true" or "false") overrides this default after a redeploy.
- */
-const ORDERS_PAUSED_BY_DEFAULT = true;
+// Set WONS_ORDERS_PAUSED=true in production and redeploy to pause orders.
+const ORDERS_PAUSED_BY_DEFAULT = false;
 
 export function ordersPaused() {
   const setting = process.env.WONS_ORDERS_PAUSED;

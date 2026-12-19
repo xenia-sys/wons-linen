@@ -49,7 +49,7 @@ export default async function Home() {
       </div>
       <section className={styles.hero} aria-labelledby="hero-title">
         <div className={styles.heroCopy}>
-          <p className="eyebrow">WONS LINEN / THE FIRST EDIT</p>
+          <p className="eyebrow">WONS LINEN</p>
           <h1 id="hero-title">Linen for<br /> <em>slower days.</em></h1>
           <p className={styles.lede}>
             Easy silhouettes and natural textures for Women and Men. Made to wear at your own pace.

@@ -9,8 +9,7 @@ import { CurrencySelector } from "./currency-selector";
 import { storefrontCollections, storefrontEditorial } from "../lib/storefront-navigation";
 import "./storefront-header.css";
 
-export function Header({ ordersOpen, ordersPaused, menuOutletRef }: {
-  ordersOpen: boolean;
+export function Header({ ordersPaused, menuOutletRef }: {
   ordersPaused: boolean;
   menuOutletRef: (element: HTMLDivElement | null) => void;
 }) {
@@ -47,9 +46,6 @@ export function Header({ ordersOpen, ordersPaused, menuOutletRef }: {
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
-      <div className="announcement">
-        THE FIRST EDIT <span>—</span> {ordersOpen ? "FREE SHIPPING WITHIN VIETNAM" : ordersPaused ? "ORDERS ARE PAUSED FOR NOW" : "A WONS LINEN PREVIEW"}
-      </div>
       <header className="site-header" data-compact={compact}>
         <button className="mobile-menu-toggle" type="button" aria-label="Open navigation menu"
           aria-haspopup="dialog" aria-controls="mobile-navigation" onClick={() => menu.current?.showModal()}>
