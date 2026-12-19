@@ -1,3 +1,66 @@
+.brandOpening {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .brandOpening {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    background: #faf8f4;
+    pointer-events: none;
+    animation: openingCurtain 720ms cubic-bezier(.76, 0, .24, 1) 880ms both;
+  }
+
+  .brandOpeningLogo {
+    width: 227px;
+    height: auto;
+    animation: openingLogoIn 620ms cubic-bezier(.22, 1, .36, 1) 65ms both,
+      openingLogoOut 340ms ease 880ms forwards;
+  }
+
+  :global(html:has(:focus-visible)) .brandOpening {
+    display: none;
+  }
+
+  @keyframes openingLogoIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes openingLogoOut {
+    to {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes openingCurtain {
+    from {
+      transform: translateY(0);
+      visibility: visible;
+    }
+    to {
+      transform: translateY(-100%);
+      visibility: hidden;
+    }
+  }
+}
+
+@media (max-width: 700px) {
+  .brandOpeningLogo {
+    width: 183px;
+  }
+}
+
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);

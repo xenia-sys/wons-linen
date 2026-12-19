@@ -36,6 +36,17 @@ export default async function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(storeStructuredData) }} />
+      <div className={styles.brandOpening} aria-hidden="true" data-wons-opening="">
+        <Image
+          className={styles.brandOpeningLogo}
+          src="/wons-logo-header.png"
+          alt=""
+          width={227}
+          height={227}
+          loading="eager"
+          unoptimized
+        />
+      </div>
       <section className={styles.hero} aria-labelledby="hero-title">
         <div className={styles.heroCopy}>
           <p className="eyebrow">WONS LINEN / THE FIRST EDIT</p>
