@@ -40,10 +40,43 @@
   bottom: 5%;
   width: clamp(4.5rem, 11vw, 9rem);
   aspect-ratio: 1;
+  cursor: pointer;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.swatch:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* Align the 136px cloth at (104,104) in the 264px canvas. */
+.swatch canvas {
+  position: absolute;
+  width: 194.11765%;
+  height: 194.11765%;
+  max-width: none;
+  top: -76.47059%;
+  left: -76.47059%;
+  pointer-events: none;
+}
+
+.swatch canvas[hidden] {
+  display: none;
+}
+
+.swatch canvas:not([hidden]) + .swatchCloth {
+  visibility: hidden;
+}
+
+.swatch:has(canvas[hidden]) {
   filter: drop-shadow(0 .4rem .55rem rgb(26 26 24 / .25));
 }
 
 .swatchCloth {
+  display: block;
   width: 100%;
   height: 100%;
   /* Show a close crop so the weave stays visible even on the smallest sample. */
