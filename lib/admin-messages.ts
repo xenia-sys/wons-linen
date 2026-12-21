@@ -1,5 +1,9 @@
 // English source messages and Vietnamese translations for WONS Admin.
 export const vietnameseAdminMessages: Readonly<Record<string, string>> = {
+  "MATERIALS & COLOUR": "CHẤT LIỆU & MÀU SẮC",
+  "The palette changed. Reload before saving again.": "Bảng màu vừa được cập nhật ở cửa sổ khác. Hãy tải lại trước khi lưu.",
+  "Check the palette fields and use unique shade names.": "Kiểm tra các trường thông tin và đảm bảo tên màu không trùng nhau.",
+  "Palette updated": "Đã cập nhật bảng màu",
   "Language": "Ngôn ngữ",
   "Our story": "Câu chuyện WONS",
   "Client care": "Chăm sóc khách hàng",

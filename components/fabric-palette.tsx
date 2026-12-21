@@ -3,10 +3,12 @@
 import { createFabricCurl } from "./fabric-curl";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { fabricShades } from "../lib/editorial";
+import type { Palette } from "../lib/materials";
+import { storefrontImageUrl } from "../lib/storefront-images";
 import styles from "./editorial.module.css";
 
-export function FabricPalette() {
+export function FabricPalette({ palette }: { palette: Palette }) {
+  const fabricShades = palette.shades;
   const [selected, setSelected] = useState(0);
   const [shown, setShown] = useState(0);
   const loaded = useRef(new Set<number>());
@@ -25,7 +27,7 @@ export function FabricPalette() {
       renderer.stop();
       curl.current = null;
     };
-  }, []);
+  }, [fabricShades]);
 
   function choose(index: number) {
     if (index === selected) return;
@@ -45,7 +47,7 @@ export function FabricPalette() {
         <div className={styles.fabricMedia}>
           <div className={styles.fabricPhoto} style={{ backgroundColor: fabricShades[shown].hex }}>
             {fabricShades.map(({ photo }, index) => (
-              <Image key={photo.src} src={photo.src} alt={shown === index ? photo.alt : ""} fill
+              <Image key={index} src={photo.src.startsWith("materials/") ? storefrontImageUrl(photo.src) : photo.src} alt={shown === index ? photo.alt : ""} fill
                 loading="lazy" fetchPriority={index === selected ? "auto" : "low"}
                 sizes="(max-width: 700px) 90vw, (max-width: 1570px) 47vw, 700px"
                 style={{ objectPosition: photo.position }}
@@ -66,11 +68,11 @@ export function FabricPalette() {
           </button>
         </div>
         <div className={styles.fabricCopy}>
-          <p className="eyebrow">MATERIALS &amp; COLOUR</p>
-          <h2 id="fabric-title">The Linen Palette</h2>
+          <p className="eyebrow">{palette.label}</p>
+          <h2 id="fabric-title">{palette.title}</h2>
           <div className={styles.shadeDetails} aria-live="polite" aria-atomic="true">
             <h3>{shade.name}</h3>
-            <p className={styles.gsm}>{shade.gsm} GSM · LINEN</p>
+            <p className={styles.gsm}>{shade.gsm} GSM · {shade.material}</p>
             <p>{shade.note}</p>
           </div>
           <div className={styles.shades} role="group" aria-label="Choose a linen shade">
@@ -86,7 +88,7 @@ export function FabricPalette() {
             <span aria-hidden="true">{String(selected + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}</span>
             <button type="button" aria-label="Next shade" onClick={() => move(1)}>›</button>
           </div>
-          <p className={styles.fabricNote}>A guide to our palette. See each product for its available colours and fabric details.</p>
+          <p className={styles.fabricNote}>{palette.footer}</p>
         </div>
       </div>
     </section>

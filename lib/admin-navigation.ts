@@ -9,7 +9,7 @@ export function isAdminPath(path: string) {
   return path === "/admin" || path.startsWith("/admin/");
 }
 export function ownerSection(path: string) {
-  return ["/admin/team", "/admin/activity", "/admin/orders", "/admin/storefront", "/admin/information", "/admin/journal"].some(section => path === section || path.startsWith(section + "/"));
+  return ["/admin/team", "/admin/activity", "/admin/orders", "/admin/storefront", "/admin/materials", "/admin/information", "/admin/journal"].some(section => path === section || path.startsWith(section + "/"));
 }
 function informationId(path: string) {
   const id = path.startsWith("/admin/information/") ? path.slice("/admin/information/".length) : null;
@@ -21,7 +21,7 @@ export function canOpenAdminSection(role: StaffRole, path: string) {
 export function adminNextPath(value: unknown, role?: StaffRole): string {
   if (typeof value !== "string" || /[\\\u0000-\u001f\u007f]/.test(value)) return "/admin";
   const path = value.split(/[?#]/)[0].replace(/\/$/, "");
-  const allowed = ["/admin", "/admin/products", "/admin/products/new", "/admin/team", "/admin/activity", "/admin/orders", "/admin/customers", "/admin/storefront", "/admin/discount-events", "/admin/journal", "/admin/journal/new"].includes(path)
+  const allowed = ["/admin", "/admin/products", "/admin/products/new", "/admin/team", "/admin/activity", "/admin/orders", "/admin/customers", "/admin/storefront", "/admin/materials", "/admin/discount-events", "/admin/journal", "/admin/journal/new"].includes(path)
     || (path.startsWith("/admin/journal/") && isJournalSlug(path.slice("/admin/journal/".length)))
     || informationId(path) !== null
     || /^\/admin\/products\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(path);
@@ -36,6 +36,7 @@ export function adminSectionName(path: string) {
   if (id) return informationPages[id].label;
   if (path === "/admin/discount-events") return "Discount events";
   if (path === "/admin/activity") return "Activity history";
+  if (path === "/admin/materials") return "MATERIALS & COLOUR";
   if (path === "/admin/storefront") return "Storefront images";
   if (path === "/admin/orders") return "Orders";
   if (path === "/admin/customers") return "Customers";
@@ -61,6 +62,7 @@ export function adminNavigation(role: StaffRole) {
   return role === "owner" ? [...items,
     { href: "/admin/orders", label: "Orders", group: "Store operations" },
     { href: "/admin/storefront", label: "Storefront images", group: "Owner tools" },
+    { href: "/admin/materials", label: "MATERIALS & COLOUR", group: "Owner tools" },
     { href: "/admin/journal", label: "WONS Journal", group: "Owner tools" },
     ...Object.entries(informationPages).map(([id, { label }]) => ({ href: `/admin/information/${id}`, label, group: "Owner tools" })),
     { href: "/admin/team", label: "Team & access", group: "Owner tools" },
