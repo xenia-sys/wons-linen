@@ -1,4 +1,21 @@
+@font-face {
+  font-family: "WONS Admin Sans";
+  src: url("./customers/fonts/noto-sans-crm-regular.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "WONS Admin Sans";
+  src: url("./customers/fonts/noto-sans-crm-bold.woff") format("woff");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
 .admin-root {
+  /* The storefront subsets omit Vietnamese vowels, including in English-mode inputs. */
+  --font-sans: "WONS Admin Sans", system-ui, "Segoe UI", Arial, sans-serif;
   font-family: var(--font-sans), Arial, sans-serif;
   font-size: 15px;
   line-height: 1.6;
@@ -7,7 +24,18 @@
   min-height: 100dvh;
 }
 .admin-language-frame { position: relative; }
-.admin-language-frame[lang="vi"] .admin-root { --font-sans: system-ui; --font-serif: Georgia; }
+.admin-language-frame[lang="vi"] .admin-root {
+  --font-serif: var(--font-sans);
+}
+.admin-language-frame[lang="vi"] .admin-root :is(h1, h2, h3) {
+  line-height: 1.4;
+  letter-spacing: normal;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.admin-root :is(input, textarea, select, option, button) {
+  font-family: var(--font-sans);
+}
 .admin-access-language { position: absolute; z-index: 2; inset: 16px 4% auto auto; }
 .admin-root .admin-language-switch { display: inline-flex; align-items: center; gap: 7px; margin: 0; min-width: 0; position: relative; }
 .admin-language-switch svg { position: absolute; left: 10px; pointer-events: none; }
