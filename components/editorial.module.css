@@ -40,14 +40,32 @@
   bottom: 5%;
   width: clamp(4.5rem, 11vw, 9rem);
   aspect-ratio: 1;
-  box-shadow: 0 .5rem 1.5rem rgb(26 26 24 / .24);
-  isolation: isolate;
+  filter: drop-shadow(0 .4rem .55rem rgb(26 26 24 / .25));
 }
 
-.swatch img {
-  object-fit: cover;
-  mix-blend-mode: luminosity;
-  opacity: .2;
+.swatchCloth {
+  width: 100%;
+  height: 100%;
+  /* Show a close crop so the weave stays visible even on the smallest sample. */
+  background-image: linear-gradient(135deg, rgb(20 18 15 / .12), transparent 55%),
+    url("/editorial/linen-weave-detail.webp"), url("/editorial/linen-weave-detail.webp");
+  background-size: cover, 720px 720px, 720px 720px;
+  background-position: center;
+  background-blend-mode: normal, soft-light, multiply;
+}
+
+@supports (mask-composite: intersect) {
+  .swatchCloth {
+    /* Cut 24 teeth along each edge, like the reference fabric book. */
+    --edge: transparent 143deg, #000 143deg 217deg, transparent 217deg;
+    --tooth: calc(100% / 24);
+    mask:
+      conic-gradient(at 50% 0, var(--edge)) 0 0 / var(--tooth) 100% repeat-x,
+      conic-gradient(from 180deg at 50% 100%, var(--edge)) 0 0 / var(--tooth) 100% repeat-x,
+      conic-gradient(from 90deg at 100% 50%, var(--edge)) 0 0 / 100% var(--tooth) repeat-y,
+      conic-gradient(from 270deg at 0 50%, var(--edge)) 0 0 / 100% var(--tooth) repeat-y;
+    mask-composite: intersect;
+  }
 }
 
 .fabricCopy h2,

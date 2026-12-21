@@ -20,8 +20,8 @@ export function FabricPalette() {
               sizes="(max-width: 700px) 90vw, (max-width: 1570px) 47vw, 700px"
               style={{ objectPosition: shade.photo.position }} />
           </div>
-          <div className={styles.swatch} style={{ backgroundColor: shade.hex }} aria-hidden="true">
-            <Image src="/editorial/linen-weave.webp" alt="" fill sizes="140px" />
+          <div className={styles.swatch} aria-hidden="true">
+            <div className={styles.swatchCloth} style={{ backgroundColor: shade.hex }} />
           </div>
         </div>
         <div className={styles.fabricCopy}>
