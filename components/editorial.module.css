@@ -1,4 +1,5 @@
 .fabric {
+  overflow-x: clip;
   background: #f9f7f3;
 }
 
@@ -27,6 +28,17 @@
   overflow: hidden;
 }
 
+.fabricPhoto img {
+  opacity: 0;
+  transition: opacity 0s linear .32s;
+}
+
+.fabricPhoto img[data-active="true"] {
+  z-index: 1;
+  opacity: 1;
+  transition: opacity .32s ease-out;
+}
+
 .fabricPhoto img,
 .craftPoster,
 .cardPhoto img,
@@ -40,6 +52,7 @@
   bottom: 5%;
   width: clamp(4.5rem, 11vw, 9rem);
   aspect-ratio: 1;
+  z-index: 2;
   cursor: pointer;
   padding: 0;
   border: 0;
@@ -161,6 +174,30 @@
   height: 28px;
   border: 1px solid rgb(26 26 24 / .24);
   border-radius: 50%;
+}
+
+.swatch, .shades button, .palettePager button {
+  touch-action: manipulation;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .shades button span, .palettePager button {
+    transition: transform .16s ease;
+  }
+
+  .shades button:hover span {
+    transform: scale(1.08);
+  }
+
+  .palettePager button:hover {
+    transform: scale(1.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fabricPhoto img, .fabricPhoto img[data-active="true"] {
+    transition: none;
+  }
 }
 
 .shades button[aria-pressed="true"] span {
@@ -396,6 +433,10 @@
 @media (max-width: 700px) {
   .fabricInner {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fabricPhoto {
+    aspect-ratio: 4 / 5;
   }
 
   .swatch {

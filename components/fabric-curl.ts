@@ -10,10 +10,12 @@ export function createFabricCurl(swatchCanvas: HTMLCanvasElement) {
     frontSq: HTMLCanvasElement;
     frontRot: HTMLCanvasElement;
     backRot: HTMLCanvasElement;
-    dpr: number;
   }>();
   const linenWeaveImg = new Image();
-  linenWeaveImg.src = "/editorial/linen-weave-detail.webp";
+  let sampleWidth = 136;
+  let current = "";
+  const base = document.createElement("canvas");
+  const baseCtx = base.getContext("2d")!;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   swatchCanvas.width = CANVAS_CSS * dpr;
   swatchCanvas.height = CANVAS_CSS * dpr;
@@ -25,6 +27,9 @@ export function createFabricCurl(swatchCanvas: HTMLCanvasElement) {
   curlLayerCanvas.height = CANVAS_CSS * dpr;
   const curlLayerCtx = curlLayerCanvas.getContext("2d")!;
   curlLayerCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  base.width = swatchCanvas.width;
+  base.height = swatchCanvas.height;
+  baseCtx.scale(dpr, dpr);
   let swatchRafId = 0;
   function traceZigzagPath(ctx: CanvasRenderingContext2D, x: number, y: number, size: number) {
     const teeth = 24;
@@ -79,13 +84,14 @@ export function createFabricCurl(swatchCanvas: HTMLCanvasElement) {
 
     {
       // Match the close crop of the resting CSS sample.
-      const crop = linenWeaveImg.naturalWidth * swatchCanvas.clientWidth / CANVAS_CSS / 720;
-      const start = (linenWeaveImg.naturalWidth - crop) / 2;
+      const fraction = sampleWidth / 720;
+      const { naturalWidth: w, naturalHeight: h } = linenWeaveImg;
+      const crop = [(1 - fraction) * w / 2, (1 - fraction) * h / 2, w * fraction, h * fraction] as const;
       ctx.globalCompositeOperation = "multiply";
-      ctx.drawImage(linenWeaveImg, start, start, crop, crop, 0, 0, SWATCH_SIZE, SWATCH_SIZE);
+      ctx.drawImage(linenWeaveImg, ...crop, 0, 0, SWATCH_SIZE, SWATCH_SIZE);
       ctx.globalCompositeOperation = "soft-light";
       ctx.globalAlpha = isBack ? 0.55 : 1;
-      ctx.drawImage(linenWeaveImg, start, start, crop, crop, 0, 0, SWATCH_SIZE, SWATCH_SIZE);
+      ctx.drawImage(linenWeaveImg, ...crop, 0, 0, SWATCH_SIZE, SWATCH_SIZE);
       ctx.globalCompositeOperation = "source-over";
       ctx.globalAlpha = 1;
     }
@@ -123,7 +129,6 @@ export function createFabricCurl(swatchCanvas: HTMLCanvasElement) {
       frontSq,
       frontRot: makeRotated(frontSq),
       backRot: makeRotated(backSq),
-      dpr
     };
     swatchTexCache.set(hex, bundle);
     return bundle;
@@ -140,25 +145,23 @@ export function createFabricCurl(swatchCanvas: HTMLCanvasElement) {
     ctx.restore();
   }
 
-  // Project strips of the front and reverse faces around the moving fold.
-  function drawCurledFrame(bottomHex: string, topHex: string, progress: number) {
-    if (!swatchCtx || !curlLayerCtx) return;
-    const bottomBuf = getSwatchBuffers(bottomHex);
-    const topBuf = getSwatchBuffers(topHex);
-    const dpr = topBuf.dpr;
-    const cx = SWATCH_OFFSET + SWATCH_SIZE / 2;
-    const cy = SWATCH_OFFSET + SWATCH_SIZE / 2;
+  // Keep the stationary sheet and its shadows out of the animation loop.
+  function paintBase(hex: string) {
+    baseCtx.clearRect(0, 0, CANVAS_CSS, CANVAS_CSS);
+    drawSwatchStackBack(baseCtx);
+    baseCtx.drawImage(getSwatchBuffers(hex).frontSq, SWATCH_OFFSET, SWATCH_OFFSET, SWATCH_SIZE, SWATCH_SIZE);
+  }
 
+  function showBase() {
     swatchCtx.clearRect(0, 0, CANVAS_CSS, CANVAS_CSS);
-    drawSwatchStackBack(swatchCtx);
-    swatchCtx.save();
-    swatchCtx.shadowColor = "rgba(26, 26, 24, 0.2)";
-    swatchCtx.shadowBlur = 16;
-    swatchCtx.shadowOffsetX = 2;
-    swatchCtx.shadowOffsetY = 7;
-    swatchCtx.drawImage(bottomBuf.frontSq, SWATCH_OFFSET, SWATCH_OFFSET, SWATCH_SIZE, SWATCH_SIZE);
-    swatchCtx.restore();
+    swatchCtx.drawImage(base, 0, 0, CANVAS_CSS, CANVAS_CSS);
+  }
 
+  function drawCurledFrame(topHex: string, progress: number) {
+    const topBuf = getSwatchBuffers(topHex);
+    const cx = SWATCH_OFFSET + SWATCH_SIZE / 2;
+    const cy = cx;
+    showBase();
     const uMax = 98;
     const R = 25;
     const arcLen = Math.PI * R;
@@ -182,7 +185,7 @@ export function createFabricCurl(swatchCanvas: HTMLCanvasElement) {
     curlLayerCtx.translate(cx, cy);
     curlLayerCtx.rotate(CURL_ANGLE);
 
-    const step = 2.2;
+    const step = 2.8;
     const halfBuf = BUF_SIZE / 2;
 
     const flatEnd = Math.min(BUF_SIZE, Math.max(0, uFold + halfBuf));
@@ -220,19 +223,21 @@ export function createFabricCurl(swatchCanvas: HTMLCanvasElement) {
       const d = u - uFold;
       if (d < halfArc) continue;
 
-      let xProj, z, stripW;
-      if (d <= arcLen) {
-        const phi = d / R;
-        xProj = uFold + R * Math.sin(phi);
-        z = R * (1 - Math.cos(phi));
-        stripW = Math.max(0.75, step * Math.abs(Math.cos(phi)) + 0.7);
-      } else {
-        const tail = d - arcLen;
-        xProj = uFold - tail;
-        z = Math.max(10, 2 * R - tail * 0.16);
-        stripW = step + 0.7;
+      if (d >= arcLen) {
+        // The rest of the reverse face is flat. Mirror it in a single draw.
+        const width = BUF_SIZE - sx;
+        curlLayerCtx.save();
+        curlLayerCtx.translate(uFold - (d - arcLen), -7);
+        curlLayerCtx.scale(-1, 1.12);
+        curlLayerCtx.drawImage(topBuf.backRot, sx * dpr, 0, width * dpr, BUF_SIZE * dpr,
+          0, -halfBuf, width, BUF_SIZE);
+        curlLayerCtx.restore();
+        break;
       }
-
+      const phi = d / R;
+      const xProj = uFold + R * Math.sin(phi);
+      const z = R * (1 - Math.cos(phi));
+      const stripW = Math.max(0.75, step * Math.abs(Math.cos(phi)) + 0.7);
       const scaleY = 1 + z * 0.0024;
       const yLift = -z * 0.14;
 
@@ -271,45 +276,66 @@ export function createFabricCurl(swatchCanvas: HTMLCanvasElement) {
     swatchCtx.restore();
   }
 
-  function animateSwatchCurl(fromHex: string, toHex: string, isBackward: boolean) {
-    stop();
-    if (!linenWeaveImg.naturalWidth || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  function rest() {
+    paintBase(current);
+    showBase();
     swatchCanvas.hidden = false;
+  }
+
+  let ready = false;
+  function init(initial: string) {
+    current = initial;
+    linenWeaveImg.onload = () => {
+      ready = true;
+      rest();
+    };
+    linenWeaveImg.src = "/editorial/linen-weave-detail.webp";
+  }
+
+  const observer = new ResizeObserver(([entry]) => {
+    const width = Math.round(entry.contentRect.width);
+    if (!width || width === sampleWidth) return;
+    sampleWidth = width;
     swatchTexCache.clear();
-    const duration = 900;
-    const startTime = performance.now();
+    if (ready && !swatchRafId) rest();
+  });
+  observer.observe(swatchCanvas.parentElement!);
 
-    const easePage = (x: number) => {
-      const sine = -(Math.cos(Math.PI * x) - 1) / 2;
-      const cubic = x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-      return sine * 0.65 + cubic * 0.35;
-    };
-
+  function flip(from: string, to: string, backward: boolean) {
+    current = to;
+    if (!ready) return;
+    const interrupted = !!swatchRafId;
+    cancelAnimationFrame(swatchRafId);
+    swatchRafId = 0;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      rest();
+      return;
+    }
+    const duration = interrupted ? 300 : 480;
+    const start = performance.now();
+    const top = backward ? to : from;
+    paintBase(backward ? from : to);
     const tick = (now: number) => {
-      const raw = Math.min(1, Math.max(0, now - startTime) / duration);
-      const eased = Math.min(1, Math.max(0, easePage(raw)));
-
-      if (!isBackward) {
-        drawCurledFrame(toHex, fromHex, eased);
-      } else {
-        drawCurledFrame(fromHex, toHex, 1 - eased);
-      }
-
-      if (raw < 1) {
-        swatchRafId = requestAnimationFrame(tick);
-      } else {
+      const t = Math.max(0, (now - start) / duration);
+      if (t >= 1) {
         swatchRafId = 0;
-        swatchCanvas.hidden = true;
+        rest();
+        return;
       }
+      // Start moving immediately, then settle softly.
+      const progress = t + 0.6 * t * t * (1 - t);
+      drawCurledFrame(top, backward ? 1 - progress : progress);
+      swatchRafId = requestAnimationFrame(tick);
     };
-
-    tick(startTime);
+    swatchRafId = requestAnimationFrame(tick);
   }
 
   function stop() {
+    observer.disconnect();
+    linenWeaveImg.onload = null;
     cancelAnimationFrame(swatchRafId);
     swatchCanvas.hidden = true;
   }
 
-  return { flip: animateSwatchCurl, stop };
+  return { init, flip, stop };
 }

@@ -8,6 +8,9 @@ import styles from "./editorial.module.css";
 
 export function FabricPalette() {
   const [selected, setSelected] = useState(0);
+  const [shown, setShown] = useState(0);
+  const loaded = useRef(new Set<number>());
+  const requested = useRef(0);
   const shade = fabricShades[selected];
   const total = fabricShades.length;
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -16,6 +19,7 @@ export function FabricPalette() {
   useEffect(() => {
     if (!canvas.current || !canvas.current.getContext("2d")) return;
     const renderer = createFabricCurl(canvas.current);
+    renderer.init(fabricShades[requested.current].hex);
     curl.current = renderer;
     return () => {
       renderer.stop();
@@ -28,6 +32,8 @@ export function FabricPalette() {
     const backward = (index < selected && !(selected === total - 1 && index === 0))
       || (selected === 0 && index === total - 1);
     curl.current?.flip(shade.hex, fabricShades[index].hex, backward);
+    requested.current = index;
+    if (loaded.current.has(index)) setShown(index);
     setSelected(index);
   }
 
@@ -37,10 +43,22 @@ export function FabricPalette() {
     <section id="fabric-palette" className={styles.fabric} aria-labelledby="fabric-title">
       <div className={styles.fabricInner}>
         <div className={styles.fabricMedia}>
-          <div className={styles.fabricPhoto} style={{ backgroundColor: shade.hex }}>
-            <Image src={shade.photo.src} alt={shade.photo.alt} fill
-              sizes="(max-width: 700px) 90vw, (max-width: 1570px) 47vw, 700px"
-              style={{ objectPosition: shade.photo.position }} />
+          <div className={styles.fabricPhoto} style={{ backgroundColor: fabricShades[shown].hex }}>
+            {fabricShades.map(({ photo }, index) => (
+              <Image key={photo.src} src={photo.src} alt={shown === index ? photo.alt : ""} fill
+                loading="lazy" fetchPriority={index === selected ? "auto" : "low"}
+                sizes="(max-width: 700px) 90vw, (max-width: 1570px) 47vw, 700px"
+                style={{ objectPosition: photo.position }}
+                data-active={index === shown}
+                onLoad={() => {
+                  loaded.current.add(index);
+                  if (requested.current === index) setShown(index);
+                }}
+                onError={() => {
+                  loaded.current.delete(index);
+                  // Keep the last valid photo if this asset fails.
+                }} />
+            ))}
           </div>
           <button type="button" className={styles.swatch} aria-label="Next linen shade" onClick={() => move(1)}>
             <canvas ref={canvas} hidden aria-hidden="true" />
