@@ -165,7 +165,8 @@ export function createFabricCurl(swatchCanvas: HTMLCanvasElement) {
     const uMax = 98;
     const R = 25;
     const arcLen = Math.PI * R;
-    const uFold = uMax + 4 - progress * (uMax * 2 + arcLen + 22);
+    // Stop the fold before the reflected tip reaches the canvas boundary.
+    const uFold = uMax + 2 - progress * 136;
 
     swatchCtx.save();
     traceZigzagPath(swatchCtx, SWATCH_OFFSET, SWATCH_OFFSET, SWATCH_SIZE);
@@ -176,6 +177,7 @@ export function createFabricCurl(swatchCanvas: HTMLCanvasElement) {
     underShadow.addColorStop(0, "rgba(20, 18, 15, 0.36)");
     underShadow.addColorStop(0.45, "rgba(20, 18, 15, 0.14)");
     underShadow.addColorStop(1, "rgba(20, 18, 15, 0)");
+    swatchCtx.globalAlpha = Math.min(1, (1 - progress) / 0.34);
     swatchCtx.fillStyle = underShadow;
     swatchCtx.fillRect(uFold - 10, -120, 62, 240);
     swatchCtx.restore();
@@ -266,7 +268,7 @@ export function createFabricCurl(swatchCanvas: HTMLCanvasElement) {
 
     swatchCtx.save();
 
-    const fadeAlpha = progress > 0.78 ? Math.max(0, 1 - (progress - 0.78) / 0.22) : 1;
+    const fadeAlpha = Math.min(1, (1 - progress) / 0.34);
     swatchCtx.globalAlpha = fadeAlpha;
     swatchCtx.shadowColor = "rgba(20, 18, 15, 0.28)";
     swatchCtx.shadowBlur = 16;
@@ -323,7 +325,7 @@ export function createFabricCurl(swatchCanvas: HTMLCanvasElement) {
         return;
       }
       // Start moving immediately, then settle softly.
-      const progress = t + 0.6 * t * t * (1 - t);
+      const progress = t + 0.22 * t * (1 - t);
       drawCurledFrame(top, backward ? 1 - progress : progress);
       swatchRafId = requestAnimationFrame(tick);
     };
