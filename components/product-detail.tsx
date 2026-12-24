@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { Product } from "../lib/types";
 import { remainingVariantQuantity, unitPrice } from "../lib/commerce";
 import { ProductPrice } from "./product-price";
+import { showBagControls } from "../lib/bag-visibility";
 import { useBag } from "./cart-provider";
 import { ProductGallery } from "./product-gallery";
 import { preferredColour } from "../lib/product-gallery";
@@ -136,53 +137,55 @@ export function ProductDetail({ product, canOrder, paused = false }: { product: 
               description. Contact WONS if you need help choosing a size.
             </p>}
           </details>
-          <form className="product-purchase" onSubmit={event => {
-            event.preventDefault();
-            if (!variant || !canAdd) return;
-            const addedCount = add(variant.id, quantity);
-            setAdded(addedCount);
-            setAddError(addedCount === 0);
-            if (addedCount > 0) setQuantityInput("1");
-          }}>
-            <label className="product-quantity-label" htmlFor="product-quantity">Quantity</label>
-            <div className="product-purchase-row">
-              <div className="quantity-control product-quantity">
-                <button type="button" aria-label="Decrease quantity" disabled={!quantityEnabled || quantity <= 1}
-                  onClick={() => selectQuantity(String(Math.max(1, Math.min(maxQuantity, quantity - 1))))}>−</button>
-                <input id="product-quantity" type="text" inputMode="numeric" autoComplete="off" maxLength={4} value={quantityInput}
-                  disabled={!quantityEnabled} aria-describedby="product-quantity-help"
-                  aria-invalid={quantityEnabled && !validQuantity ? true : undefined} onChange={event => selectQuantity(event.target.value)} />
-                <button type="button" aria-label="Increase quantity" disabled={!quantityEnabled || quantity >= maxQuantity}
-                  onClick={() => selectQuantity(String(Math.min(maxQuantity, quantity + 1)))}>+</button>
+          {showBagControls && <>
+            <form className="product-purchase" onSubmit={event => {
+              event.preventDefault();
+              if (!variant || !canAdd) return;
+              const addedCount = add(variant.id, quantity);
+              setAdded(addedCount);
+              setAddError(addedCount === 0);
+              if (addedCount > 0) setQuantityInput("1");
+            }}>
+              <label className="product-quantity-label" htmlFor="product-quantity">Quantity</label>
+              <div className="product-purchase-row">
+                <div className="quantity-control product-quantity">
+                  <button type="button" aria-label="Decrease quantity" disabled={!quantityEnabled || quantity <= 1}
+                    onClick={() => selectQuantity(String(Math.max(1, Math.min(maxQuantity, quantity - 1))))}>−</button>
+                  <input id="product-quantity" type="text" inputMode="numeric" autoComplete="off" maxLength={4} value={quantityInput}
+                    disabled={!quantityEnabled} aria-describedby="product-quantity-help"
+                    aria-invalid={quantityEnabled && !validQuantity ? true : undefined} onChange={event => selectQuantity(event.target.value)} />
+                  <button type="button" aria-label="Increase quantity" disabled={!quantityEnabled || quantity >= maxQuantity}
+                    onClick={() => selectQuantity(String(Math.min(maxQuantity, quantity + 1)))}>+</button>
+                </div>
+                <button type="submit" className="button dark add-button" disabled={!canAdd}>
+                  {!ready ? "Loading your bag…" : !variant ? "Select a size" : atLimit ? "Quantity limit reached"
+                    : !maxQuantity ? "Unavailable" : canOrder ? "Add to bag" : paused ? "Orders paused" : "Orders are not open"}
+                  <Arrow />
+                </button>
               </div>
-              <button type="submit" className="button dark add-button" disabled={!canAdd}>
-                {!ready ? "Loading your bag…" : !variant ? "Select a size" : atLimit ? "Quantity limit reached"
-                  : !maxQuantity ? "Unavailable" : canOrder ? "Add to bag" : paused ? "Orders paused" : "Orders are not open"}
-                <Arrow />
-              </button>
-            </div>
-            <p className="product-quantity-help" id="product-quantity-help">
-              {quantityEnabled && !validQuantity ? `Enter a whole number from 1 to ${maxQuantity}.`
-                : quantityEnabled ? `You can add up to ${maxQuantity} ${maxQuantity === 1 ? "item" : "items"}.` : "Choose an available colour and size."}
-            </p>
-          </form>
-          <div className="added-status" role="status">
-            {added > 0 && (
-              <>
-                {added} {added === 1 ? "item" : "items"} added to your bag. <Link href="/bag">View bag →</Link>
-              </>
-            )}
-            {addError && <p>Stock has changed. Refresh the page and try again.</p>}
-            {!storageAvailable && (
-              <p>
-                Your bag is available for this visit; browser storage is
-                unavailable.
+              <p className="product-quantity-help" id="product-quantity-help">
+                {quantityEnabled && !validQuantity ? `Enter a whole number from 1 to ${maxQuantity}.`
+                  : quantityEnabled ? `You can add up to ${maxQuantity} ${maxQuantity === 1 ? "item" : "items"}.` : "Choose an available colour and size."}
               </p>
-            )}
-          </div>
-          <p className="detail-disclaimer">
-            {canOrder ? "Items are reserved when you place an order. WONS will contact you to confirm." : paused ? "We are not taking orders for a short while. Please check back soon." : "Try the bag experience. This item is not available to order."}
-          </p>
+            </form>
+            <div className="added-status" role="status">
+              {added > 0 && (
+                <>
+                  {added} {added === 1 ? "item" : "items"} added to your bag. <Link href="/bag">View bag →</Link>
+                </>
+              )}
+              {addError && <p>Stock has changed. Refresh the page and try again.</p>}
+              {!storageAvailable && (
+                <p>
+                  Your bag is available for this visit; browser storage is
+                  unavailable.
+                </p>
+              )}
+            </div>
+            <p className="detail-disclaimer">
+              {canOrder ? "Items are reserved when you place an order. WONS will contact you to confirm." : paused ? "We are not taking orders for a short while. Please check back soon." : "Try the bag experience. This item is not available to order."}
+            </p>
+          </>}
           <div className="product-accordions">
             <details>
               <summary>

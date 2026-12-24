@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { showBagControls } from "../lib/bag-visibility";
 import { useBag } from "./cart-provider";
 import { AccountIcon, BagIcon, SearchIcon } from "./icons";
 import { CurrencySelector } from "./currency-selector";
@@ -61,8 +62,7 @@ export function Header({ ordersPaused, menuOutletRef }: {
         <div className="header-actions">
           <Link href="/shop#search" className="search-link" aria-label="Search the collection"><SearchIcon /></Link>
           <CurrencySelector />
-          {/* The bag is hidden while orders are paused. */}
-          {!ordersPaused && (
+          {showBagControls && !ordersPaused && (
             <Link href="/bag" className="bag-link" aria-label={`Shopping bag, ${count} ${count === 1 ? "item" : "items"}`}>
               <BagIcon />
               <span className="bag-label">Bag</span>
