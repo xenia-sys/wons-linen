@@ -5,6 +5,7 @@ import type { Product } from "../lib/types";
 import { CartProvider } from "./cart-provider";
 import { DisplayCurrencyProvider } from "./display-currency-provider";
 import { Header } from "./header";
+import { ContactMenu } from "./contact-menu";
 import { Footer } from "./footer";
 import { MobileMenuOutlet } from "./mobile-menu-outlet";
 export function StorefrontShell({
@@ -62,6 +63,7 @@ export function StorefrontShell({
             <main id="main" tabIndex={-1}>{children}</main>
           </MobileMenuOutlet.Provider>
           <Footer ordersOpen={ordersOpen} ordersPaused={ordersPaused} />
+          <ContactMenu key={path} />
         </div>
       </CartProvider>
     </DisplayCurrencyProvider>
