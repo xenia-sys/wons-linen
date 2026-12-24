@@ -7,6 +7,31 @@ import styles from "./contact-menu.module.css";
 const directions = "https://www.google.com/maps/search/?api=1&query=" +
   encodeURIComponent(`WONS Fashion, ${storeAddress.streetAddress}, ${storeAddress.addressLocality}`);
 
+function BackToTop() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const update = () => setVisible(window.scrollY > 360);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
+  function scrollUp() {
+    document.getElementById("main")?.focus({ preventScroll: true });
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" });
+  }
+
+  return <button type="button" className={styles.backToTop} aria-label="Back to top"
+    disabled={!visible} aria-hidden={!visible} onClick={scrollUp}>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7" />
+    </svg>
+  </button>;
+}
+
 export function ContactMenu() {
   const [open, setOpen] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
@@ -45,6 +70,7 @@ export function ContactMenu() {
       </svg>
       <span className={styles.label}>Contact</span>
     </button>
+    {!open && <BackToTop />}
     <section id="contact-options" className={styles.popover} hidden={!open} aria-labelledby="contact-title">
       <div className={styles.head}>
         <div>
