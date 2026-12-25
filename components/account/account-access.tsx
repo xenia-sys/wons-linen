@@ -1,4 +1,5 @@
 "use client";
+import { useDisplayCurrency } from "../display-currency-provider";
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { parseUsername } from "../../lib/customer-account";
@@ -10,6 +11,7 @@ const linkSent = "If your email can be used, a sign-in link is on its way. Open 
 export function AccountAccess({
   enabled, linkError,
 }: { enabled: boolean; linkError?: string }) {
+  const { t, locale } = useDisplayCurrency();
   const [mode, setMode] = useState<"sign-in" | "register">("sign-in");
   const [withPassword, setWithPassword] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -68,28 +70,28 @@ export function AccountAccess({
 
   return (
     <div className="account-access">
-      <div className="account-switch" aria-label="Account access">
+      <div className="account-switch" aria-label={t("Account access")}>
         <button type="button" aria-pressed={!registering} onClick={() => changeMode("sign-in")} disabled={busy}>
-          Sign in
+          {t("Sign in")}
         </button>
         <button type="button" aria-pressed={registering} onClick={() => changeMode("register")} disabled={busy}>
-          Create account
+          {t("Create account")}
         </button>
       </div>
-      <h2>{registering ? "Create your account" : "Welcome back"}</h2>
+      <h2>{registering ? t("Create your account") : t("Welcome back")}</h2>
       <p>{registering
-        ? "Just a username and email. We’ll send you a secure link to verify your email."
-        : passwordLogin ? "Sign in using your email and password."
-          : "Enter your email to receive a secure sign-in link."}</p>
-      {!enabled && <p className="account-notice" role="status">Account access will open once email verification is ready.</p>}
+        ? t("Just a username and email. We’ll send you a secure link to verify your email.")
+        : passwordLogin ? t("Sign in using your email and password.")
+          : t("Enter your email to receive a secure sign-in link.")}</p>
+      {!enabled && <p className="account-notice" role="status">{t("Account access will open once email verification is ready.")}</p>}
       {linkError && <p className="account-error" role="alert">{linkError}</p>}
-      <form onSubmit={submit} aria-label={registering ? "Create account" : "Sign in"}>
+      <form onSubmit={submit} aria-label={registering ? t("Create account") : t("Sign in")}>
         <fieldset disabled={!enabled || busy} className="account-form">
-          {registering && <label>Username<input name="username" autoComplete="nickname" required minLength={2} maxLength={60} /></label>}
+          {registering && <label>{t("Username")}<input name="username" autoComplete="nickname" required minLength={2} maxLength={60} /></label>}
           <label>Email<input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
-          {passwordLogin && <label>Password<input name="password" type="password" autoComplete="current-password" required maxLength={72} /></label>}
+          {passwordLogin && <label>{t("Password")}<input name="password" type="password" autoComplete="current-password" required maxLength={72} /></label>}
           <button className="button dark" type="submit">
-            {busy ? "Please wait…" : registering ? "Create account" : passwordLogin ? "Sign in" : "Send sign-in link"}
+            {busy ? t("Please wait…") : registering ? t("Create account") : passwordLogin ? t("Sign in") : t("Send sign-in link")}
           </button>
         </fieldset>
       </form>
@@ -100,10 +102,10 @@ export function AccountAccess({
           setWithPassword(!withPassword);
           setMessage("");
           setError("");
-        }}>{passwordLogin ? "Use an email link instead" : "Use a password instead"}</button>
+        }}>{passwordLogin ? t("Use an email link instead") : t("Use a password instead")}</button>
       )}
-      <p className="account-small">An account is optional. <Link href="/shop">Continue exploring</Link>.</p>
-      <Link className="account-small underlined-link" href={policyLinks.privacy.href}>{policyLinks.privacy.en}</Link>
+      <p className="account-small">{t("An account is optional.")} <Link href="/shop">{t("Continue exploring")}</Link>.</p>
+      <Link className="account-small underlined-link" href={policyLinks.privacy.href}>{policyLinks.privacy[locale]}</Link>
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { getStoreTranslator } from "../lib/store-request";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -29,6 +30,7 @@ const { streetAddress, addressLocality } = storeAddress;
 const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`WONS Fashion, ${streetAddress}, ${addressLocality}`)}`;
 
 export default async function Home() {
+  const t = await getStoreTranslator();
   const [products, covers, stories, palette] = await Promise.all([
     getCatalog(), getStorefrontImages(), getJournalSummaries(8).catch(() => []), getMaterials(),
   ]);
@@ -51,13 +53,13 @@ export default async function Home() {
       <section className={styles.hero} aria-labelledby="hero-title">
         <div className={styles.heroCopy}>
           <p className="eyebrow">WONS LINEN</p>
-          <h1 id="hero-title">Linen for<br /> <em>slower days.</em></h1>
+          <h1 id="hero-title">{t("Linen for")}<br /> <em>{t("slower days.")}</em></h1>
           <p className={styles.lede}>
-            Easy silhouettes and natural textures for Women and Men. Made to wear at your own pace.
+            {t("Easy silhouettes and natural textures for Women and Men. Made to wear at your own pace.")}
           </p>
           <div className={styles.heroActions}>
-            <Link href="/shop" className={styles.primary}>Shop All <Arrow /></Link>
-            <Link href="/new-arrivals" className="underlined-link">New Arrivals <Arrow /></Link>
+            <Link href="/shop" className={styles.primary}>{t("Shop All")} <Arrow /></Link>
+            <Link href="/new-arrivals" className="underlined-link">{t("New Arrivals")} <Arrow /></Link>
           </div>
         </div>
         <div className={styles.heroPhoto}>
@@ -74,8 +76,8 @@ export default async function Home() {
       <section className={styles.section} aria-labelledby="collection-title">
         <div className={styles.heading}>
           <div>
-            <p className="eyebrow">FIND YOUR EVERYDAY LINEN</p>
-            <h2 id="collection-title">Shop by collection</h2>
+            <p className="eyebrow">{t("FIND YOUR EVERYDAY LINEN")}</p>
+            <h2 id="collection-title">{t("Shop by collection")}</h2>
           </div>
         </div>
         <div className={styles.collections}>
@@ -90,7 +92,7 @@ export default async function Home() {
                 </div>
                 <div className={styles.collectionLabel}>
                   <span className={styles.collectionNumber} aria-hidden="true">{number} /</span>
-                  <h3 id={slot}>{title}</h3>
+                  <h3 id={slot}>{t(title)}</h3>
                   <Arrow diagonal />
                 </div>
               </Link>
@@ -102,10 +104,10 @@ export default async function Home() {
       <section className={`${styles.section} ${styles.edit}`} aria-labelledby="edit-title">
         <div className={styles.heading}>
           <div>
-            <p className="eyebrow">A CONSIDERED WARDROBE</p>
-            <h2 id="edit-title">The Linen Edit</h2>
+            <p className="eyebrow">{t("A CONSIDERED WARDROBE")}</p>
+            <h2 id="edit-title">{t("The Linen Edit")}</h2>
           </div>
-          <Link href="/shop" className="underlined-link">View all styles <Arrow /></Link>
+          <Link href="/shop" className="underlined-link">{t("View all styles")} <Arrow /></Link>
         </div>
         {products.length ? (
           <div className={`product-grid ${styles.products}`}>
@@ -114,7 +116,7 @@ export default async function Home() {
             ))}
           </div>
         ) : (
-          <p className={styles.empty}>New styles are on the way. Get to know WONS while we prepare the next edit.</p>
+          <p className={styles.empty}>{t("New styles are on the way. Get to know WONS while we prepare the next edit.")}</p>
         )}
       </section>
 
@@ -124,11 +126,11 @@ export default async function Home() {
 
       <section className={`${styles.section} ${styles.visit}`} aria-labelledby="visit-title">
         <div>
-          <p className="eyebrow">WONS IN HO CHI MINH CITY</p>
-          <h2 id="visit-title">Visit WONS</h2>
+          <p className="eyebrow">{t("WONS IN HO CHI MINH CITY")}</p>
+          <h2 id="visit-title">{t("Visit WONS")}</h2>
         </div>
-        <address>{streetAddress}<br />{addressLocality}, Vietnam</address>
-        <a href={directions} className="underlined-link">Get directions <Arrow diagonal /></a>
+        <address>{t(streetAddress)}<br />{t(addressLocality + ", Vietnam")}</address>
+        <a href={directions} className="underlined-link">{t("Get directions")} <Arrow diagonal /></a>
       </section>
     </>
   );

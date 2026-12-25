@@ -1,4 +1,7 @@
 "use client";
+import { currencyCookie, languageCookie, type StoreLanguage } from "../lib/store-region";
+import { translateStore } from "../lib/store-messages";
+import { useRouter } from "next/navigation";
 import { createContext, useContext, useEffect, useState } from "react";
 import {
   DISPLAY_CURRENCY_KEY,
@@ -7,7 +10,16 @@ import {
   type DisplayCurrency,
 } from "../lib/display-currency";
 
+export type StoreRegion = {
+  locale: StoreLanguage;
+  display: DisplayCurrency;
+  quote: ReturnType<typeof parseUsdQuote>;
+};
+
 type CurrencyContextValue = {
+  locale: StoreLanguage;
+  t: (source: string) => string;
+  setLanguage: (language: StoreLanguage) => void;
   currency: DisplayCurrency;
   requested: DisplayCurrency;
   pending: boolean;
@@ -18,7 +30,16 @@ type CurrencyContextValue = {
 
 const CurrencyContext = createContext<CurrencyContextValue | null>(null);
 
+function remember(key: string, value: string) {
+  try {
+    document.cookie = key + "=" + value + "; Path=/; Max-Age=31536000; SameSite=Lax; Secure";
+  } catch {
+    // In-memory selections still work if cookies are blocked.
+  }
+}
+
 function rememberCurrency(currency: DisplayCurrency) {
+  remember(currencyCookie, currency);
   try {
     localStorage.setItem(DISPLAY_CURRENCY_KEY, currency);
   } catch {
@@ -26,16 +47,24 @@ function rememberCurrency(currency: DisplayCurrency) {
   }
 }
 
-export function DisplayCurrencyProvider({ children }: { children: React.ReactNode }) {
-  const [requested, setRequested] = useState<DisplayCurrency>("VND");
-  const [quote, setQuote] = useState<ReturnType<typeof parseUsdQuote>>(null);
+export function DisplayCurrencyProvider({ children, region }: { children: React.ReactNode; region: StoreRegion }) {
+  const router = useRouter();
+  const [locale, setLocale] = useState(region.locale);
+  const [requested, setRequested] = useState<DisplayCurrency>(region.display);
+  const [quote, setQuote] = useState<ReturnType<typeof parseUsdQuote>>(region.quote);
   const [unavailable, setUnavailable] = useState(false);
 
   useEffect(() => {
     try {
-      if (localStorage.getItem(DISPLAY_CURRENCY_KEY) === "USD") setRequested("USD");
+      // Migrate the old currency picker once, without persisting auto-detected defaults.
+      const previous = localStorage.getItem(DISPLAY_CURRENCY_KEY);
+      if (!document.cookie.split("; ").some(c => c.startsWith(currencyCookie + "=")) &&
+        (previous === "USD" || previous === "VND")) {
+        setRequested(previous);
+        remember(currencyCookie, previous);
+      }
     } catch {
-      // Default to VND.
+      // Use request defaults.
     }
   }, []);
 
@@ -52,7 +81,7 @@ export function DisplayCurrencyProvider({ children }: { children: React.ReactNod
         if (!nextQuote) throw new Error("USD reference rate unavailable");
         if (controller.signal.aborted) return;
         setQuote(nextQuote);
-        rememberCurrency("USD");
+
       } catch {
         if (controller.signal.aborted) return;
         setRequested("VND");
@@ -68,6 +97,14 @@ export function DisplayCurrencyProvider({ children }: { children: React.ReactNod
 
   return (
     <CurrencyContext.Provider value={{
+      locale,
+      t: source => translateStore(locale, source),
+      setLanguage(next) {
+        remember(languageCookie, next);
+        setLocale(next);
+        document.documentElement.lang = next;
+        router.refresh();
+      },
       currency: activeQuote ? "USD" : "VND",
       requested,
       pending: requested === "USD" && !quote,
@@ -75,9 +112,11 @@ export function DisplayCurrencyProvider({ children }: { children: React.ReactNod
       choose(next) {
         setRequested(next);
         setUnavailable(false);
-        if (next === "VND" || quote) rememberCurrency(next);
+        rememberCurrency(next);
       },
-      format: (amountVnd) => formatDisplayPrice(amountVnd, activeQuote),
+      format: (amountVnd) => requested === "USD" && !activeQuote ? "…" :
+        locale === "vi" && !activeQuote ? amountVnd.toLocaleString("vi-VN") + " ₫" :
+        formatDisplayPrice(amountVnd, activeQuote),
     }}>
       {children}
     </CurrencyContext.Provider>

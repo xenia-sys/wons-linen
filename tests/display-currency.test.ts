@@ -5,7 +5,7 @@ import { formatDisplayPrice, parseUsdQuote } from "../lib/display-currency.ts";
 test("USD is an estimated display conversion of the VND amount", () => {
   const quote = parseUsdQuote({ base: "USD", quote: "VND", rate: 25000 });
   assert.ok(quote);
-  assert.equal(formatDisplayPrice(998750, quote), "≈ USD 39.95");
+  assert.equal(formatDisplayPrice(998750, quote), "≈ $39.95");
   assert.equal(formatDisplayPrice(998750), "VND 998,750");
 });
 

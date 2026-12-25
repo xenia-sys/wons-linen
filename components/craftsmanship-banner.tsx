@@ -1,3 +1,4 @@
+import { getStoreTranslator } from "../lib/store-request";
 import Image from "next/image";
 import Link from "next/link";
 import { craftsmanshipFilm } from "../lib/editorial";
@@ -32,14 +33,15 @@ export function CraftsmanshipBanner() {
   );
 }
 
-function CraftCopy() {
+async function CraftCopy() {
+  const t = await getStoreTranslator();
   return (
     <>
-      <h2 id="craft-title">The Mark of Craftsmanship</h2>
-      <p>From the fall of the fabric to the finish of a seam, the details shape how a piece feels on an ordinary day.</p>
+      <h2 id="craft-title">{t("The Mark of Craftsmanship")}</h2>
+      <p>{t("From the fall of the fabric to the finish of a seam, the details shape how a piece feels on an ordinary day.")}</p>
       <div className={styles.craftLinks}>
-        <Link href="/shop" className="underlined-link">Explore the collection <Arrow /></Link>
-        <Link href="/information/our-story" className="underlined-link">Our story <Arrow /></Link>
+        <Link href="/shop" className="underlined-link">{t("Explore the collection")} <Arrow /></Link>
+        <Link href="/information/our-story" className="underlined-link">{t("Our story")} <Arrow /></Link>
       </div>
     </>
   );

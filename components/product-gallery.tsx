@@ -1,4 +1,5 @@
 "use client";
+import { useDisplayCurrency } from "./display-currency-provider";
 
 import Image from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
@@ -141,6 +142,7 @@ function GalleryTrack({
 export function ProductGallery({ product, color, colorHex }: {
   product: Product; color: string; colorHex: string;
 }) {
+  const { t } = useDisplayCurrency();
   const media = getProductGallery(product, color);
   const [selection, setActive] = useState(0);
   const [enlarged, setEnlarged] = useState(false);
@@ -257,12 +259,12 @@ export function ProductGallery({ product, color, colorHex }: {
           </button>
         </div>
         {multiple && (
-          <div className="gallery-navigation" role="group" aria-label="Change product image">
-            <button type="button" className="gallery-arrow" aria-label="Previous image"
+          <div className="gallery-navigation" role="group" aria-label={t("Change product image")}>
+            <button type="button" className="gallery-arrow" aria-label={t("Previous image")}
               aria-controls={stageId} disabled={active === 0} onClick={() => move(-1)}>
               <Chevron previous />
             </button>
-            <div className="gallery-thumbnails" ref={thumbnailRail} role="group" aria-label="Product image thumbnails">
+            <div className="gallery-thumbnails" ref={thumbnailRail} role="group" aria-label={t("Product image thumbnails")}>
               {media.map((item, index) => (
                 <button key={item.id} type="button" ref={node => { thumbnails.current[index] = node; }}
                   className={`gallery-thumbnail ${artClass}`} aria-label={`View image ${index + 1}: ${item.label}`}
@@ -272,7 +274,7 @@ export function ProductGallery({ product, color, colorHex }: {
                 </button>
               ))}
             </div>
-            <button type="button" className="gallery-arrow" aria-label="Next image"
+            <button type="button" className="gallery-arrow" aria-label={t("Next image")}
               aria-controls={stageId} disabled={active === media.length - 1} onClick={() => move(1)}>
               <Chevron />
             </button>
@@ -286,7 +288,7 @@ export function ProductGallery({ product, color, colorHex }: {
         </p>
         <span>{current.kind === "illustration" ? "ILLUSTRATED STUDY" : "WONS LINEN"}</span>
       </div>
-      {multiple && <p id={hintId} className="gallery-swipe-hint">Swipe or drag to browse. Select an image to enlarge it.</p>}
+      {multiple && <p id={hintId} className="gallery-swipe-hint">{t("Swipe or drag to browse. Select an image to enlarge it.")}</p>}
       {current.kind === "illustration" && <p className="gallery-preview-note">Concept illustrations. Product photography will follow.</p>}
       <dialog className="gallery-lightbox" ref={dialogRef} aria-labelledby={titleId}
         onClose={() => { setEnlarged(false); setZoom(null); }}
@@ -305,11 +307,11 @@ export function ProductGallery({ product, color, colorHex }: {
             </div>
             <div className="lightbox-actions">
               <button type="button" className="lightbox-close" aria-pressed={zoom !== null}
-                aria-label={zoom ? "Zoom out" : "Zoom in"}
+                aria-label={zoom ? t("Zoom out") : t("Zoom in")}
                 onClick={() => setZoom(value => value ? null : { x: 50, y: 50 })}>
                 <ZoomIcon out={zoom !== null} />
               </button>
-              <button type="button" className="lightbox-close" aria-label="Close enlarged image"
+              <button type="button" className="lightbox-close" aria-label={t("Close enlarged image")}
                 onClick={() => dialogRef.current?.close()}>×</button>
             </div>
           </div>
@@ -320,13 +322,13 @@ export function ProductGallery({ product, color, colorHex }: {
               trackRef={lightboxDrag.track} enlarged zoom={zoom} />}
           </div>
           <div className="lightbox-footer">
-            <button type="button" aria-label="Previous enlarged image" disabled={active === 0} onClick={() => move(-1)}>
+            <button type="button" aria-label={t("Previous enlarged image")} disabled={active === 0} onClick={() => move(-1)}>
               <Chevron previous />
             </button>
             <p role="status" aria-live="polite">
               {active + 1} / {media.length} <span>· {current.label}{current.kind === "illustration" ? " · Illustration" : ""}</span>
             </p>
-            <button type="button" aria-label="Next enlarged image" disabled={active === media.length - 1} onClick={() => move(1)}>
+            <button type="button" aria-label={t("Next enlarged image")} disabled={active === media.length - 1} onClick={() => move(1)}>
               <Chevron />
             </button>
           </div>

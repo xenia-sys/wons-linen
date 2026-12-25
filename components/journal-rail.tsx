@@ -1,4 +1,5 @@
 "use client";
+import { useDisplayCurrency } from "./display-currency-provider";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -8,6 +9,7 @@ import { JournalCard } from "./journal-card";
 import styles from "./editorial.module.css";
 
 export function JournalRail({ stories }: { stories: JournalSummary[] }) {
+  const { t } = useDisplayCurrency();
   const rail = useRef<HTMLUListElement>(null);
   const [edges, setEdges] = useState({ start: true, end: false });
 
@@ -42,15 +44,15 @@ export function JournalRail({ stories }: { stories: JournalSummary[] }) {
       <div className={styles.journalInner}>
         <div className={styles.journalHeader}>
           <div>
-            <p className="eyebrow">NOTES FROM WONS</p>
-            <h2 id="journal-title">WONS Journal</h2>
-            <p>Stories about the people, craft and everyday life behind WONS Linen.</p>
+            <p className="eyebrow">{t("NOTES FROM WONS")}</p>
+            <h2 id="journal-title">{t("WONS Journal")}</h2>
+            <p>{t("Stories about the people, craft and everyday life behind WONS Linen.")}</p>
           </div>
-          <Link href="/journal" className="underlined-link">Read all stories <Arrow /></Link>
+          <Link href="/journal" className="underlined-link">{t("Read all stories")} <Arrow /></Link>
         </div>
         <div className={styles.railControls}>
-          <button type="button" aria-controls="journal-stories" aria-label="Previous journal stories" disabled={edges.start} onClick={() => move(-1)}>‹</button>
-          <button type="button" aria-controls="journal-stories" aria-label="Next journal stories" disabled={edges.end} onClick={() => move(1)}>›</button>
+          <button type="button" aria-controls="journal-stories" aria-label={t("Previous journal stories")} disabled={edges.start} onClick={() => move(-1)}>‹</button>
+          <button type="button" aria-controls="journal-stories" aria-label={t("Next journal stories")} disabled={edges.end} onClick={() => move(1)}>›</button>
         </div>
         <ul ref={rail} id="journal-stories" className={styles.rail}>
           {stories.map(story => <li key={story.slug}><JournalCard story={story} /></li>)}

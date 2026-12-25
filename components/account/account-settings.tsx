@@ -1,4 +1,5 @@
 "use client";
+import { useDisplayCurrency } from "../display-currency-provider";
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import type { User } from "@supabase/supabase-js";
@@ -6,6 +7,7 @@ import { parseUsername } from "../../lib/customer-account";
 import { accountRedirect, customerAuth, customerAuthMessage } from "../../lib/customer-browser";
 
 export function AccountDetails({ user }: { user: User }) {
+  const { t } = useDisplayCurrency();
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -43,12 +45,12 @@ export function AccountDetails({ user }: { user: User }) {
   }
 
   return (
-    <form onSubmit={save} aria-label="Account details">
+    <form onSubmit={save} aria-label={t("Account details")}>
       <fieldset className="account-form" disabled={busy}>
-        <label>Username<input name="username" defaultValue={username} autoComplete="nickname" required minLength={2} maxLength={60} /></label>
+        <label>{t("Username")}<input name="username" defaultValue={username} autoComplete="nickname" required minLength={2} maxLength={60} /></label>
         <label>Email<input key={user.email} name="email" type="email" defaultValue={user.email} autoComplete="email" required maxLength={254} /></label>
-        <p className="account-small">A new email must be verified before it replaces your current address.</p>
-        <button className="button dark" type="submit">{busy ? "Saving…" : "Save details"}</button>
+        <p className="account-small">{t("A new email must be verified before it replaces your current address.")}</p>
+        <button className="button dark" type="submit">{busy ? t("Saving…") : "Save details"}</button>
       </fieldset>
       {message && <p className="account-notice" role="status">{message}</p>}
       {error && <p className="account-error" role="alert">{error}</p>}
@@ -57,6 +59,7 @@ export function AccountDetails({ user }: { user: User }) {
 }
 
 export function AccountPassword() {
+  const { t } = useDisplayCurrency();
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [verify, setVerify] = useState(false);
@@ -123,21 +126,21 @@ export function AccountPassword() {
   }
 
   return (
-    <form onSubmit={save} aria-label="Password">
+    <form onSubmit={save} aria-label={t("Password")}>
       <fieldset className="account-form" disabled={busy}>
-        <p className="account-small">A password is optional. You can always request a sign-in link.</p>
+        <p className="account-small">{t("A password is optional. You can always request a sign-in link.")}</p>
         <label>Current password <span className="account-small">(if you have one)</span>
           <input name="current_password" type="password" autoComplete="current-password" maxLength={72} />
         </label>
-        <label>New password<input name="password" type="password" autoComplete="new-password" minLength={10} maxLength={72} required /></label>
-        <label>Confirm new password<input name="confirm_password" type="password" autoComplete="new-password" minLength={10} maxLength={72} required /></label>
+        <label>{t("New password")}<input name="password" type="password" autoComplete="new-password" minLength={10} maxLength={72} required /></label>
+        <label>{t("Confirm new password")}<input name="confirm_password" type="password" autoComplete="new-password" minLength={10} maxLength={72} required /></label>
         {verify && (
           <>
-            <button className="underlined-link" type="button" onClick={sendCode}>Send verification code</button>
-            <label>Verification code<input name="nonce" inputMode="numeric" autoComplete="one-time-code" maxLength={12} required /></label>
+            <button className="underlined-link" type="button" onClick={sendCode}>{t("Send verification code")}</button>
+            <label>{t("Verification code")}<input name="nonce" inputMode="numeric" autoComplete="one-time-code" maxLength={12} required /></label>
           </>
         )}
-        <button className="button dark" type="submit">{busy ? "Please wait…" : "Save password"}</button>
+        <button className="button dark" type="submit">{busy ? t("Please wait…") : t("Save password")}</button>
       </fieldset>
       {message && <p className="account-notice" role="status">{message}</p>}
       {error && <p className="account-error" role="alert">{error}</p>}

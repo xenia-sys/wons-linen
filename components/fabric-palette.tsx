@@ -1,4 +1,5 @@
 "use client";
+import { useDisplayCurrency } from "./display-currency-provider";
 
 import { createFabricCurl } from "./fabric-curl";
 import { useEffect, useRef, useState } from "react";
@@ -8,6 +9,7 @@ import { storefrontImageUrl } from "../lib/storefront-images";
 import styles from "./editorial.module.css";
 
 export function FabricPalette({ palette }: { palette: Palette }) {
+  const { t } = useDisplayCurrency();
   const fabricShades = palette.shades;
   const [selected, setSelected] = useState(0);
   const [shown, setShown] = useState(0);
@@ -62,33 +64,33 @@ export function FabricPalette({ palette }: { palette: Palette }) {
                 }} />
             ))}
           </div>
-          <button type="button" className={styles.swatch} aria-label="Next linen shade" onClick={() => move(1)}>
+          <button type="button" className={styles.swatch} aria-label={t("Next linen shade")} onClick={() => move(1)}>
             <canvas ref={canvas} hidden aria-hidden="true" />
             <span className={styles.swatchCloth} style={{ backgroundColor: shade.hex }} />
           </button>
         </div>
         <div className={styles.fabricCopy}>
-          <p className="eyebrow">{palette.label}</p>
-          <h2 id="fabric-title">{palette.title}</h2>
+          <p className="eyebrow">{t(palette.label)}</p>
+          <h2 id="fabric-title">{t(palette.title)}</h2>
           <div className={styles.shadeDetails} aria-live="polite" aria-atomic="true">
-            <h3>{shade.name}</h3>
-            <p className={styles.gsm}>{shade.gsm} GSM · {shade.material}</p>
-            <p>{shade.note}</p>
+            <h3>{t(shade.name)}</h3>
+            <p className={styles.gsm}>{shade.gsm} GSM · {t(shade.material)}</p>
+            <p>{t(shade.note)}</p>
           </div>
-          <div className={styles.shades} role="group" aria-label="Choose a linen shade">
+          <div className={styles.shades} role="group" aria-label={t("Choose a linen shade")}>
             {fabricShades.map(({ name, hex }, index) => (
-              <button key={name} type="button" aria-label={name} title={name}
+              <button key={name} type="button" aria-label={t(name)} title={t(name)}
                 aria-pressed={selected === index} onClick={() => choose(index)}>
                 <span style={{ backgroundColor: hex }} />
               </button>
             ))}
           </div>
           <div className={styles.palettePager}>
-            <button type="button" aria-label="Previous shade" onClick={() => move(-1)}>‹</button>
+            <button type="button" aria-label={t("Previous shade")} onClick={() => move(-1)}>‹</button>
             <span aria-hidden="true">{String(selected + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}</span>
-            <button type="button" aria-label="Next shade" onClick={() => move(1)}>›</button>
+            <button type="button" aria-label={t("Next shade")} onClick={() => move(1)}>›</button>
           </div>
-          <p className={styles.fabricNote}>{palette.footer}</p>
+          <p className={styles.fabricNote}>{t(palette.footer)}</p>
         </div>
       </div>
     </section>

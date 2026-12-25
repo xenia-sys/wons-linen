@@ -3,18 +3,20 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { Product } from "../lib/types";
 import { CartProvider } from "./cart-provider";
-import { DisplayCurrencyProvider } from "./display-currency-provider";
+import { DisplayCurrencyProvider, type StoreRegion } from "./display-currency-provider";
 import { Header } from "./header";
 import { ContactMenu } from "./contact-menu";
 import { Footer } from "./footer";
 import { MobileMenuOutlet } from "./mobile-menu-outlet";
 export function StorefrontShell({
+  region,
   products,
   ordersOpen,
   ordersPaused,
   nextPriceChange,
   children,
 }: {
+  region: StoreRegion;
   products: Product[];
   ordersOpen: boolean;
   ordersPaused: boolean;
@@ -55,7 +57,7 @@ export function StorefrontShell({
   }, [path, router, nextPriceChange]);
   if (path.startsWith("/admin")) return children;
   return (
-    <DisplayCurrencyProvider>
+    <DisplayCurrencyProvider region={region}>
       <CartProvider products={products}>
         <div className="storefront">
           <Header ordersPaused={ordersPaused} menuOutletRef={setMenuOutlet} />

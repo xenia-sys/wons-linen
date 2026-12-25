@@ -95,15 +95,19 @@ export function filterProducts(
   category: string,
   query: string,
   sort: string,
+  translate?: (label: string) => string,
 ) {
-  const needle = query.trim().toLowerCase();
+  const normalize = (text: string) => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replaceAll("đ", "d");
+  const needle = normalize(query.trim());
+  function matches(product: Product) {
+    const labels = [product.department, product.category, ...product.variants.map(v => v.color)];
+    return normalize([product.name, ...labels, ...(translate ? labels.map(translate) : [])].join(" ")).includes(needle);
+  }
   const filtered = products.filter(
     (p) =>
       (department === "All" || p.department === department) &&
       (category === "All" || p.category === category) &&
-      `${p.name} ${p.department} ${p.category} ${p.variants.map((v) => v.color).join(" ")}`
-        .toLowerCase()
-        .includes(needle),
+      matches(p),
   );
   if (sort === "price-asc" || sort === "price-desc")
     filtered.sort(

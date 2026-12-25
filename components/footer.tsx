@@ -11,6 +11,7 @@ const socialLinks = [
   { label: "WONS LINEN on Threads", href: socialProfiles.threads, Icon: ThreadsIcon },
 ];
 export function Footer({ ordersOpen, ordersPaused }: { ordersOpen: boolean; ordersPaused: boolean }) {
+  const { t, locale } = useDisplayCurrency();
   const { currency } = useDisplayCurrency();
   return (
     <footer className="site-footer">
@@ -18,11 +19,11 @@ export function Footer({ ordersOpen, ordersPaused }: { ordersOpen: boolean; orde
         <div>
           <p className="eyebrow">WONS LINEN</p>
           <p className="footer-manifesto">
-            Linen, at
+            {t("Linen, at")}
             <br />
-            <em>your own pace.</em>
+            <em>{t("your own pace.")}</em>
           </p>
-          <ul className="footer-social" aria-label="Follow WONS">
+          <ul className="footer-social" aria-label={t("Follow WONS")}>
             {socialLinks.map(({ label, href, Icon }) => (
               <li key={href}>
                 <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}><Icon /></a>
@@ -31,28 +32,28 @@ export function Footer({ ordersOpen, ordersPaused }: { ordersOpen: boolean; orde
           </ul>
         </div>
         <div className="footer-column">
-          <p className="eyebrow">THE COLLECTION</p>
+          <p className="eyebrow">{t("THE COLLECTION")}</p>
           {storefrontCollections.map(({ label, href }) => (
-            <Link href={href} key={href}>{label} <Arrow /></Link>
+            <Link href={href} key={href}>{t(label)} <Arrow /></Link>
           ))}
         </div>
         <div className="footer-column">
-          <p className="eyebrow">A LITTLE MORE</p>
-          <Link href="/information/our-story">Our story</Link>
-          <Link href="/information/client-care">Client care</Link>
-          {storefrontEditorial.map(({ href, label }) => <Link href={href} key={href}>{label}</Link>)}
+          <p className="eyebrow">{t("A LITTLE MORE")}</p>
+          <Link href="/information/our-story">{t("Our story")}</Link>
+          <Link href="/information/client-care">{t("Client care")}</Link>
+          {storefrontEditorial.map(({ href, label }) => <Link href={href} key={href}>{t(label)}</Link>)}
         </div>
         <nav className="footer-column footer-policies" aria-labelledby="footer-policies-title">
-          <p className="eyebrow" id="footer-policies-title">POLICIES</p>
-          {Object.values(policyLinks).map(({ href, en }) => <Link key={href} href={href}>{en}</Link>)}
+          <p className="eyebrow" id="footer-policies-title">{t("POLICIES")}</p>
+          {Object.values(policyLinks).map((policy) => <Link key={policy.href} href={policy.href}>{policy[locale]}</Link>)}
         </nav>
       </div>
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} WONS LINEN</span>
         <span>
-          {ordersOpen ? "Free shipping within Vietnam" : ordersPaused ? "Orders are paused for now" : "Collection preview · Illustrative styles & prices"}
+          {ordersOpen ? t("Free shipping within Vietnam") : ordersPaused ? t("Orders are paused for now") : t("Collection preview · Illustrative styles & prices")}
         </span>
-        <span>{currency === "USD" ? "EN / USD · Estimated prices" : "EN / VND"}</span>
+        <span>{locale.toUpperCase()} / {currency}{currency === "USD" && " · " + t("Estimated prices")}</span>
       </div>
     </footer>
   );

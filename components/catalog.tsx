@@ -1,4 +1,5 @@
 "use client";
+import { useDisplayCurrency } from "./display-currency-provider";
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
@@ -17,6 +18,7 @@ export function Catalog({
   department?: Department | "All";
   collection?: "new-arrivals";
 }) {
+  const { t, locale } = useDisplayCurrency();
   const newArrivals = collection === "new-arrivals";
   const [arrivalDepartment, setArrivalDepartment] = useState<Department | "All">("All");
   const currentDepartment = newArrivals ? arrivalDepartment : department;
@@ -28,9 +30,9 @@ export function Catalog({
   const categories = PRODUCT_CATEGORIES.filter(option =>
     products.some(product => product.category === option &&
       (currentDepartment === "All" || product.department === currentDepartment)));
-  const filtered = filterProducts(products, currentDepartment, category, query, sort);
+  const filtered = filterProducts(products, currentDepartment, category, query, sort, locale === "vi" ? t : undefined);
   const hasFilters = hasRefinements || query.length > 0;
-  const resultLabel = `${filtered.length} ${filtered.length === 1 ? "style" : "styles"}`;
+  const resultLabel = locale === "vi" ? filtered.length + " thiết kế" : `${filtered.length} ${filtered.length === 1 ? "style" : "styles"}`;
   function clearRefinements() {
     setArrivalDepartment("All");
     setCategory("All");
@@ -45,18 +47,18 @@ export function Catalog({
     setCategory("All");
   }
   const sortOptions = <>
-    <option value="featured">{newArrivals ? "Featured, then newest" : "Featured"}</option>
-    <option value="price-asc">Price: low to high</option>
-    <option value="price-desc">Price: high to low</option>
+    <option value="featured">{newArrivals ? t("Featured, then newest") : t("Featured")}</option>
+    <option value="price-asc">{t("Price: low to high")}</option>
+    <option value="price-desc">{t("Price: high to low")}</option>
   </>;
   return (
-    <section className="catalog-section" aria-label="Collection products">
+    <section className="catalog-section" aria-label={t("Collection products")}>
       {newArrivals ? (
-        <div className="catalog-departments" role="group" aria-label="Filter new arrivals by department">
+        <div className="catalog-departments" role="group" aria-label={t("Filter new arrivals by department")}>
           {(["All", "Women", "Men"] as const).map(option => (
             <button key={option} type="button" aria-pressed={arrivalDepartment === option}
               onClick={() => selectDepartment(option)}>
-              {option === "All" ? "All new arrivals" : option}
+              {option === "All" ? t("All new arrivals") : t(option)}
             </button>
           ))}
         </div>
@@ -65,26 +67,26 @@ export function Catalog({
           href="/shop"
           aria-current={department === "All" ? "page" : undefined}
         >
-          All styles
+          {t("All styles")}
         </Link>
         <Link
           href="/women"
           aria-current={department === "Women" ? "page" : undefined}
         >
-          Women
+          {t("Women")}
         </Link>
         <Link
           href="/men"
           aria-current={department === "Men" ? "page" : undefined}
         >
-          Men
+          {t("Men")}
         </Link>
       </div>}
       <div className="catalog-toolbar">
         <div
           className="category-tabs"
           role="group"
-          aria-label="Filter by category"
+          aria-label={t("Filter by category")}
         >
           {["All", ...categories].map((c) => (
             <button
@@ -92,12 +94,12 @@ export function Catalog({
               onClick={() => setCategory(c)}
               aria-pressed={category === c}
             >
-              {c === "All" ? "All categories" : c}
+              {c === "All" ? t("All categories") : t(c)}
             </button>
           ))}
         </div>
         <label className="sort-label">
-          Sort by
+          {t("Sort by")}
           <select value={sort} onChange={(e) => setSort(e.target.value)}>
             {sortOptions}
           </select>
@@ -106,29 +108,29 @@ export function Catalog({
       {menuOutlet && createPortal(
         <section className="mobile-menu-refinements" aria-labelledby="mobile-filter-title">
           <div className="mobile-filter-title">
-            <h3 id="mobile-filter-title">Filter and sort</h3>
+            <h3 id="mobile-filter-title">{t("Filter and sort")}</h3>
             <p role="status">{resultLabel}</p>
           </div>
           {newArrivals && (
-            <label>Department
+            <label>{t("Department")}
               <select value={arrivalDepartment} onChange={event => selectDepartment(event.target.value as Department | "All")}>
-                <option value="All">All new arrivals</option>
-                <option value="Women">Women</option>
-                <option value="Men">Men</option>
+                <option value="All">{t("All new arrivals")}</option>
+                <option value="Women">{t("Women")}</option>
+                <option value="Men">{t("Men")}</option>
               </select>
             </label>
           )}
-          <label>Category
+          <label>{t("Category")}
             <select value={category} onChange={event => setCategory(event.target.value)}>
-              {["All", ...categories].map(value => <option value={value} key={value}>{value === "All" ? "All categories" : value}</option>)}
+              {["All", ...categories].map(value => <option value={value} key={value}>{value === "All" ? t("All categories") : t(value)}</option>)}
             </select>
           </label>
-          <label>Sort by
+          <label>{t("Sort by")}
             <select value={sort} onChange={event => setSort(event.target.value)}>{sortOptions}</select>
           </label>
           <div className="mobile-filter-actions">
-            <button type="button" className="text-button" disabled={!hasRefinements} onClick={clearRefinements}>Reset</button>
-            <button type="button" className="button dark" onClick={() => menuOutlet.closest("dialog")?.close()}>Show {resultLabel}</button>
+            <button type="button" className="text-button" disabled={!hasRefinements} onClick={clearRefinements}>{t("Reset")}</button>
+            <button type="button" className="button dark" onClick={() => menuOutlet.closest("dialog")?.close()}>{t("Show")} {resultLabel}</button>
           </div>
         </section>,
         menuOutlet,
@@ -138,26 +140,26 @@ export function Catalog({
           <SearchIcon />
           <input
             id="search"
-            aria-label="Search styles or colours"
+            aria-label={t("Search styles or colours")}
             type="search"
-            placeholder="Search styles or colours"
+            placeholder={t("Search styles or colours")}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
         </label>
         <span className="result-count" role="status">
           {resultLabel}
-          {query && ` for “${query}”`}
+          {query && `${locale === "vi" ? " cho" : " for"} “${query}”`}
         </span>
         {hasFilters && (
           <button
             className="text-button desktop-clear-filters"
             onClick={clearFilters}
           >
-            Clear filters
+            {t("Clear filters")}
           </button>
         )}
-        {query && <button type="button" className="text-button mobile-clear-search" onClick={() => setQuery("")}>Clear search</button>}
+        {query && <button type="button" className="text-button mobile-clear-search" onClick={() => setQuery("")}>{t("Clear search")}</button>}
       </div>
       {filtered.length ? (
         <div className="product-grid">
@@ -167,11 +169,11 @@ export function Catalog({
         </div>
       ) : (
         <div className="empty-state">
-          <p className="eyebrow">A FRESH START</p>
-          <h2>{newArrivals && !products.length ? "More styles are on the way." : "No styles found."}</h2>
-          <p>{newArrivals && !products.length ? "Explore the WONS collection while you wait." : "Try another search or clear your filters."}</p>
-          {hasFilters ? <button className="button dark desktop-clear-filters" onClick={clearFilters}>Clear filters</button>
-            : <Link className="button dark" href="/shop">Shop all styles</Link>}
+          <p className="eyebrow">{t("A FRESH START")}</p>
+          <h2>{newArrivals && !products.length ? t("More styles are on the way.") : t("No styles found.")}</h2>
+          <p>{newArrivals && !products.length ? t("Explore the WONS collection while you wait.") : t("Try another search or clear your filters.")}</p>
+          {hasFilters ? <button className="button dark desktop-clear-filters" onClick={clearFilters}>{t("Clear filters")}</button>
+            : <Link className="button dark" href="/shop">{t("Shop all styles")}</Link>}
         </div>
       )}
     </section>

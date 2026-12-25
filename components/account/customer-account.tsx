@@ -1,4 +1,5 @@
 "use client";
+import { useDisplayCurrency } from "../display-currency-provider";
 import { useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import Link from "next/link";
@@ -15,6 +16,7 @@ type AccountState =
   | { status: "signed-in"; user: User };
 
 export function CustomerAccount({ enabled }: { enabled: boolean }) {
+  const { t } = useDisplayCurrency();
   const [state, setState] = useState<AccountState>({ status: "checking" });
   const [retry, setRetry] = useState(0);
 
@@ -98,21 +100,21 @@ export function CustomerAccount({ enabled }: { enabled: boolean }) {
   return (
     <section className="account-page section-space" aria-labelledby="account-title">
       <header className="account-intro">
-        <p className="eyebrow">WONS LINEN / YOUR SPACE</p>
-        <h1 id="account-title">My account</h1>
-        <p>View your recent orders, manage shipping and billing addresses, and edit your password and account details.</p>
+        <p className="eyebrow">{t("WONS LINEN / YOUR SPACE")}</p>
+        <h1 id="account-title">{t("My account")}</h1>
+        <p>{t("View your recent orders, manage shipping and billing addresses, and edit your password and account details.")}</p>
       </header>
       {!enabled ? <AccountAccess enabled={false} /> :
         state.status === "signed-in" ? <AccountDashboard key={state.user.id} user={state.user} /> :
         state.status === "staff" ? <StaffAccountNotice /> :
-        state.status === "checking" ? <p role="status">Checking your sign-in…</p> :
+        state.status === "checking" ? <p role="status">{t("Checking your sign-in…")}</p> :
         state.status === "unavailable" ? (
           <div className="account-access">
-            <p role="alert">Your account could not be loaded.</p>
+            <p role="alert">{t("Your account could not be loaded.")}</p>
             <button type="button" className="button dark" onClick={() => {
               setState({ status: "checking" });
               setRetry((value) => value + 1);
-            }}>Try again</button>
+            }}>{t("Try again")}</button>
           </div>
         ) : <AccountAccess enabled linkError={state.linkError} />}
     </section>
@@ -120,14 +122,15 @@ export function CustomerAccount({ enabled }: { enabled: boolean }) {
 }
 
 function StaffAccountNotice() {
+  const { t } = useDisplayCurrency();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
   return (
     <div className="account-access">
-      <h2>Staff account</h2>
-      <p>Use the staff portal for this email, or sign in with a different email to access a shopping account.</p>
+      <h2>{t("Staff account")}</h2>
+      <p>{t("Use the staff portal for this email, or sign in with a different email to access a shopping account.")}</p>
       <div className="account-actions">
-        <Link href="/admin/login" className="button dark">Staff sign-in</Link>
+        <Link href="/admin/login" className="button dark">{t("Staff sign-in")}</Link>
         <button className="underlined-link" type="button" disabled={busy} onClick={async () => {
           setBusy(true);
           setError(false);
@@ -139,9 +142,9 @@ function StaffAccountNotice() {
           } finally {
             setBusy(false);
           }
-        }}>Use a different email</button>
+        }}>{t("Use a different email")}</button>
       </div>
-      {error && <p role="alert">Sign-out could not be completed. Please try again.</p>}
+      {error && <p role="alert">{t("Sign-out could not be completed. Please try again.")}</p>}
     </div>
   );
 }

@@ -1,4 +1,5 @@
 "use client";
+import { useDisplayCurrency } from "../display-currency-provider";
 import { useState, type FormEvent } from "react";
 import { addressFields, parseAddress, type Address, type AddressKind } from "../../lib/customer-account";
 import { customerAuth } from "../../lib/customer-browser";
@@ -6,13 +7,14 @@ import { customerAuth } from "../../lib/customer-browser";
 export function AddressEditor({
   kind, initial, userId,
 }: { kind: AddressKind; initial?: Address; userId: string }) {
+  const { t } = useDisplayCurrency();
   const [address, setAddress] = useState(initial);
   const [editing, setEditing] = useState(false);
   const [removing, setRemoving] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
-  const title = kind === "shipping" ? "Shipping address" : "Billing address";
+  const title = kind === "shipping" ? t("Shipping address") : t("Billing address");
 
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -66,14 +68,14 @@ export function AddressEditor({
           <fieldset className="account-form" disabled={busy}>
             {addressFields.map((field) => (
               <label key={field.name}>
-                {field.label}{!field.required && <span className="account-small"> (optional)</span>}
+                {t(field.label)}{!field.required && <span className="account-small"> {t("(optional)")}</span>}
                 <input name={field.name} defaultValue={address?.[field.name] ?? ""}
                   maxLength={field.max} required={field.required} autoComplete={kind + " " + field.auto} />
               </label>
             ))}
             <div className="account-actions">
-              <button className="button dark" type="submit">{busy ? "Saving…" : "Save address"}</button>
-              <button className="underlined-link" type="button" onClick={() => { setEditing(false); setError(""); }}>Cancel</button>
+              <button className="button dark" type="submit">{busy ? t("Saving…") : t("Save address")}</button>
+              <button className="underlined-link" type="button" onClick={() => { setEditing(false); setError(""); }}>{t("Cancel")}</button>
             </div>
           </fieldset>
         </form>
@@ -86,19 +88,19 @@ export function AddressEditor({
               {[address.city, address.region, address.postal_code].filter(Boolean).join(", ")}<br />
               {address.country}
             </address>
-          ) : <p>No address saved.</p>}
+          ) : <p>{t("No address saved.")}</p>}
           {removing ? (
             <div className="account-actions">
               <p>Remove this {kind} address?</p>
-              <button className="button dark" type="button" disabled={busy} onClick={remove}>{busy ? "Removing…" : "Remove address"}</button>
-              <button className="underlined-link" type="button" disabled={busy} onClick={() => { setRemoving(false); setError(""); }}>Cancel</button>
+              <button className="button dark" type="button" disabled={busy} onClick={remove}>{busy ? "Removing…" : t("Remove address")}</button>
+              <button className="underlined-link" type="button" disabled={busy} onClick={() => { setRemoving(false); setError(""); }}>{t("Cancel")}</button>
             </div>
           ) : (
             <div className="account-actions">
               <button className="underlined-link" type="button" onClick={() => { setEditing(true); setMessage(""); }}>
-                {address ? "Edit address" : "Add address"}
+                {address ? t("Edit address") : t("Add address")}
               </button>
-              {address && <button className="underlined-link" type="button" onClick={() => { setRemoving(true); setMessage(""); }}>Remove</button>}
+              {address && <button className="underlined-link" type="button" onClick={() => { setRemoving(true); setMessage(""); }}>{t("Remove")}</button>}
             </div>
           )}
         </>

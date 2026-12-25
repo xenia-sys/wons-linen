@@ -1,3 +1,5 @@
+"use client";
+import { useDisplayCurrency } from "./display-currency-provider";
 import Link from "next/link";
 import Image from "next/image";
 import { unitPrice } from "../lib/commerce";
@@ -12,6 +14,7 @@ export function ProductCard({
   product,
   imageSizes = "(max-width: 700px) 50vw, 33vw",
 }: { product: Product; imageSizes?: string }) {
+  const { t } = useDisplayCurrency();
   const lowest = [...product.variants].sort(
     (a, b) => unitPrice(a) - unitPrice(b),
   )[0];
@@ -63,7 +66,7 @@ export function ProductCard({
         <p className="product-price">
           <ProductPrice variant={lowest} />
         </p>
-        {isFreeSizeProduct(product.variants) && <p className="product-size-label">Free size</p>}
+        {isFreeSizeProduct(product.variants) && <p className="product-size-label">{t("Free size")}</p>}
         <div className="product-colors">
           {colors.map(([color, hex]) => (
             <span
@@ -73,7 +76,7 @@ export function ProductCard({
               aria-hidden="true"
             />
           ))}
-          <span>{colors.map(([color]) => color).join(" / ")}</span>
+          <span>{colors.map(([color]) => t(color)).join(" / ")}</span>
         </div>
       </Link>
     </article>

@@ -44,6 +44,7 @@ const addressFields: Field[] = [
 ];
 
 function Fields({ prefix, fields, defaults }: { prefix: string; fields: Field[]; defaults?: Record<string, string> }) {
+  const { t } = useDisplayCurrency();
   return (
     <div className="checkout-field-grid">
       {fields.map(({ key, label, type, wide, optional, max }) => {
@@ -51,7 +52,7 @@ function Fields({ prefix, fields, defaults }: { prefix: string; fields: Field[];
         return (
           <div key={key} className={wide ? "checkout-field checkout-wide" : "checkout-field"}>
             <label htmlFor={id}>
-              {label} {optional && <span>(optional)</span>}
+              {t(label)} {optional && <span>{t("(optional)")}</span>}
             </label>
             <input id={id} type={type ?? "text"} required={!optional} defaultValue={defaults?.[key]} maxLength={max ?? (type === "tel" ? 40 : 160)} />
           </div>
@@ -62,6 +63,7 @@ function Fields({ prefix, fields, defaults }: { prefix: string; fields: Field[];
 }
 
 function AddressFields({ prefix, initial }: { prefix: string; initial?: OrderAddress }) {
+  const { t } = useDisplayCurrency();
   const defaults = initial && {
     "first-name": initial.firstName, "last-name": initial.lastName, street: initial.street,
     unit: initial.unit, city: initial.city, province: initial.province, postcode: initial.postcode,
@@ -69,7 +71,7 @@ function AddressFields({ prefix, initial }: { prefix: string; initial?: OrderAdd
   return (
     <>
       <Fields prefix={prefix} fields={addressFields} defaults={defaults} />
-      <p className="checkout-country"><strong>Country / region:</strong> {ORDER_COUNTRY}</p>
+      <p className="checkout-country"><strong>{t("Country / region:")}</strong> {ORDER_COUNTRY}</p>
     </>
   );
 }
@@ -99,13 +101,14 @@ function OrderSummary({
   error: { message: string; code?: string } | null; place: () => void;
   agreed: boolean; setAgreed: (value: boolean) => void;
 }) {
+  const { t } = useDisplayCurrency();
   const count = lines.reduce((total, line) => total + line.quantity, 0);
   const { currency, format } = useDisplayCurrency();
   return (
     <aside className="checkout-summary" aria-labelledby="checkout-summary-title">
       <div className="checkout-summary-heading">
-        <h2 id="checkout-summary-title">Your order</h2>
-        <Link href="/bag" className="underlined-link">Edit bag</Link>
+        <h2 id="checkout-summary-title">{t("Your order")}</h2>
+        <Link href="/bag" className="underlined-link">{t("Edit bag")}</Link>
       </div>
       <p className="checkout-subtle">{`${count} ${count === 1 ? "item" : "items"} in your bag`}</p>
       <ul className="checkout-items">
@@ -125,8 +128,8 @@ function OrderSummary({
               </div>
               <div className="checkout-item-details">
                 <p>{product.name}</p>
-                <p className="checkout-subtle">{variant.color} / Size {variant.size}</p>
-                <p className="checkout-subtle">Qty {quantity}</p>
+                <p className="checkout-subtle">{t(variant.color)} / {t("Size")} {variant.size}</p>
+                <p className="checkout-subtle">{t("Qty")} {quantity}</p>
               </div>
               <strong className="checkout-item-amount">{format(unitPrice(variant) * quantity)}</strong>
             </li>
@@ -134,10 +137,10 @@ function OrderSummary({
         })}
       </ul>
       <dl className="checkout-totals">
-        <div><dt>Subtotal</dt><dd>{format(subtotal(lines))}</dd></div>
-        <div><dt>Delivery</dt><dd>Free shipping</dd></div>
-        <div><dt>Taxes &amp; fees</dt><dd>Included in product prices</dd></div>
-        <div className="checkout-total"><dt>Order total</dt><dd>{format(subtotal(lines))}</dd></div>
+        <div><dt>{t("Subtotal")}</dt><dd>{format(subtotal(lines))}</dd></div>
+        <div><dt>{t("Delivery")}</dt><dd>{t("Free shipping")}</dd></div>
+        <div><dt>{t("Taxes & fees")}</dt><dd>{t("Included in product prices")}</dd></div>
+        <div className="checkout-total"><dt>{t("Order total")}</dt><dd>{format(subtotal(lines))}</dd></div>
       </dl>
       {currency === "USD" && <p className="checkout-subtle">Orders are recorded in VND ({money(subtotal(lines))}). USD amounts are estimates.</p>}
       {error && <p className="checkout-summary-notice" role="alert">{error.message} {error.code === "BAG_CHANGED" && <a href="/bag" className="underlined-link">Refresh bag</a>}</p>}
@@ -149,33 +152,34 @@ function OrderSummary({
             <input type="checkbox" required checked={agreed} onChange={(event) => setAgreed(event.target.checked)} />
             <span>
               I agree to the{" "}
-              <Link className="underlined-link" href={policyLinks["terms-of-use"].href} target="_blank" rel="noopener noreferrer">Terms of Use</Link>{" "}
+              <Link className="underlined-link" href={policyLinks["terms-of-use"].href} target="_blank" rel="noopener noreferrer">{t("Terms of Use")}</Link>{" "}
               and the{" "}
-              <Link className="underlined-link" href={policyLinks["returns-and-refunds"].href} target="_blank" rel="noopener noreferrer">Returns and Refunds Policy</Link>,
+              <Link className="underlined-link" href={policyLinks["returns-and-refunds"].href} target="_blank" rel="noopener noreferrer">{t("Returns and Refunds Policy")}</Link>,
               and I have read the{" "}
-              <Link className="underlined-link" href={policyLinks.privacy.href} target="_blank" rel="noopener noreferrer">Privacy Policy</Link>.
+              <Link className="underlined-link" href={policyLinks.privacy.href} target="_blank" rel="noopener noreferrer">{t("Privacy Policy")}</Link>.
               <span className="sr-only"> Policy links open in a new tab.</span>
             </span>
           </label>
-          {!agreed && <p className="checkout-subtle checkout-agreement-hint" id="checkout-agreement-hint">Tick the box above to place your order.</p>}
+          {!agreed && <p className="checkout-subtle checkout-agreement-hint" id="checkout-agreement-hint">{t("Tick the box above to place your order.")}</p>}
           <button className="button dark checkout-review-button" type="button" onClick={place} disabled={placing || changed || !agreed}
             aria-describedby={agreed ? undefined : "checkout-agreement-hint"}>
-            {placing ? "Placing order…" : "Place order"} <Arrow />
+            {placing ? t("Placing order…") : t("Place order")} <Arrow />
           </button>
         </>
       ) : (
         <button className="button dark checkout-review-button" type="submit" form={FORM_ID}>
-          Review order <Arrow />
+          {t("Review order")} <Arrow />
         </button>
       )}
-      <p className="checkout-subtle checkout-payment-note">Pay in cash when your order is delivered.</p>
+      <p className="checkout-subtle checkout-payment-note">{t("Pay in cash when your order is delivered.")}</p>
     </aside>
   );
 }
 
 function CheckoutWithAccount(props: CheckoutFormProps) {
+  const { t } = useDisplayCurrency();
   const { loading, identity, addresses } = useCheckoutAccount(props.accountsEnabled);
-  if (loading) return <p className="checkout-loading" role="status">Loading your checkout details…</p>;
+  if (loading) return <p className="checkout-loading" role="status">{t("Loading your checkout details…")}</p>;
   return <CheckoutForm key={identity?.id ?? "guest"} identity={identity} addresses={addresses} {...props} />;
 }
 
@@ -183,6 +187,7 @@ function CheckoutForm({ lines, complete, identity, addresses, accountsEnabled }:
   identity: CheckoutIdentity | null;
   addresses: Address[];
 }) {
+  const { t } = useDisplayCurrency();
   const router = useRouter();
   const [initial] = useState(() => checkoutAddresses(addresses));
   const items = lines.map(line => ({ variantId: line.variantId, quantity: line.quantity, price: unitPrice(line.variant) }));
@@ -279,37 +284,37 @@ function CheckoutForm({ lines, complete, identity, addresses, accountsEnabled }:
       <div className="checkout-main">
         <form ref={editTarget} id={FORM_ID} autoComplete="on" hidden={review !== null} onSubmit={reviewOrder}>
           <fieldset className="checkout-section">
-            <legend>Contact details</legend>
+            <legend>{t("Contact details")}</legend>
             <p className="checkout-subtle">{identity
               ? "Your order will appear in Recent orders. You can change the contact and address details for this order."
               : "You can check out as a guest. No account is needed."}</p>
             <Fields prefix="contact" fields={contactFields} defaults={identity ? { email: identity.email } : undefined} />
           </fieldset>
           <fieldset className="checkout-section">
-            <legend>Billing address</legend>
-            {initial.billing && <p className="checkout-subtle">Filled from your saved addresses.</p>}
+            <legend>{t("Billing address")}</legend>
+            {initial.billing && <p className="checkout-subtle">{t("Filled from your saved addresses.")}</p>}
             <AddressFields prefix="billing" initial={initial.billing} />
           </fieldset>
           <fieldset className="checkout-section">
-            <legend>Delivery address</legend>
+            <legend>{t("Delivery address")}</legend>
             <label className="checkout-checkbox">
               <input
                 type="checkbox"
                 checked={separateDelivery}
                 onChange={(event) => setSeparateDelivery(event.target.checked)}
               />
-              Ship to a different address?
+              {t("Ship to a different address?")}
             </label>
             {separateDelivery ? (
               <AddressFields prefix="delivery" initial={initial.shipping} />
             ) : (
-              <p className="checkout-subtle">Same as the billing address.</p>
+              <p className="checkout-subtle">{t("Same as the billing address.")}</p>
             )}
           </fieldset>
           <fieldset className="checkout-section">
-            <legend>Order notes</legend>
+            <legend>{t("Order notes")}</legend>
             <div className="checkout-field">
-              <label htmlFor="checkout-notes">Delivery instructions <span>(optional)</span></label>
+              <label htmlFor="checkout-notes">{t("Delivery instructions")} <span>{t("(optional)")}</span></label>
               <textarea id="checkout-notes" rows={3} maxLength={500} />
             </div>
           </fieldset>
@@ -321,16 +326,16 @@ function CheckoutForm({ lines, complete, identity, addresses, accountsEnabled }:
               <button type="button" className="underlined-link checkout-edit" onClick={editDetails} disabled={placing}>Edit details</button>
             </div>
             <dl>
-              <div><dt>Contact details</dt><dd>{review.email} · {review.phone}</dd></div>
+              <div><dt>{t("Contact details")}</dt><dd>{review.email} · {review.phone}</dd></div>
               <div>
-                <dt>Billing address</dt>
+                <dt>{t("Billing address")}</dt>
                 <dd>{addressLines(review.billing).map((line, index) => <span key={index}>{line}</span>)}</dd>
               </div>
               <div>
-                <dt>Delivery address</dt>
-                <dd>{review.separateDelivery ? addressLines(review.delivery).map((line, index) => <span key={index}>{line}</span>) : "Same as the billing address."}</dd>
+                <dt>{t("Delivery address")}</dt>
+                <dd>{review.separateDelivery ? addressLines(review.delivery).map((line, index) => <span key={index}>{line}</span>) : t("Same as the billing address.")}</dd>
               </div>
-              {review.notes && <div><dt>Order notes</dt><dd>{review.notes}</dd></div>}
+              {review.notes && <div><dt>{t("Order notes")}</dt><dd>{review.notes}</dd></div>}
             </dl>
           </section>
         )}
@@ -353,6 +358,7 @@ function CheckoutForm({ lines, complete, identity, addresses, accountsEnabled }:
 }
 
 export function Checkout({ enabled, accountsEnabled }: { enabled: boolean; accountsEnabled: boolean }) {
+  const { t } = useDisplayCurrency();
   const { ready, lines, consume } = useBag();
   const [receipt, setReceipt] = useState<CheckoutReceipt | null>(null);
   const receiptTitle = useRef<HTMLHeadingElement>(null);
@@ -364,42 +370,42 @@ export function Checkout({ enabled, accountsEnabled }: { enabled: boolean; accou
     <section className="checkout-page" aria-labelledby="checkout-title">
       <header className="checkout-header">
         <nav aria-label="Checkout steps" className="checkout-steps">
-          <Link href="/bag">Bag</Link>
+          <Link href="/bag">{t("Bag")}</Link>
           <span aria-hidden="true">/</span>
-          <span aria-current="step">Checkout</span>
+          <span aria-current="step">{t("Checkout")}</span>
         </nav>
-        <h1 id="checkout-title">Checkout</h1>
+        <h1 id="checkout-title">{t("Checkout")}</h1>
       </header>
       {receipt ? (
         <section className="checkout-empty" aria-labelledby="checkout-receipt">
           <BagIcon />
-          <h2 id="checkout-receipt" tabIndex={-1} ref={receiptTitle}>Order received.</h2>
+          <h2 id="checkout-receipt" tabIndex={-1} ref={receiptTitle}>{t("Order received.")}</h2>
           <p><strong>{orderReference(receipt.order_number)}</strong> · {money(receipt.total_vnd)}</p>
-          <p>WONS will contact you to confirm. Pay in cash when your order is delivered.</p>
+          <p>{t("WONS will contact you to confirm. Pay in cash when your order is delivered.")}</p>
           {receipt.linkedToAccount && <p><Link href="/account#recent-orders" className="underlined-link">View recent orders</Link></p>}
-          <Link href="/shop" className="button dark">Continue exploring <Arrow /></Link>
+          <Link href="/shop" className="button dark">{t("Continue exploring")} <Arrow /></Link>
         </section>
       ) : !ready ? (
-        <p className="checkout-loading" role="status">Loading your bag…</p>
+        <p className="checkout-loading" role="status">{t("Loading your bag…")}</p>
       ) : !lines.length ? (
         <div className="checkout-empty">
           <BagIcon />
-          <h2>Your bag is empty.</h2>
-          <p>Add an item to your bag to continue.</p>
-          <Link href="/shop" className="button dark">Explore the collection <Arrow /></Link>
+          <h2>{t("Your bag is empty.")}</h2>
+          <p>{t("Add an item to your bag to continue.")}</p>
+          <Link href="/shop" className="button dark">{t("Explore the collection")} <Arrow /></Link>
         </div>
       ) : !canOrder ? (
         <div className="checkout-empty">
           <BagIcon />
-          <h2>Checkout is currently unavailable.</h2>
-          <p>Return to your bag to review the available items.</p>
-          <Link href="/bag" className="button dark">Review bag <Arrow /></Link>
+          <h2>{t("Checkout is currently unavailable.")}</h2>
+          <p>{t("Return to your bag to review the available items.")}</p>
+          <Link href="/bag" className="button dark">{t("Review bag")} <Arrow /></Link>
         </div>
       ) : (
         <>
           <div className="checkout-preview-notice">
-            <strong>Delivery within Vietnam</strong>
-            <p>Free shipping. Review your details before placing your order.</p>
+            <strong>{t("Delivery within Vietnam")}</strong>
+            <p>{t("Free shipping. Review your details before placing your order.")}</p>
           </div>
           <CheckoutWithAccount lines={lines} accountsEnabled={accountsEnabled} complete={(order, items) => {
             setReceipt(order);

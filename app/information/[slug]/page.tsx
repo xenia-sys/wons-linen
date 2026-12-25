@@ -1,3 +1,4 @@
+import { getStoreRegion, getStoreTranslator } from "../../../lib/store-request";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -23,14 +24,14 @@ function isPolicy(slug: string): slug is PolicySlug {
 }
 
 function policyUrl(href: string, lang: Language) {
-  return lang === "vi" ? `${href}?lang=vi` : href;
+  return href + "?lang=" + lang;
 }
 
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const [{ slug }, { lang }] = await Promise.all([params, searchParams]);
   const url = `/information/${slug}`;
   if (isPolicy(slug)) {
-    const language = lang === "vi" ? "vi" : "en";
+    const language = lang === "vi" || lang === "en" ? lang : (await getStoreRegion()).locale;
     return {
       title: policies[slug][language].title,
       alternates: { canonical: policyUrl(url, language), languages: { en: url, vi: policyUrl(url, "vi") } },
@@ -71,7 +72,7 @@ function StorePolicy({ slug, lang }: { slug: PolicySlug; lang: Language }) {
         <time dateTime="2026-11-21">{effectiveLabel}</time>
         <nav className="policy-language" aria-label={lang === "vi" ? "Ngôn ngữ chính sách" : "Policy language"}>
           <Link href={policyUrl(href, "vi")} hrefLang="vi" lang="vi" aria-current={lang === "vi" ? "page" : undefined}>Tiếng Việt</Link>
-          <Link href={href} hrefLang="en" lang="en" aria-current={lang === "en" ? "page" : undefined}>English</Link>
+          <Link href={href + "?lang=en"} hrefLang="en" lang="en" aria-current={lang === "en" ? "page" : undefined}>English</Link>
         </nav>
       </header>
       <div className="policy-content">
@@ -94,8 +95,9 @@ function StorePolicy({ slug, lang }: { slug: PolicySlug; lang: Language }) {
 }
 
 export default async function Information({ params, searchParams }: Props) {
+  const t = await getStoreTranslator();
   const [{ slug }, { lang }] = await Promise.all([params, searchParams]);
-  if (isPolicy(slug)) return <StorePolicy slug={slug} lang={lang === "vi" ? "vi" : "en"} />;
+  if (isPolicy(slug)) return <StorePolicy slug={slug} lang={lang === "vi" || lang === "en" ? lang : (await getStoreRegion()).locale} />;
   if (!isInformationPage(slug)) notFound();
   const page = await getInformationCopy(slug);
   const paragraphs = informationParagraphs(page.body);
@@ -107,23 +109,23 @@ export default async function Information({ params, searchParams }: Props) {
             fill sizes="(max-width: 700px) 100vw, (max-width: 1450px) 42vw, 590px" preload />
         </div>
         <div className={styles.copy}>
-          <p className="eyebrow">{page.eyebrow}</p>
-          <h1 id="story-title">{page.title}</h1>
-          {paragraphs.map((p, index) => <p className={styles.paragraph} key={index}>{p}</p>)}
-          <Link href="/shop" className="underlined-link">Explore the collection <Arrow /></Link>
+          <p className="eyebrow">{t(page.eyebrow)}</p>
+          <h1 id="story-title">{t(page.title)}</h1>
+          {paragraphs.map((p, index) => <p className={styles.paragraph} key={index}>{t(p)}</p>)}
+          <Link href="/shop" className="underlined-link">{t("Explore the collection")} <Arrow /></Link>
         </div>
       </article>
     );
   }
   return (
     <article className="information-page">
-      <p className="eyebrow">{page.eyebrow}</p>
-      <h1>{page.title}</h1>
+      <p className="eyebrow">{t(page.eyebrow)}</p>
+      <h1>{t(page.title)}</h1>
       {paragraphs.map((p, index) => (
-        <p key={index}>{p}</p>
+        <p key={index}>{t(p)}</p>
       ))}
       <Link href="/shop" className="underlined-link">
-        Explore the collection →
+        {t("Explore the collection →")}
       </Link>
     </article>
   );

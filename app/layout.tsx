@@ -1,3 +1,5 @@
+import { getStoreRegion } from "../lib/store-request";
+import { getUsdQuote } from "../lib/usd-quote";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { getCatalog } from "../lib/catalog";
@@ -47,11 +49,13 @@ export const metadata: Metadata = {
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const [products, pricing] = await Promise.all([getCatalog(), getDiscountPricing()]);
+  const [products, pricing, region] = await Promise.all([getCatalog(), getDiscountPricing(),
+    getStoreRegion().then(async prefs => ({ ...prefs, quote: prefs.display === "USD" ? await getUsdQuote() : null })),
+  ]);
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
+    <html lang={region.locale} className={`${sans.variable} ${serif.variable}`}>
       <body>
-        <StorefrontShell products={products} nextPriceChange={pricing.next_change_at} ordersOpen={Boolean(checkoutGatewaySecret()) && products.some(p => p.status === "published" && !p.is_demo)} ordersPaused={ordersPaused()}>{children}</StorefrontShell>
+        <StorefrontShell region={region} products={products} nextPriceChange={pricing.next_change_at} ordersOpen={Boolean(checkoutGatewaySecret()) && products.some(p => p.status === "published" && !p.is_demo)} ordersPaused={ordersPaused()}>{children}</StorefrontShell>
       </body>
     </html>
   );

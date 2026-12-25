@@ -1,4 +1,5 @@
 "use client";
+import { useDisplayCurrency } from "./display-currency-provider";
 import { useState } from "react";
 import Link from "next/link";
 import type { Product } from "../lib/types";
@@ -11,6 +12,7 @@ import { preferredColour } from "../lib/product-gallery";
 import { Arrow } from "./icons";
 import { FREE_SIZE, isFreeSizeProduct, selectedSizeForColour } from "../lib/product-sizes";
 export function ProductDetail({ product, canOrder, paused = false }: { product: Product; canOrder: boolean; paused?: boolean }) {
+  const { t } = useDisplayCurrency();
   const colors = [
     ...new Map(product.variants.map((v) => [v.color, v.color_hex])).entries(),
   ];
@@ -46,11 +48,11 @@ export function ProductDetail({ product, canOrder, paused = false }: { product: 
   }
   return (
     <>
-      <nav className="breadcrumbs" aria-label="Breadcrumb">
-        <Link href="/shop">Collection</Link>
+      <nav className="breadcrumbs" aria-label={t("Breadcrumb")}>
+        <Link href="/shop">{t("Collection")}</Link>
         <span>/</span>
         <Link href={product.department === "Men" ? "/men" : "/women"}>
-          {product.department}
+          {t(product.department)}
         </Link>
         <span>/</span>
         <span>{product.name}</span>
@@ -64,20 +66,20 @@ export function ProductDetail({ product, canOrder, paused = false }: { product: 
         />
         <div className="product-info">
           <p className="eyebrow">
-            {product.department.toUpperCase()} /{" "}
-            {product.category.toUpperCase()}
+            {t(product.department).toUpperCase()} /{" "}
+            {t(product.category).toUpperCase()}
           </p>
           <h1>{product.name}</h1>
           <p className="detail-price">
             <ProductPrice variant={displayedVariant} />
           </p>
-          <p className="product-description">{product.description}</p>
+          <p className="product-description">{t(product.description)}</p>
           <span className="preview-pill">
-            {canOrder ? "Free shipping within Vietnam" : paused ? "Orders are paused for now" : "Orders are not open"}
+            {canOrder ? t("Free shipping within Vietnam") : paused ? t("Orders are paused for now") : t("Orders are not open")}
           </span>
           <fieldset>
             <legend>
-              Colour <span>— {color}</span>
+              {t("Colour")} <span>— {t(color)}</span>
             </legend>
             <div className="color-options">
               {colors.map(([c, hex]) => (
@@ -91,14 +93,14 @@ export function ProductDetail({ product, canOrder, paused = false }: { product: 
                   }}
                 >
                   <span className="swatch" style={{ backgroundColor: hex }} />
-                  {c}
+                  {t(c)}
                 </button>
               ))}
             </div>
           </fieldset>
           <fieldset>
             <legend>
-              {freeSizeOnly ? <>Size <span>— Free size</span></> : <>Select your size <span>— Required</span></>}
+              {freeSizeOnly ? <>{t("Size")} <span>{t("— Free size")}</span></> : <>{t("Select your size")} <span>{t("— Required")}</span></>}
             </legend>
             <div className="size-options">
               {sizes.map((s) => {
@@ -119,7 +121,7 @@ export function ProductDetail({ product, canOrder, paused = false }: { product: 
                       selectQuantity("1");
                     }}
                   >
-                    {s}
+                    {t(s)}
                   </button>
                 );
               })}
@@ -127,14 +129,12 @@ export function ProductDetail({ product, canOrder, paused = false }: { product: 
           </fieldset>
           <details className="size-guide">
             <summary>
-              Size & fit guide <span>+</span>
+              {t("Size & fit guide")} <span>+</span>
             </summary>
             {hasFreeSize ? <p>
-              Free size is a single garment size. Check the product measurements
-              and fit notes before ordering.
+              {t("Free size is a single garment size. Check the product measurements and fit notes before ordering.")}
             </p> : <p>
-              Check the garment measurements and fit notes in the product
-              description. Contact WONS if you need help choosing a size.
+              {t("Check the garment measurements and fit notes in the product description. Contact WONS if you need help choosing a size.")}
             </p>}
           </details>
           {showBagControls && <>
@@ -146,7 +146,7 @@ export function ProductDetail({ product, canOrder, paused = false }: { product: 
               setAddError(addedCount === 0);
               if (addedCount > 0) setQuantityInput("1");
             }}>
-              <label className="product-quantity-label" htmlFor="product-quantity">Quantity</label>
+              <label className="product-quantity-label" htmlFor="product-quantity">{t("Quantity")}</label>
               <div className="product-purchase-row">
                 <div className="quantity-control product-quantity">
                   <button type="button" aria-label="Decrease quantity" disabled={!quantityEnabled || quantity <= 1}
@@ -158,8 +158,8 @@ export function ProductDetail({ product, canOrder, paused = false }: { product: 
                     onClick={() => selectQuantity(String(Math.min(maxQuantity, quantity + 1)))}>+</button>
                 </div>
                 <button type="submit" className="button dark add-button" disabled={!canAdd}>
-                  {!ready ? "Loading your bag…" : !variant ? "Select a size" : atLimit ? "Quantity limit reached"
-                    : !maxQuantity ? "Unavailable" : canOrder ? "Add to bag" : paused ? "Orders paused" : "Orders are not open"}
+                  {!ready ? t("Loading your bag…") : !variant ? "Select a size" : atLimit ? "Quantity limit reached"
+                    : !maxQuantity ? "Unavailable" : canOrder ? "Add to bag" : paused ? "Orders paused" : t("Orders are not open")}
                   <Arrow />
                 </button>
               </div>
@@ -189,22 +189,18 @@ export function ProductDetail({ product, canOrder, paused = false }: { product: 
           <div className="product-accordions">
             <details>
               <summary>
-                Fabric & care <span>+</span>
+                {t("Fabric & care")} <span>+</span>
               </summary>
               <p>
-                Fabric composition, weight, opacity and care instructions will
-                be confirmed with the final collection. The illustration shows a
-                design concept.
+                {t("Fabric composition, weight, opacity and care instructions will be confirmed with the final collection. The illustration shows a design concept.")}
               </p>
             </details>
             <details>
               <summary>
-                Delivery & returns <span>+</span>
+                {t("Delivery & returns")} <span>+</span>
               </summary>
               <p>
-                Delivery areas, shipping fees and return terms are being
-                prepared. They will be available to review before purchases
-                open.
+                {t("Delivery areas, shipping fees and return terms are being prepared. They will be available to review before purchases open.")}
               </p>
             </details>
           </div>

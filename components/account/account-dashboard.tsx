@@ -1,4 +1,5 @@
 "use client";
+import { useDisplayCurrency } from "../display-currency-provider";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { User } from "@supabase/supabase-js";
@@ -27,6 +28,7 @@ const orderDate = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZo
 const addressColumns = "kind,recipient,line1,line2,city,region,postal_code,country";
 
 export function AccountDashboard({ user }: { user: User }) {
+  const { t, locale } = useDisplayCurrency();
   const [data, setData] = useState<AccountData | null>(null);
   const [retry, setRetry] = useState(0);
   const [signingOut, setSigningOut] = useState(false);
@@ -74,21 +76,21 @@ export function AccountDashboard({ user }: { user: User }) {
   return (
     <div className="account-dashboard">
       <div className="account-dashboard-bar">
-        <p>{username ? `Welcome, ${username}.` : "Welcome to WONS."}</p>
+        <p>{username ? `${locale === "vi" ? "Xin chào" : "Welcome"}, ${username}.` : t("Welcome to WONS.")}</p>
         <button className="underlined-link" type="button" onClick={signOut} disabled={signingOut}>
-          {signingOut ? "Signing out…" : "Sign out"}
+          {signingOut ? t("Signing out…") : t("Sign out")}
         </button>
       </div>
       {error && <p className="account-error" role="alert">{error}</p>}
       <nav className="account-nav" aria-label="Account sections">
-        <a href="#recent-orders">Recent orders</a><a href="#addresses">Addresses</a>
-        <a href="#account-details">Account details</a><a href="#password">Password</a>
+        <a href="#recent-orders">{t("Recent orders")}</a><a href="#addresses">{t("Addresses")}</a>
+        <a href="#account-details">{t("Account details")}</a><a href="#password">{t("Password")}</a>
       </nav>
       <section className="account-panel" id="recent-orders" aria-labelledby="orders-title">
-        <h2 id="orders-title">Recent orders</h2>
-        {!data ? <p role="status">Loading your orders…</p> :
-          !data.orders ? <><p role="alert">Your orders could not be loaded.</p><button className="underlined-link" onClick={refresh}>Try again</button></> :
-          data.orders.length === 0 ? <><p>No orders yet. Orders placed while signed in will appear here.</p><Link className="underlined-link" href="/shop">Explore the collection</Link></> :
+        <h2 id="orders-title">{t("Recent orders")}</h2>
+        {!data ? <p role="status">{t("Loading your orders…")}</p> :
+          !data.orders ? <><p role="alert">{t("Your orders could not be loaded.")}</p><button className="underlined-link" onClick={refresh}>{t("Try again")}</button></> :
+          data.orders.length === 0 ? <><p>No orders yet. Orders placed while signed in will appear here.</p><Link className="underlined-link" href="/shop">{t("Explore the collection")}</Link></> :
           <ul className="account-orders">
             {data.orders.map((order) => (
               <li key={order.id}>
@@ -101,10 +103,10 @@ export function AccountDashboard({ user }: { user: User }) {
           </ul>}
       </section>
       <section className="account-panel" id="addresses" aria-labelledby="addresses-title">
-        <h2 id="addresses-title">Addresses</h2>
-        <p>Save the addresses you’d like to use for future orders.</p>
-        {!data ? <p role="status">Loading your addresses…</p> :
-          !data.addresses ? <><p role="alert">Your addresses could not be loaded.</p><button className="underlined-link" onClick={refresh}>Try again</button></> :
+        <h2 id="addresses-title">{t("Addresses")}</h2>
+        <p>{t("Save the addresses you’d like to use for future orders.")}</p>
+        {!data ? <p role="status">{t("Loading your addresses…")}</p> :
+          !data.addresses ? <><p role="alert">{t("Your addresses could not be loaded.")}</p><button className="underlined-link" onClick={refresh}>{t("Try again")}</button></> :
           <div className="account-grid">
             {(["shipping", "billing"] as const).map((kind) => (
               <AddressEditor key={kind} kind={kind} userId={user.id} initial={data.addresses?.find((a) => a.kind === kind)} />
@@ -113,11 +115,11 @@ export function AccountDashboard({ user }: { user: User }) {
       </section>
       <div className="account-grid">
         <section className="account-panel" id="account-details" aria-labelledby="details-title">
-          <h2 id="details-title">Account details</h2>
+          <h2 id="details-title">{t("Account details")}</h2>
           <AccountDetails user={user} />
         </section>
         <section className="account-panel" id="password" aria-labelledby="password-title">
-          <h2 id="password-title">Password</h2>
+          <h2 id="password-title">{t("Password")}</h2>
           <AccountPassword />
         </section>
       </div>

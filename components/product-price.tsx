@@ -7,6 +7,7 @@ export function ProductPrice({
 }: {
   variant: Pick<Variant, "price_vnd" | "sale_price_vnd" | "discount_percent">;
 }) {
+  const { t } = useDisplayCurrency();
   const { format } = useDisplayCurrency();
   const price = unitPrice(variant);
   return (
@@ -15,10 +16,10 @@ export function ProductPrice({
       {price < variant.price_vnd && (
         <>
           <del>
-            <span className="sr-only">Regular price </span>
+            <span className="sr-only">{t("Regular price")} </span>
             {format(variant.price_vnd)}
           </del>
-          <span className="sale-label">{variant.discount_percent ? `−${variant.discount_percent}%` : "Sale"}</span>
+          <span className="sale-label">{variant.discount_percent ? `−${variant.discount_percent}%` : t("Sale")}</span>
         </>
       )}
     </span>

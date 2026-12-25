@@ -110,3 +110,34 @@
     scroll-padding-top: 78px;
   }
 }
+
+@font-face {
+  font-family: "WONS Vietnamese";
+  src: url("../app/admin/customers/fonts/noto-sans-crm-regular.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "WONS Vietnamese";
+  src: url("../app/admin/customers/fonts/noto-sans-crm-bold.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+html[lang="vi"] .storefront {
+  --font-sans: "WONS Vietnamese", system-ui, sans-serif;
+  --font-serif: "Times New Roman", "WONS Vietnamese", serif;
+  font-family: var(--font-sans);
+}
+html[lang="vi"] .storefront :is(h1,h2,h3) { line-height: 1.24; }
+.site-header .main-nav { white-space: nowrap; }
+@media (min-width: 1024px) and (max-width: 1399px) {
+  .site-header[data-compact="true"] .main-nav {
+    left: calc(50% - 72px);
+    gap: clamp(10px, 1.1vw, 16px);
+  }
+  .site-header[data-compact="true"] .main-nav a { font-size: 11px; letter-spacing: .035em; }
+  .site-header[data-compact="true"] .header-actions { gap: 2px; }
+}
+@media (min-width: 801px) and (max-width: 1023px) {
+  .site-header .main-nav a { letter-spacing: .035em; }
+}

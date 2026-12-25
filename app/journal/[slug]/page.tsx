@@ -1,3 +1,4 @@
+import { getStoreTranslator } from "../../../lib/store-request";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -30,15 +31,16 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 }
 
 export default async function JournalArticle(props: Props) {
+  const t = await getStoreTranslator();
   const story = await loadStory(props);
   const cover = journalCoverSrc(story.cover);
   const source = journalSource(story.source_url);
   return (
     <article className={styles.article} aria-labelledby="journal-article-title">
       <header className={styles.pageHeading}>
-        <Link href="/journal" className="underlined-link">Back to WONS Journal</Link>
-        <h1 id="journal-article-title">{story.title}</h1>
-        <p>{story.excerpt}</p>
+        <Link href="/journal" className="underlined-link">{t("Back to WONS Journal")}</Link>
+        <h1 id="journal-article-title">{t(story.title)}</h1>
+        <p>{t(story.excerpt)}</p>
       </header>
       {cover && <div className={styles.articlePhoto}>
         <Image src={cover} alt={story.cover_alt} fill preload sizes="(max-width: 1024px) 90vw, 980px"
@@ -46,10 +48,10 @@ export default async function JournalArticle(props: Props) {
       </div>}
       <div className={styles.articleBody}>
         {journalBody(story.body).map(({ kind, text }, index) =>
-          kind === "heading" ? <h2 key={index}>{text}</h2> : <p key={index}>{text}</p>
+          kind === "heading" ? <h2 key={index}>{t(text)}</h2> : <p key={index}>{t(text)}</p>
         )}
-        {source && <p><a href={source} className="underlined-link" rel="noreferrer">Further reading <Arrow diagonal /></a></p>}
-        <Link href="/journal" className="underlined-link">Read more stories <Arrow /></Link>
+        {source && <p><a href={source} className="underlined-link" rel="noreferrer">{t("Further reading")} <Arrow diagonal /></a></p>}
+        <Link href="/journal" className="underlined-link">{t("Read more stories")} <Arrow /></Link>
       </div>
     </article>
   );

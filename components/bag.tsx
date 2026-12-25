@@ -7,6 +7,7 @@ import { useDisplayCurrency } from "./display-currency-provider";
 import { GarmentArt } from "./garment-art";
 import { Arrow } from "./icons";
 export function Bag({ enabled }: { enabled: boolean }) {
+  const { t } = useDisplayCurrency();
   const { lines, ready, count, storageAvailable, update, remove } = useBag();
   const { currency, format } = useDisplayCurrency();
   const canOrder = enabled && lines.every(line => line.product.status === "published" && !line.product.is_demo);
@@ -14,34 +15,34 @@ export function Bag({ enabled }: { enabled: boolean }) {
     <section className="bag-page section-space">
       <div className="section-heading">
         <div>
-          <p className="eyebrow">A FEW GOOD THINGS</p>
+          <p className="eyebrow">{t("A FEW GOOD THINGS")}</p>
           <h1>
             Your shopping bag<span className="title-count">({count})</span>
           </h1>
         </div>
         <Link href="/shop" className="underlined-link">
-          Continue exploring <Arrow />
+          {t("Continue exploring")} <Arrow />
         </Link>
       </div>
       {!ready ? (
-        <p role="status">Loading your bag…</p>
+        <p role="status">{t("Loading your bag…")}</p>
       ) : !lines.length ? (
         <div className="empty-state">
           <span className="empty-mark" aria-hidden="true">
             W.
           </span>
-          <h2>A little room for something lovely.</h2>
-          <p>Your bag is empty. Find your everyday favourites.</p>
+          <h2>{t("A little room for something lovely.")}</h2>
+          <p>{t("Your bag is empty. Find your everyday favourites.")}</p>
           <Link href="/shop" className="button dark">
-            Explore the collection <Arrow />
+            {t("Explore the collection")} <Arrow />
           </Link>
         </div>
       ) : (
         <div className="bag-layout">
           <div>
             <div className="bag-table-heading">
-              <span>YOUR SELECTION</span>
-              <span>SUBTOTAL</span>
+              <span>{t("YOUR SELECTION")}</span>
+              <span>{t("SUBTOTAL")}</span>
             </div>
             <ul className="bag-items">
               {lines.map((line) => {
@@ -99,7 +100,7 @@ export function Bag({ enabled }: { enabled: boolean }) {
                           >
                             −
                           </button>
-                          <span aria-label="Quantity">{line.quantity}</span>
+                          <span aria-label={t("Quantity")}>{line.quantity}</span>
                           <button
                             aria-label={`Increase quantity of ${line.product.name}, ${line.variant.color}, ${line.variant.size}`}
                             disabled={
@@ -121,7 +122,7 @@ export function Bag({ enabled }: { enabled: boolean }) {
                           aria-label={`Remove ${line.product.name}, ${line.variant.color}, ${line.variant.size}`}
                           onClick={() => remove(line.variantId)}
                         >
-                          Remove
+                          {t("Remove")}
                         </button>
                       </div>
                     </div>
@@ -139,8 +140,8 @@ export function Bag({ enabled }: { enabled: boolean }) {
             </p>
           </div>
           <aside className="order-summary">
-            <p className="eyebrow">YOUR SELECTION</p>
-            <h2>Order summary</h2>
+            <p className="eyebrow">{t("YOUR SELECTION")}</p>
+            <h2>{t("Order summary")}</h2>
             <div className="summary-line">
               <span>
                 Subtotal ({count} {count === 1 ? "item" : "items"})
@@ -148,21 +149,21 @@ export function Bag({ enabled }: { enabled: boolean }) {
               <strong>{format(subtotal(lines))}</strong>
             </div>
             <div className="summary-line muted">
-              <span>Delivery</span>
-              <span>Free shipping within Vietnam</span>
+              <span>{t("Delivery")}</span>
+              <span>{t("Free shipping within Vietnam")}</span>
             </div>
             <div className="summary-line muted">
-              <span>Taxes & fees</span>
-              <span>Included in product prices</span>
+              <span>{t("Taxes & fees")}</span>
+              <span>{t("Included in product prices")}</span>
             </div>
             <p className="summary-notice">
               {currency === "USD" && "USD amounts are estimates converted from VND. "}
-              {canOrder ? "WONS will contact you to confirm. Pay in cash when your order is delivered." : "Checkout is currently unavailable for this selection. Please review your bag."}
+              {canOrder ? t("WONS will contact you to confirm. Pay in cash when your order is delivered.") : "Checkout is currently unavailable for this selection. Please review your bag."}
             </p>
             {canOrder ? <Link href="/checkout" className="button dark">
               Continue to checkout <Arrow />
-            </Link> : <button className="button dark" type="button" disabled>Checkout unavailable</button>}
-            <p className="secure-note">Cash on delivery (COD) only.</p>
+            </Link> : <button className="button dark" type="button" disabled>{t("Checkout unavailable")}</button>}
+            <p className="secure-note">{t("Cash on delivery (COD) only.")}</p>
           </aside>
         </div>
       )}
