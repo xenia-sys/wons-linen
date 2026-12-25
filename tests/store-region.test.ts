@@ -25,10 +25,13 @@ test("storefront copy follows the selected language and preserves new content", 
   assert.equal(translateStore("vi", "Custom product"), "Custom product");
 });
 
-test("Chinese is a manual choice that keeps every storefront phrase and falls back to English policies", async () => {
+test("Chinese starts for mainland China visitors, keeps every storefront phrase and falls back to English policies", async () => {
   const { policyLanguage, htmlLanguage } = await import("../lib/store-region.ts");
   const { chinese } = await import("../lib/store-messages-zh.ts");
-  assert.deepEqual(storeRegion("CN"), { locale: "en", display: "USD" });
+  assert.deepEqual(storeRegion("CN"), { locale: "zh", display: "CNY" });
+  assert.deepEqual(storeRegion("cn"), { locale: "zh", display: "CNY" });
+  assert.deepEqual(storeRegion("CN", "en"), { locale: "en", display: "USD" });
+  assert.deepEqual(storeRegion("HK"), { locale: "en", display: "USD" });
   assert.deepEqual(storeRegion("VN", "zh"), { locale: "zh", display: "CNY" });
   assert.deepEqual(storeRegion("VN", "zh", "VND"), { locale: "zh", display: "VND" });
   assert.deepEqual(storeRegion("US", "zh", "USD"), { locale: "zh", display: "USD" });
