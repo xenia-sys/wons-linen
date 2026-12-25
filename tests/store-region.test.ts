@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import { storeRegion } from "../lib/store-region.ts";
 import { translateStore } from "../lib/store-messages.ts";
 
-test("country sets storefront language and display currency independently", () => {
-  assert.deepEqual(storeRegion("VN"), { locale: "vi", display: "VND" });
-  assert.deepEqual(storeRegion("vn"), { locale: "vi", display: "VND" });
+test("every visitor starts in English; country only sets the starting currency", () => {
+  assert.deepEqual(storeRegion("VN"), { locale: "en", display: "VND" });
+  assert.deepEqual(storeRegion("vn"), { locale: "en", display: "VND" });
   for (const code of ["FR", "US", "SG", null]) {
     assert.deepEqual(storeRegion(code), { locale: "en", display: "USD" });
   }
@@ -13,7 +13,8 @@ test("country sets storefront language and display currency independently", () =
   assert.deepEqual(storeRegion("VN", "en", "VND"), { locale: "en", display: "VND" });
   assert.deepEqual(storeRegion("FR", undefined, "VND"), { locale: "en", display: "VND" });
   assert.deepEqual(storeRegion("US", "vi", "VND"), { locale: "vi", display: "VND" });
-  assert.deepEqual(storeRegion("VN", "fr", "EUR"), { locale: "vi", display: "VND" });
+  assert.deepEqual(storeRegion("VN", "fr", "EUR"), { locale: "en", display: "VND" });
+  assert.deepEqual(storeRegion("VN", "vi"), { locale: "vi", display: "VND" });
   assert.deepEqual(storeRegion("US", "vi"), { locale: "vi", display: "VND" });
 });
 

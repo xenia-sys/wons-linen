@@ -25,9 +25,10 @@ export const currencyCookie = "wons_currency";
 
 export function storeRegion(country?: string | null, language?: string, currency?: string) {
   const vietnam = country?.trim().toUpperCase() === "VN";
-  // Chinese is chosen by the visitor; country detection picks Vietnamese or English.
-  const locale: StoreLanguage = isStoreLanguage(language) ? language : vietnam ? "vi" : "en";
-  // A saved currency choice wins; otherwise the currency follows the language.
-  const display: DisplayCurrency = isDisplayCurrency(currency) ? currency : languageCurrency(locale);
+  // Every visitor starts in English; Vietnamese and Chinese are the visitor's choice.
+  const locale: StoreLanguage = isStoreLanguage(language) ? language : "en";
+  // A saved currency wins. A chosen language brings its currency; otherwise Vietnam sees VND, everyone else USD.
+  const display: DisplayCurrency = isDisplayCurrency(currency) ? currency
+    : isStoreLanguage(language) ? languageCurrency(locale) : vietnam ? "VND" : "USD";
   return { locale, display };
 }
