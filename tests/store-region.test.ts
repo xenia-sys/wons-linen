@@ -9,10 +9,12 @@ test("country sets storefront language and display currency independently", () =
   for (const code of ["FR", "US", "SG", null]) {
     assert.deepEqual(storeRegion(code), { locale: "en", display: "USD" });
   }
-  assert.deepEqual(storeRegion("VN", "en"), { locale: "en", display: "VND" });
+  assert.deepEqual(storeRegion("VN", "en"), { locale: "en", display: "USD" });
+  assert.deepEqual(storeRegion("VN", "en", "VND"), { locale: "en", display: "VND" });
   assert.deepEqual(storeRegion("FR", undefined, "VND"), { locale: "en", display: "VND" });
   assert.deepEqual(storeRegion("US", "vi", "VND"), { locale: "vi", display: "VND" });
   assert.deepEqual(storeRegion("VN", "fr", "EUR"), { locale: "vi", display: "VND" });
+  assert.deepEqual(storeRegion("US", "vi"), { locale: "vi", display: "VND" });
 });
 
 test("storefront copy follows the selected language and preserves new content", () => {

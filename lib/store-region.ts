@@ -27,6 +27,7 @@ export function storeRegion(country?: string | null, language?: string, currency
   const vietnam = country?.trim().toUpperCase() === "VN";
   // Chinese is chosen by the visitor; country detection picks Vietnamese or English.
   const locale: StoreLanguage = isStoreLanguage(language) ? language : vietnam ? "vi" : "en";
-  const display: DisplayCurrency = isDisplayCurrency(currency) ? currency : locale === "zh" ? "CNY" : vietnam ? "VND" : "USD";
+  // A saved currency choice wins; otherwise the currency follows the language.
+  const display: DisplayCurrency = isDisplayCurrency(currency) ? currency : languageCurrency(locale);
   return { locale, display };
 }

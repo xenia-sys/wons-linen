@@ -103,9 +103,9 @@ export function DisplayCurrencyProvider({ children, region }: { children: React.
       t: source => translateStore(locale, source),
       setLanguage(next) {
         remember(languageCookie, next);
-        // Chinese shows yuan; leaving Chinese drops yuan for the new language's currency.
-        const currencyForLanguage = next === "zh" || requested === "CNY" ? languageCurrency(next) : null;
-        if (currencyForLanguage && currencyForLanguage !== requested) {
+        // Each language brings its own currency (VI: VND, EN: USD, ZH: CNY); visitors can still change it after.
+        const currencyForLanguage = languageCurrency(next);
+        if (currencyForLanguage !== requested) {
           setRequested(currencyForLanguage);
           setUnavailable(false);
           rememberCurrency(currencyForLanguage);
