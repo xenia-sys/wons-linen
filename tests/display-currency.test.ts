@@ -20,3 +20,19 @@ test("invalid or reversed quotes do not produce USD prices", () => {
     assert.equal(parseUsdQuote(quote), null);
   }
 });
+
+test("CNY is an estimated yuan conversion of the VND amount", async () => {
+  const { parseDisplayQuote } = await import("../lib/display-currency.ts");
+  const quote = parseDisplayQuote({ base: "CNY", quote: "VND", rate: 3900 }, "CNY");
+  assert.ok(quote);
+  assert.equal(formatDisplayPrice(1_287_000, quote), "≈ ¥330.00");
+  assert.equal(parseDisplayQuote({ base: "CNY", quote: "VND", rate: 3900 }, "USD"), null);
+  assert.equal(parseUsdQuote({ base: "CNY", quote: "VND", rate: 3900 }), null);
+});
+
+test("each language has a matching display currency", async () => {
+  const { languageCurrency } = await import("../lib/store-region.ts");
+  assert.equal(languageCurrency("zh"), "CNY");
+  assert.equal(languageCurrency("vi"), "VND");
+  assert.equal(languageCurrency("en"), "USD");
+});

@@ -1,6 +1,6 @@
 import { getStoreRegion } from "../lib/store-request";
 import { htmlLanguage } from "../lib/store-region";
-import { getUsdQuote } from "../lib/usd-quote";
+import { getDisplayQuote } from "../lib/usd-quote";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { getCatalog } from "../lib/catalog";
@@ -51,7 +51,7 @@ export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const [products, pricing, region] = await Promise.all([getCatalog(), getDiscountPricing(),
-    getStoreRegion().then(async prefs => ({ ...prefs, quote: prefs.display === "USD" ? await getUsdQuote() : null })),
+    getStoreRegion().then(async prefs => ({ ...prefs, quote: prefs.display !== "VND" ? await getDisplayQuote(prefs.display) : null })),
   ]);
   return (
     <html lang={htmlLanguage(region.locale)} className={`${sans.variable} ${serif.variable}`}>

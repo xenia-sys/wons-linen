@@ -88,7 +88,7 @@ export function AccountAccess({
       <form onSubmit={submit} aria-label={registering ? t("Create account") : t("Sign in")}>
         <fieldset disabled={!enabled || busy} className="account-form">
           {registering && <label>{t("Username")}<input name="username" autoComplete="nickname" required minLength={2} maxLength={60} /></label>}
-          <label>Email<input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
+          <label>{t("Email")}<input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
           {passwordLogin && <label>{t("Password")}<input name="password" type="password" autoComplete="current-password" required maxLength={72} /></label>}
           <button className="button dark" type="submit">
             {busy ? t("Please wait…") : registering ? t("Create account") : passwordLogin ? t("Sign in") : t("Send sign-in link")}

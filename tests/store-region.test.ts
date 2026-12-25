@@ -26,7 +26,8 @@ test("Chinese is a manual choice that keeps every storefront phrase and falls ba
   const { policyLanguage, htmlLanguage } = await import("../lib/store-region.ts");
   const { chinese } = await import("../lib/store-messages-zh.ts");
   assert.deepEqual(storeRegion("CN"), { locale: "en", display: "USD" });
-  assert.deepEqual(storeRegion("VN", "zh"), { locale: "zh", display: "VND" });
+  assert.deepEqual(storeRegion("VN", "zh"), { locale: "zh", display: "CNY" });
+  assert.deepEqual(storeRegion("VN", "zh", "VND"), { locale: "zh", display: "VND" });
   assert.deepEqual(storeRegion("US", "zh", "USD"), { locale: "zh", display: "USD" });
   assert.equal(translateStore("zh", "Add to bag"), "加入购物袋");
   assert.equal(translateStore("zh", "Linen Palette"), "亚麻色卡");

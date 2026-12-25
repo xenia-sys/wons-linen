@@ -6,6 +6,7 @@ import { ProductDetail } from "../../../components/product-detail";
 import { ProductCard } from "../../../components/product-card";
 import { checkoutGatewaySecret, ordersPaused } from "../../../lib/checkout-config";
 import { shareImage } from "../../../lib/product-gallery";
+import { getStoreTranslator } from "../../../lib/store-request";
 type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 export default async function ProductPage({ params }: Props) {
   const { slug } = await params;
-  const products = await getCatalog();
+  const [products, t] = await Promise.all([getCatalog(), getStoreTranslator()]);
   const product = products.find((p) => p.slug === slug);
   if (!product) notFound();
   const related = products.filter(
@@ -35,12 +36,12 @@ export default async function ProductPage({ params }: Props) {
       <ProductDetail key={product.id} product={product} canOrder={Boolean(checkoutGatewaySecret()) && product.status === "published" && !product.is_demo} paused={ordersPaused()} />
       <section className="related section-space">
         <div className="section-heading">
-          <h2>A little more to love.</h2>
+          <h2>{t("A little more to love.")}</h2>
           <Link
             className="underlined-link"
             href={product.department === "Men" ? "/men" : "/women"}
           >
-            Explore {product.department}
+            {t(product.department === "Men" ? "Explore Men" : "Explore Women")}
           </Link>
         </div>
         <div className="product-grid">

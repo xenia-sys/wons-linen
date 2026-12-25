@@ -48,7 +48,7 @@ export function AccountDetails({ user }: { user: User }) {
     <form onSubmit={save} aria-label={t("Account details")}>
       <fieldset className="account-form" disabled={busy}>
         <label>{t("Username")}<input name="username" defaultValue={username} autoComplete="nickname" required minLength={2} maxLength={60} /></label>
-        <label>Email<input key={user.email} name="email" type="email" defaultValue={user.email} autoComplete="email" required maxLength={254} /></label>
+        <label>{t("Email")}<input key={user.email} name="email" type="email" defaultValue={user.email} autoComplete="email" required maxLength={254} /></label>
         <p className="account-small">{t("A new email must be verified before it replaces your current address.")}</p>
         <button className="button dark" type="submit">{busy ? t("Saving…") : t("Save details")}</button>
       </fieldset>

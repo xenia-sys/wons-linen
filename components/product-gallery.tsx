@@ -142,7 +142,7 @@ function GalleryTrack({
 export function ProductGallery({ product, color, colorHex }: {
   product: Product; color: string; colorHex: string;
 }) {
-  const { t } = useDisplayCurrency();
+  const { t, locale } = useDisplayCurrency();
   const media = getProductGallery(product, color);
   const [selection, setActive] = useState(0);
   const [enlarged, setEnlarged] = useState(false);
@@ -284,7 +284,8 @@ export function ProductGallery({ product, color, colorHex }: {
       <div className="gallery-caption">
         <p role="status" aria-live="polite">
           {multiple && <span className="gallery-count">{active + 1} / {media.length} · </span>}
-          {current.label} <span>— {color}</span>
+          {/* Photo labels are written in English in admin; other languages show the colour only. */}
+          {locale === "en" ? <>{current.label} <span>— {color}</span></> : <span>{t(color)}</span>}
         </p>
         <span>{current.kind === "illustration" ? "ILLUSTRATED STUDY" : "WONS LINEN"}</span>
       </div>

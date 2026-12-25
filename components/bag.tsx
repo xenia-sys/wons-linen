@@ -157,7 +157,7 @@ export function Bag({ enabled }: { enabled: boolean }) {
               <span>{t("Included in product prices")}</span>
             </div>
             <p className="summary-notice">
-              {currency === "USD" && "USD amounts are estimates converted from VND. "}
+              {currency !== "VND" && t(`${currency} amounts are estimates converted from VND.`) + " "}
               {canOrder ? t("WONS will contact you to confirm. Pay in cash when your order is delivered.") : t("Checkout is currently unavailable for this selection. Please review your bag.")}
             </p>
             {canOrder ? <Link href="/checkout" className="button dark">

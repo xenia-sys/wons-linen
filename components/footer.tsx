@@ -53,7 +53,7 @@ export function Footer({ ordersOpen, ordersPaused }: { ordersOpen: boolean; orde
         <span>
           {ordersOpen ? t("Free shipping within Vietnam") : ordersPaused ? t("Orders are paused for now") : t("Collection preview · Illustrative styles & prices")}
         </span>
-        <span>{locale.toUpperCase()} / {currency}{currency === "USD" && " · " + t("Estimated prices")}</span>
+        <span>{locale.toUpperCase()} / {currency}{currency !== "VND" && " · " + t("Estimated prices")}</span>
       </div>
     </footer>
   );

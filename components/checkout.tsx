@@ -142,7 +142,7 @@ function OrderSummary({
         <div><dt>{t("Taxes & fees")}</dt><dd>{t("Included in product prices")}</dd></div>
         <div className="checkout-total"><dt>{t("Order total")}</dt><dd>{format(subtotal(lines))}</dd></div>
       </dl>
-      {currency === "USD" && <p className="checkout-subtle">Orders are recorded in VND ({money(subtotal(lines))}). USD amounts are estimates.</p>}
+      {currency !== "VND" && <p className="checkout-subtle">{t("Orders are recorded in VND")} ({money(subtotal(lines))}). {t(`${currency} amounts are estimates.`)}</p>}
       {error && <p className="checkout-summary-notice" role="alert">{error.message} {error.code === "BAG_CHANGED" && <a href="/bag" className="underlined-link">Refresh bag</a>}</p>}
       {error?.code === "ACCOUNT_SESSION" && <Link href="/account" target="_blank" rel="noopener noreferrer" className="underlined-link">Open your account in a new tab</Link>}
       {reviewing ? (

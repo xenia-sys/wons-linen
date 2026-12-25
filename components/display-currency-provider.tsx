@@ -1,19 +1,20 @@
 "use client";
-import { currencyCookie, htmlLanguage, languageCookie, type StoreLanguage } from "../lib/store-region";
+import { currencyCookie, htmlLanguage, languageCookie, languageCurrency, type StoreLanguage } from "../lib/store-region";
 import { translateStore } from "../lib/store-messages";
 import { useRouter } from "next/navigation";
 import { createContext, useContext, useEffect, useState } from "react";
 import {
   DISPLAY_CURRENCY_KEY,
   formatDisplayPrice,
-  parseUsdQuote,
+  parseDisplayQuote,
+  type DisplayQuote,
   type DisplayCurrency,
 } from "../lib/display-currency";
 
 export type StoreRegion = {
   locale: StoreLanguage;
   display: DisplayCurrency;
-  quote: ReturnType<typeof parseUsdQuote>;
+  quote: DisplayQuote | null;
 };
 
 type CurrencyContextValue = {
@@ -51,7 +52,7 @@ export function DisplayCurrencyProvider({ children, region }: { children: React.
   const router = useRouter();
   const [locale, setLocale] = useState(region.locale);
   const [requested, setRequested] = useState<DisplayCurrency>(region.display);
-  const [quote, setQuote] = useState<ReturnType<typeof parseUsdQuote>>(region.quote);
+  const [quote, setQuote] = useState<DisplayQuote | null>(region.quote);
   const [unavailable, setUnavailable] = useState(false);
 
   useEffect(() => {
@@ -59,7 +60,7 @@ export function DisplayCurrencyProvider({ children, region }: { children: React.
       // Migrate the old currency picker once, without persisting auto-detected defaults.
       const previous = localStorage.getItem(DISPLAY_CURRENCY_KEY);
       if (!document.cookie.split("; ").some(c => c.startsWith(currencyCookie + "=")) &&
-        (previous === "USD" || previous === "VND")) {
+        (previous === "USD" || previous === "VND" || previous === "CNY")) {
         setRequested(previous);
         remember(currencyCookie, previous);
       }
@@ -69,16 +70,17 @@ export function DisplayCurrencyProvider({ children, region }: { children: React.
   }, []);
 
   useEffect(() => {
-    if (requested !== "USD" || quote) return;
+    if (requested === "VND" || quote?.base === requested) return;
+    const currency = requested;
     const controller = new AbortController();
 
     async function loadQuote() {
       try {
-        const response = await fetch("/api/display-currency", {
+        const response = await fetch("/api/display-currency?currency=" + currency, {
           signal: AbortSignal.any([controller.signal, AbortSignal.timeout(6000)]),
         });
-        const nextQuote = response.ok ? parseUsdQuote(await response.json()) : null;
-        if (!nextQuote) throw new Error("USD reference rate unavailable");
+        const nextQuote = response.ok ? parseDisplayQuote(await response.json(), currency) : null;
+        if (!nextQuote) throw new Error(currency + " reference rate unavailable");
         if (controller.signal.aborted) return;
         setQuote(nextQuote);
 
@@ -93,7 +95,7 @@ export function DisplayCurrencyProvider({ children, region }: { children: React.
     return () => controller.abort();
   }, [requested, quote]);
 
-  const activeQuote = requested === "USD" ? quote : null;
+  const activeQuote = requested !== "VND" && quote?.base === requested ? quote : null;
 
   return (
     <CurrencyContext.Provider value={{
@@ -101,20 +103,27 @@ export function DisplayCurrencyProvider({ children, region }: { children: React.
       t: source => translateStore(locale, source),
       setLanguage(next) {
         remember(languageCookie, next);
+        // Chinese shows yuan; leaving Chinese drops yuan for the new language's currency.
+        const currencyForLanguage = next === "zh" || requested === "CNY" ? languageCurrency(next) : null;
+        if (currencyForLanguage && currencyForLanguage !== requested) {
+          setRequested(currencyForLanguage);
+          setUnavailable(false);
+          rememberCurrency(currencyForLanguage);
+        }
         setLocale(next);
         document.documentElement.lang = htmlLanguage(next);
         router.refresh();
       },
-      currency: activeQuote ? "USD" : "VND",
+      currency: activeQuote ? activeQuote.base : "VND",
       requested,
-      pending: requested === "USD" && !quote,
+      pending: requested !== "VND" && !activeQuote,
       unavailable,
       choose(next) {
         setRequested(next);
         setUnavailable(false);
         rememberCurrency(next);
       },
-      format: (amountVnd) => requested === "USD" && !activeQuote ? "…" :
+      format: (amountVnd) => requested !== "VND" && !activeQuote ? "…" :
         locale === "vi" && !activeQuote ? amountVnd.toLocaleString("vi-VN") + " ₫" :
         formatDisplayPrice(amountVnd, activeQuote),
     }}>

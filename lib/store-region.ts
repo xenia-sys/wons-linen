@@ -1,4 +1,4 @@
-import type { DisplayCurrency } from "./display-currency.ts";
+import { isDisplayCurrency, type DisplayCurrency } from "./display-currency.ts";
 
 export type StoreLanguage = "vi" | "en" | "zh";
 export const storeLanguages: readonly StoreLanguage[] = ["vi", "en", "zh"];
@@ -16,6 +16,10 @@ export function htmlLanguage(locale: StoreLanguage) {
 export function policyLanguage(locale: StoreLanguage): "vi" | "en" {
   return locale === "vi" ? "vi" : "en";
 }
+/** The currency that goes with a language when the visitor switches language. */
+export function languageCurrency(locale: StoreLanguage): DisplayCurrency {
+  return locale === "zh" ? "CNY" : locale === "vi" ? "VND" : "USD";
+}
 export const languageCookie = "wons_lang";
 export const currencyCookie = "wons_currency";
 
@@ -23,6 +27,6 @@ export function storeRegion(country?: string | null, language?: string, currency
   const vietnam = country?.trim().toUpperCase() === "VN";
   // Chinese is chosen by the visitor; country detection picks Vietnamese or English.
   const locale: StoreLanguage = isStoreLanguage(language) ? language : vietnam ? "vi" : "en";
-  const display: DisplayCurrency = currency === "VND" || currency === "USD" ? currency : vietnam ? "VND" : "USD";
+  const display: DisplayCurrency = isDisplayCurrency(currency) ? currency : locale === "zh" ? "CNY" : vietnam ? "VND" : "USD";
   return { locale, display };
 }

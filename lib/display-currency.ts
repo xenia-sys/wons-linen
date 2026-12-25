@@ -1,29 +1,41 @@
 import { money } from "./commerce.ts";
 
-export type DisplayCurrency = "VND" | "USD";
+export type DisplayCurrency = "VND" | "USD" | "CNY";
+export type ForeignCurrency = Exclude<DisplayCurrency, "VND">;
+export const displayCurrencies: readonly DisplayCurrency[] = ["VND", "USD", "CNY"];
 export const DISPLAY_CURRENCY_KEY = "wons.currency.v1";
 
-type UsdQuote = {
-  base: "USD";
+export function isDisplayCurrency(value?: string | null): value is DisplayCurrency {
+  return displayCurrencies.includes(value as DisplayCurrency);
+}
+
+/** How many VND one unit of the display currency is worth. */
+export type DisplayQuote = {
+  base: ForeignCurrency;
   quote: "VND";
   rate: number;
 };
 
-const usd = new Intl.NumberFormat("en-US", {
+const symbols: Record<ForeignCurrency, string> = { USD: "$", CNY: "¥" };
+const decimal = new Intl.NumberFormat("en-US", {
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
 });
 
-export function parseUsdQuote(value: unknown): UsdQuote | null {
+export function parseDisplayQuote(value: unknown, expected?: ForeignCurrency): DisplayQuote | null {
   if (!value || typeof value !== "object") return null;
   const { base, quote, rate } = value as Record<string, unknown>;
   if (
-    base !== "USD" || quote !== "VND" ||
+    (base !== "USD" && base !== "CNY") || (expected && base !== expected) || quote !== "VND" ||
     typeof rate !== "number" || !Number.isFinite(rate) || rate <= 0
   ) return null;
   return { base, quote, rate };
 }
 
-export function formatDisplayPrice(amountVnd: number, quote?: UsdQuote | null) {
-  return quote ? `≈ $${usd.format(amountVnd / quote.rate)}` : money(amountVnd);
+export function parseUsdQuote(value: unknown) {
+  return parseDisplayQuote(value, "USD");
+}
+
+export function formatDisplayPrice(amountVnd: number, quote?: DisplayQuote | null) {
+  return quote ? `≈ ${symbols[quote.base]}${decimal.format(amountVnd / quote.rate)}` : money(amountVnd);
 }
