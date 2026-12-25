@@ -158,20 +158,20 @@ export function ProductDetail({ product, canOrder, paused = false }: { product: 
                     onClick={() => selectQuantity(String(Math.min(maxQuantity, quantity + 1)))}>+</button>
                 </div>
                 <button type="submit" className="button dark add-button" disabled={!canAdd}>
-                  {!ready ? t("Loading your bag…") : !variant ? "Select a size" : atLimit ? "Quantity limit reached"
-                    : !maxQuantity ? "Unavailable" : canOrder ? "Add to bag" : paused ? "Orders paused" : t("Orders are not open")}
+                  {!ready ? t("Loading your bag…") : !variant ? t("Select a size") : atLimit ? t("Quantity limit reached")
+                    : !maxQuantity ? t("Unavailable") : canOrder ? t("Add to bag") : paused ? t("Orders paused") : t("Orders are not open")}
                   <Arrow />
                 </button>
               </div>
               <p className="product-quantity-help" id="product-quantity-help">
                 {quantityEnabled && !validQuantity ? `Enter a whole number from 1 to ${maxQuantity}.`
-                  : quantityEnabled ? `You can add up to ${maxQuantity} ${maxQuantity === 1 ? "item" : "items"}.` : "Choose an available colour and size."}
+                  : quantityEnabled ? `You can add up to ${maxQuantity} ${maxQuantity === 1 ? "item" : "items"}.` : t("Choose an available colour and size.")}
               </p>
             </form>
             <div className="added-status" role="status">
               {added > 0 && (
                 <>
-                  {added} {added === 1 ? "item" : "items"} added to your bag. <Link href="/bag">View bag →</Link>
+                  {added} {added === 1 ? "item" : "items"} added to your bag. <Link href="/bag">{t("View bag →")}</Link>
                 </>
               )}
               {addError && <p>Stock has changed. Refresh the page and try again.</p>}
@@ -183,7 +183,7 @@ export function ProductDetail({ product, canOrder, paused = false }: { product: 
               )}
             </div>
             <p className="detail-disclaimer">
-              {canOrder ? "Items are reserved when you place an order. WONS will contact you to confirm." : paused ? "We are not taking orders for a short while. Please check back soon." : "Try the bag experience. This item is not available to order."}
+              {canOrder ? t("Items are reserved when you place an order. WONS will contact you to confirm.") : paused ? "We are not taking orders for a short while. Please check back soon." : "Try the bag experience. This item is not available to order."}
             </p>
           </>}
           <div className="product-accordions">

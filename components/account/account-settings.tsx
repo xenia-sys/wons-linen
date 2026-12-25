@@ -50,10 +50,10 @@ export function AccountDetails({ user }: { user: User }) {
         <label>{t("Username")}<input name="username" defaultValue={username} autoComplete="nickname" required minLength={2} maxLength={60} /></label>
         <label>Email<input key={user.email} name="email" type="email" defaultValue={user.email} autoComplete="email" required maxLength={254} /></label>
         <p className="account-small">{t("A new email must be verified before it replaces your current address.")}</p>
-        <button className="button dark" type="submit">{busy ? t("Saving…") : "Save details"}</button>
+        <button className="button dark" type="submit">{busy ? t("Saving…") : t("Save details")}</button>
       </fieldset>
-      {message && <p className="account-notice" role="status">{message}</p>}
-      {error && <p className="account-error" role="alert">{error}</p>}
+      {message && <p className="account-notice" role="status">{t(message)}</p>}
+      {error && <p className="account-error" role="alert">{t(error)}</p>}
     </form>
   );
 }
@@ -129,7 +129,7 @@ export function AccountPassword() {
     <form onSubmit={save} aria-label={t("Password")}>
       <fieldset className="account-form" disabled={busy}>
         <p className="account-small">{t("A password is optional. You can always request a sign-in link.")}</p>
-        <label>Current password <span className="account-small">(if you have one)</span>
+        <label>{t("Current password")} <span className="account-small">{t("(if you have one)")}</span>
           <input name="current_password" type="password" autoComplete="current-password" maxLength={72} />
         </label>
         <label>{t("New password")}<input name="password" type="password" autoComplete="new-password" minLength={10} maxLength={72} required /></label>
@@ -142,8 +142,8 @@ export function AccountPassword() {
         )}
         <button className="button dark" type="submit">{busy ? t("Please wait…") : t("Save password")}</button>
       </fieldset>
-      {message && <p className="account-notice" role="status">{message}</p>}
-      {error && <p className="account-error" role="alert">{error}</p>}
+      {message && <p className="account-notice" role="status">{t(message)}</p>}
+      {error && <p className="account-error" role="alert">{t(error)}</p>}
     </form>
   );
 }

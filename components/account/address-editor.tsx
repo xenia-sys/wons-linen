@@ -91,8 +91,8 @@ export function AddressEditor({
           ) : <p>{t("No address saved.")}</p>}
           {removing ? (
             <div className="account-actions">
-              <p>Remove this {kind} address?</p>
-              <button className="button dark" type="button" disabled={busy} onClick={remove}>{busy ? "Removing…" : t("Remove address")}</button>
+              <p>{t("Remove address")} · {title}?</p>
+              <button className="button dark" type="button" disabled={busy} onClick={remove}>{busy ? t("Removing…") : t("Remove address")}</button>
               <button className="underlined-link" type="button" disabled={busy} onClick={() => { setRemoving(false); setError(""); }}>{t("Cancel")}</button>
             </div>
           ) : (
@@ -105,8 +105,8 @@ export function AddressEditor({
           )}
         </>
       )}
-      {message && <p className="account-notice" role="status">{message}</p>}
-      {error && <p className="account-error" role="alert">{error}</p>}
+      {message && <p className="account-notice" role="status">{t(message)}</p>}
+      {error && <p className="account-error" role="alert">{t(error)}</p>}
     </article>
   );
 }

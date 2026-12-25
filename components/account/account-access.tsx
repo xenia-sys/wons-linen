@@ -95,8 +95,8 @@ export function AccountAccess({
           </button>
         </fieldset>
       </form>
-      {message && <p className="account-notice" role="status">{message}</p>}
-      {error && <p className="account-error" role="alert">{error}</p>}
+      {message && <p className="account-notice" role="status">{t(message)}</p>}
+      {error && <p className="account-error" role="alert">{t(error)}</p>}
       {!registering && enabled && (
         <button className="underlined-link" type="button" disabled={busy} onClick={() => {
           setWithPassword(!withPassword);

@@ -25,5 +25,5 @@ export function parseUsdQuote(value: unknown): UsdQuote | null {
 }
 
 export function formatDisplayPrice(amountVnd: number, quote?: UsdQuote | null) {
-  return quote ? `≈ ${usd.format(amountVnd / quote.rate)}` : money(amountVnd);
+  return quote ? `≈ $${usd.format(amountVnd / quote.rate)}` : money(amountVnd);
 }

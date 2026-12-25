@@ -17,7 +17,7 @@ export function Bag({ enabled }: { enabled: boolean }) {
         <div>
           <p className="eyebrow">{t("A FEW GOOD THINGS")}</p>
           <h1>
-            Your shopping bag<span className="title-count">({count})</span>
+            {t("Your shopping bag")}<span className="title-count">({count})</span>
           </h1>
         </div>
         <Link href="/shop" className="underlined-link">
@@ -135,8 +135,8 @@ export function Bag({ enabled }: { enabled: boolean }) {
             </ul>
             <p className="bag-note" role="status">
               {storageAvailable
-                ? "Your selection is saved on this browser. Items in your bag are not reserved."
-                : "Your selection is available for this visit. Browser storage is unavailable."}
+                ? t("Your selection is saved on this browser. Items in your bag are not reserved.")
+                : t("Your selection is available for this visit. Browser storage is unavailable.")}
             </p>
           </div>
           <aside className="order-summary">
@@ -158,10 +158,10 @@ export function Bag({ enabled }: { enabled: boolean }) {
             </div>
             <p className="summary-notice">
               {currency === "USD" && "USD amounts are estimates converted from VND. "}
-              {canOrder ? t("WONS will contact you to confirm. Pay in cash when your order is delivered.") : "Checkout is currently unavailable for this selection. Please review your bag."}
+              {canOrder ? t("WONS will contact you to confirm. Pay in cash when your order is delivered.") : t("Checkout is currently unavailable for this selection. Please review your bag.")}
             </p>
             {canOrder ? <Link href="/checkout" className="button dark">
-              Continue to checkout <Arrow />
+              {t("Continue to checkout")} <Arrow />
             </Link> : <button className="button dark" type="button" disabled>{t("Checkout unavailable")}</button>}
             <p className="secure-note">{t("Cash on delivery (COD) only.")}</p>
           </aside>

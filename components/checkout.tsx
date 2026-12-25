@@ -71,7 +71,7 @@ function AddressFields({ prefix, initial }: { prefix: string; initial?: OrderAdd
   return (
     <>
       <Fields prefix={prefix} fields={addressFields} defaults={defaults} />
-      <p className="checkout-country"><strong>{t("Country / region:")}</strong> {ORDER_COUNTRY}</p>
+      <p className="checkout-country"><strong>{t("Country / region:")}</strong> {t(ORDER_COUNTRY)}</p>
     </>
   );
 }
@@ -151,13 +151,13 @@ function OrderSummary({
           <label className="checkout-checkbox checkout-agreement">
             <input type="checkbox" required checked={agreed} onChange={(event) => setAgreed(event.target.checked)} />
             <span>
-              I agree to the{" "}
+              {t("I agree to the")}{" "}
               <Link className="underlined-link" href={policyLinks["terms-of-use"].href} target="_blank" rel="noopener noreferrer">{t("Terms of Use")}</Link>{" "}
               and the{" "}
               <Link className="underlined-link" href={policyLinks["returns-and-refunds"].href} target="_blank" rel="noopener noreferrer">{t("Returns and Refunds Policy")}</Link>,
-              and I have read the{" "}
+              {t("and I have read the")}{" "}
               <Link className="underlined-link" href={policyLinks.privacy.href} target="_blank" rel="noopener noreferrer">{t("Privacy Policy")}</Link>.
-              <span className="sr-only"> Policy links open in a new tab.</span>
+              <span className="sr-only"> {t("Policy links open in a new tab.")}</span>
             </span>
           </label>
           {!agreed && <p className="checkout-subtle checkout-agreement-hint" id="checkout-agreement-hint">{t("Tick the box above to place your order.")}</p>}
@@ -286,8 +286,8 @@ function CheckoutForm({ lines, complete, identity, addresses, accountsEnabled }:
           <fieldset className="checkout-section">
             <legend>{t("Contact details")}</legend>
             <p className="checkout-subtle">{identity
-              ? "Your order will appear in Recent orders. You can change the contact and address details for this order."
-              : "You can check out as a guest. No account is needed."}</p>
+              ? t("Your order will appear in Recent orders. You can change the contact and address details for this order.")
+              : t("You can check out as a guest. No account is needed.")}</p>
             <Fields prefix="contact" fields={contactFields} defaults={identity ? { email: identity.email } : undefined} />
           </fieldset>
           <fieldset className="checkout-section">
@@ -322,8 +322,8 @@ function CheckoutForm({ lines, complete, identity, addresses, accountsEnabled }:
         {review && (
           <section className="checkout-details-review" aria-labelledby="checkout-review-title">
             <div className="checkout-summary-heading">
-              <h2 id="checkout-review-title" ref={reviewTitle} tabIndex={-1}>Review your details</h2>
-              <button type="button" className="underlined-link checkout-edit" onClick={editDetails} disabled={placing}>Edit details</button>
+              <h2 id="checkout-review-title" ref={reviewTitle} tabIndex={-1}>{t("Review your details")}</h2>
+              <button type="button" className="underlined-link checkout-edit" onClick={editDetails} disabled={placing}>{t("Edit details")}</button>
             </div>
             <dl>
               <div><dt>{t("Contact details")}</dt><dd>{review.email} · {review.phone}</dd></div>
@@ -340,9 +340,9 @@ function CheckoutForm({ lines, complete, identity, addresses, accountsEnabled }:
           </section>
         )}
         <section className="checkout-payment" aria-labelledby="checkout-payment-title">
-          <h2 id="checkout-payment-title">Payment</h2>
-          <p><strong>{COD_LABEL}</strong></p>
-          <p className="checkout-subtle">Pay in cash when your order is delivered. This is the only payment method.</p>
+          <h2 id="checkout-payment-title">{t("Payment")}</h2>
+          <p><strong>{t(COD_LABEL)}</strong></p>
+          <p className="checkout-subtle">{t("Pay in cash when your order is delivered. This is the only payment method.")}</p>
           <nav aria-label="Store policies" className="checkout-policy-links">
             {Object.values(policyLinks).map(({ href, en }) => (
               <Link key={href} className="underlined-link" href={href} target="_blank" rel="noopener noreferrer">
@@ -382,7 +382,7 @@ export function Checkout({ enabled, accountsEnabled }: { enabled: boolean; accou
           <h2 id="checkout-receipt" tabIndex={-1} ref={receiptTitle}>{t("Order received.")}</h2>
           <p><strong>{orderReference(receipt.order_number)}</strong> · {money(receipt.total_vnd)}</p>
           <p>{t("WONS will contact you to confirm. Pay in cash when your order is delivered.")}</p>
-          {receipt.linkedToAccount && <p><Link href="/account#recent-orders" className="underlined-link">View recent orders</Link></p>}
+          {receipt.linkedToAccount && <p><Link href="/account#recent-orders" className="underlined-link">{t("View recent orders")}</Link></p>}
           <Link href="/shop" className="button dark">{t("Continue exploring")} <Arrow /></Link>
         </section>
       ) : !ready ? (

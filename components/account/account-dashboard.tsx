@@ -81,7 +81,7 @@ export function AccountDashboard({ user }: { user: User }) {
           {signingOut ? t("Signing out…") : t("Sign out")}
         </button>
       </div>
-      {error && <p className="account-error" role="alert">{error}</p>}
+      {error && <p className="account-error" role="alert">{t(error)}</p>}
       <nav className="account-nav" aria-label="Account sections">
         <a href="#recent-orders">{t("Recent orders")}</a><a href="#addresses">{t("Addresses")}</a>
         <a href="#account-details">{t("Account details")}</a><a href="#password">{t("Password")}</a>
@@ -90,13 +90,13 @@ export function AccountDashboard({ user }: { user: User }) {
         <h2 id="orders-title">{t("Recent orders")}</h2>
         {!data ? <p role="status">{t("Loading your orders…")}</p> :
           !data.orders ? <><p role="alert">{t("Your orders could not be loaded.")}</p><button className="underlined-link" onClick={refresh}>{t("Try again")}</button></> :
-          data.orders.length === 0 ? <><p>No orders yet. Orders placed while signed in will appear here.</p><Link className="underlined-link" href="/shop">{t("Explore the collection")}</Link></> :
+          data.orders.length === 0 ? <><p>{t("No orders yet. Orders placed while signed in will appear here.")}</p><Link className="underlined-link" href="/shop">{t("Explore the collection")}</Link></> :
           <ul className="account-orders">
             {data.orders.map((order) => (
               <li key={order.id}>
                 <strong>{order.order_number}</strong>
                 <time dateTime={order.placed_at}>{orderDate.format(new Date(order.placed_at))}</time>
-                <span>{orderStatus[order.status]}</span>
+                <span>{t(orderStatus[order.status])}</span>
                 <span>{money(order.total_vnd)}</span>
               </li>
             ))}
