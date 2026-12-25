@@ -105,7 +105,7 @@ export function AccountAccess({
         }}>{passwordLogin ? t("Use an email link instead") : t("Use a password instead")}</button>
       )}
       <p className="account-small">{t("An account is optional.")} <Link href="/shop">{t("Continue exploring")}</Link>.</p>
-      <Link className="account-small underlined-link" href={policyLinks.privacy.href}>{policyLinks.privacy[locale]}</Link>
+      <Link className="account-small underlined-link" href={policyLinks.privacy.href}>{locale === "zh" ? t(policyLinks.privacy.en) : policyLinks.privacy[locale]}</Link>
     </div>
   );
 }

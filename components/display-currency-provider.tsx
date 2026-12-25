@@ -1,5 +1,5 @@
 "use client";
-import { currencyCookie, languageCookie, type StoreLanguage } from "../lib/store-region";
+import { currencyCookie, htmlLanguage, languageCookie, type StoreLanguage } from "../lib/store-region";
 import { translateStore } from "../lib/store-messages";
 import { useRouter } from "next/navigation";
 import { createContext, useContext, useEffect, useState } from "react";
@@ -102,7 +102,7 @@ export function DisplayCurrencyProvider({ children, region }: { children: React.
       setLanguage(next) {
         remember(languageCookie, next);
         setLocale(next);
-        document.documentElement.lang = next;
+        document.documentElement.lang = htmlLanguage(next);
         router.refresh();
       },
       currency: activeQuote ? "USD" : "VND",

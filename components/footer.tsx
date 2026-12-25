@@ -45,7 +45,7 @@ export function Footer({ ordersOpen, ordersPaused }: { ordersOpen: boolean; orde
         </div>
         <nav className="footer-column footer-policies" aria-labelledby="footer-policies-title">
           <p className="eyebrow" id="footer-policies-title">{t("POLICIES")}</p>
-          {Object.values(policyLinks).map((policy) => <Link key={policy.href} href={policy.href}>{policy[locale]}</Link>)}
+          {Object.values(policyLinks).map((policy) => <Link key={policy.href} href={policy.href}>{locale === "zh" ? t(policy.en) : policy[locale]}</Link>)}
         </nav>
       </div>
       <div className="footer-bottom">

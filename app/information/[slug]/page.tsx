@@ -1,4 +1,5 @@
 import { getStoreRegion, getStoreTranslator } from "../../../lib/store-request";
+import { policyLanguage } from "../../../lib/store-region";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -31,7 +32,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const [{ slug }, { lang }] = await Promise.all([params, searchParams]);
   const url = `/information/${slug}`;
   if (isPolicy(slug)) {
-    const language = lang === "vi" || lang === "en" ? lang : (await getStoreRegion()).locale;
+    const language = lang === "vi" || lang === "en" ? lang : policyLanguage((await getStoreRegion()).locale);
     return {
       title: policies[slug][language].title,
       alternates: { canonical: policyUrl(url, language), languages: { en: url, vi: policyUrl(url, "vi") } },
@@ -97,7 +98,7 @@ function StorePolicy({ slug, lang }: { slug: PolicySlug; lang: Language }) {
 export default async function Information({ params, searchParams }: Props) {
   const t = await getStoreTranslator();
   const [{ slug }, { lang }] = await Promise.all([params, searchParams]);
-  if (isPolicy(slug)) return <StorePolicy slug={slug} lang={lang === "vi" || lang === "en" ? lang : (await getStoreRegion()).locale} />;
+  if (isPolicy(slug)) return <StorePolicy slug={slug} lang={lang === "vi" || lang === "en" ? lang : policyLanguage((await getStoreRegion()).locale)} />;
   if (!isInformationPage(slug)) notFound();
   const page = await getInformationCopy(slug);
   const paragraphs = informationParagraphs(page.body);

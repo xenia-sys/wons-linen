@@ -1,4 +1,5 @@
 import { getStoreRegion } from "../lib/store-request";
+import { htmlLanguage } from "../lib/store-region";
 import { getUsdQuote } from "../lib/usd-quote";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
@@ -53,7 +54,7 @@ export default async function RootLayout({
     getStoreRegion().then(async prefs => ({ ...prefs, quote: prefs.display === "USD" ? await getUsdQuote() : null })),
   ]);
   return (
-    <html lang={region.locale} className={`${sans.variable} ${serif.variable}`}>
+    <html lang={htmlLanguage(region.locale)} className={`${sans.variable} ${serif.variable}`}>
       <body>
         <StorefrontShell region={region} products={products} nextPriceChange={pricing.next_change_at} ordersOpen={Boolean(checkoutGatewaySecret()) && products.some(p => p.status === "published" && !p.is_demo)} ordersPaused={ordersPaused()}>{children}</StorefrontShell>
       </body>

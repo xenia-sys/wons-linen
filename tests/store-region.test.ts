@@ -21,3 +21,20 @@ test("storefront copy follows the selected language and preserves new content", 
   assert.equal(translateStore("vi", "Shop All"), "Tất cả sản phẩm");
   assert.equal(translateStore("vi", "Custom product"), "Custom product");
 });
+
+test("Chinese is a manual choice that keeps every storefront phrase and falls back to English policies", async () => {
+  const { policyLanguage, htmlLanguage } = await import("../lib/store-region.ts");
+  const { chinese } = await import("../lib/store-messages-zh.ts");
+  assert.deepEqual(storeRegion("CN"), { locale: "en", display: "USD" });
+  assert.deepEqual(storeRegion("VN", "zh"), { locale: "zh", display: "VND" });
+  assert.deepEqual(storeRegion("US", "zh", "USD"), { locale: "zh", display: "USD" });
+  assert.equal(translateStore("zh", "Add to bag"), "加入购物袋");
+  assert.equal(translateStore("zh", "Linen Palette"), "亚麻色卡");
+  assert.equal(translateStore("zh", "Custom product"), "Custom product");
+  for (const source of ["Shop All", "Contact", "Terms of Use", "Returns and Refunds Policy", "Privacy Policy"])
+    assert.notEqual(translateStore("zh", source), translateStore("vi", source));
+  assert.equal(Object.values(chinese).every((text) => text.trim().length > 0), true);
+  assert.equal(policyLanguage("zh"), "en");
+  assert.equal(policyLanguage("vi"), "vi");
+  assert.equal(htmlLanguage("zh"), "zh-Hans");
+});

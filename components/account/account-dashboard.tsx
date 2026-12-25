@@ -76,7 +76,7 @@ export function AccountDashboard({ user }: { user: User }) {
   return (
     <div className="account-dashboard">
       <div className="account-dashboard-bar">
-        <p>{username ? `${locale === "vi" ? "Xin chào" : "Welcome"}, ${username}.` : t("Welcome to WONS.")}</p>
+        <p>{username ? (locale === "zh" ? `您好，${username}。` : `${locale === "vi" ? "Xin chào" : "Welcome"}, ${username}.`) : t("Welcome to WONS.")}</p>
         <button className="underlined-link" type="button" onClick={signOut} disabled={signingOut}>
           {signingOut ? t("Signing out…") : t("Sign out")}
         </button>

@@ -30,9 +30,9 @@ export function Catalog({
   const categories = PRODUCT_CATEGORIES.filter(option =>
     products.some(product => product.category === option &&
       (currentDepartment === "All" || product.department === currentDepartment)));
-  const filtered = filterProducts(products, currentDepartment, category, query, sort, locale === "vi" ? t : undefined);
+  const filtered = filterProducts(products, currentDepartment, category, query, sort, locale !== "en" ? t : undefined);
   const hasFilters = hasRefinements || query.length > 0;
-  const resultLabel = locale === "vi" ? filtered.length + " thiết kế" : `${filtered.length} ${filtered.length === 1 ? "style" : "styles"}`;
+  const resultLabel = locale === "vi" ? filtered.length + " thiết kế" : locale === "zh" ? `共 ${filtered.length} 款` : `${filtered.length} ${filtered.length === 1 ? "style" : "styles"}`;
   function clearRefinements() {
     setArrivalDepartment("All");
     setCategory("All");
@@ -149,7 +149,7 @@ export function Catalog({
         </label>
         <span className="result-count" role="status">
           {resultLabel}
-          {query && `${locale === "vi" ? " cho" : " for"} “${query}”`}
+          {query && (locale === "zh" ? ` · “${query}”` : `${locale === "vi" ? " cho" : " for"} “${query}”`)}
         </span>
         {hasFilters && (
           <button

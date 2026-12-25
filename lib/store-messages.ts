@@ -1,4 +1,5 @@
 import type { StoreLanguage } from "./store-region.ts";
+import { chinese } from "./store-messages-zh.ts";
 
 // Exact source matching keeps edits from showing stale translations.
 const vietnamese: Readonly<Record<string, string>> = {
@@ -406,5 +407,6 @@ const vietnamese: Readonly<Record<string, string>> = {
 };
 
 export function translateStore(locale: StoreLanguage, source: string) {
-  return locale === "vi" && Object.hasOwn(vietnamese, source) ? vietnamese[source] : source;
+  const messages = locale === "vi" ? vietnamese : locale === "zh" ? chinese : undefined;
+  return messages && Object.hasOwn(messages, source) ? messages[source] : source;
 }

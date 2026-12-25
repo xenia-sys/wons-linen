@@ -1,13 +1,15 @@
 "use client";
 import { useDisplayCurrency } from "./display-currency-provider";
+import { isStoreLanguage } from "../lib/store-region";
 
 export function LanguageSelector() {
   const { locale, setLanguage, t } = useDisplayCurrency();
   return <div className="currency-picker">
     <select className="currency-select" aria-label={t("Language")} value={locale}
-      onChange={event => setLanguage(event.target.value === "vi" ? "vi" : "en")}>
+      onChange={event => setLanguage(isStoreLanguage(event.target.value) ? event.target.value : "en")}>
       <option value="vi" lang="vi" aria-label="Tiếng Việt">VI</option>
       <option value="en" lang="en" aria-label="English">EN</option>
+      <option value="zh" lang="zh-Hans" aria-label="简体中文">中文</option>
     </select>
   </div>;
 }

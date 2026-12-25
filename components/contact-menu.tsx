@@ -1,5 +1,6 @@
 "use client";
 import { useDisplayCurrency } from "./display-currency-provider";
+import { htmlLanguage } from "../lib/store-region";
 
 import { useEffect, useRef, useState } from "react";
 import { socialProfiles, storeAddress } from "../lib/store-identity";
@@ -63,7 +64,7 @@ export function ContactMenu() {
     };
   }, [open]);
 
-  return <div ref={wrap} lang={locale} className={styles.wrap}>
+  return <div ref={wrap} lang={htmlLanguage(locale)} className={styles.wrap}>
     <button ref={button} type="button" aria-expanded={open} aria-controls="contact-options"
       className={styles.btn} onClick={() => setOpen(value => !value)}>
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
