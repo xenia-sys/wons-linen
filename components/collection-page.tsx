@@ -11,7 +11,6 @@ export async function CollectionPage({
   return (
     <>
       <section className="collection-header">
-        <p className="eyebrow">{t("WONS LINEN / THE FIRST EDIT")}</p>
         <h1>
           {department === "All"
             ? t("The whole collection.")
